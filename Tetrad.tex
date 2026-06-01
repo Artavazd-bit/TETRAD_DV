@@ -1,45 +1,4 @@
-%Version 3.1 December 2024
-% See section 11 of the User Manual for version history
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                                 %%
-%% Please do not use \input{...} to include other tex files.       %%
-%% Submit your LaTeX manuscript as one .tex document.              %%
-%%                                                                 %%
-%% All additional figures and files should be attached             %%
-%% separately and not embedded in the \TeX\ document itself.       %%
-%%                                                                 %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
-
-%%=======================================================%%
-%% to print line numbers in the margin use lineno option %%
-%%=======================================================%%
-
-%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-
-%%=========================================================================================%%
-%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %% 
-%%=========================================================================================%%
-
-%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-
-%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
-%%The option is available for: sn-basic.bst, sn-chicago.bst%  
- 
-%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
-%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-%%\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
-%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
-%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
-%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
-%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
 \documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
-%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
-
-%%%% Standard Packages
-%%<additional latex packages if required can be included here>
 
 \usepackage{graphicx}%
 \usepackage{multirow}%
@@ -56,28 +15,10 @@
 \usepackage{algpseudocode}%
 \usepackage{listings}%
 \usepackage{mathtools}
-%%%%
 
-%%%%%=============================================================================%%%%
-%%%%  Remarks: This template is provided to aid authors with the preparation
-%%%%  of original research articles intended for submission to journals published 
-%%%%  by Springer Nature. The guidance has been prepared in partnership with 
-%%%%  production teams to conform to Springer Nature technical requirements. 
-%%%%  Editorial and presentation requirements differ among journal portfolios and 
-%%%%  research disciplines. You may find sections in this template are irrelevant 
-%%%%  to your work and are empowered to omit any such section if allowed by the 
-%%%%  journal you intend to submit to. The submission guidelines and policies 
-%%%%  of the journal take precedence. A detailed User Manual is available in the 
-%%%%  template package for technical guidance.
-%%%%%=============================================================================%%%%
-
-%% as per the requirement new theorem styles can be included as shown below
 \theoremstyle{thmstyleone}%
-\newtheorem{theorem}{Theorem}%  meant for continuous numbers
-%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
-%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{theorem}{Theorem}%  
 \newtheorem{proposition}[theorem]{Proposition}% 
-%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
 
 \theoremstyle{thmstyletwo}%
 \newtheorem{example}{Example}%
@@ -87,20 +28,11 @@
 \newtheorem{definition}{Definition}%
 
 \raggedbottom
-%%\unnumbered% uncomment this for unnumbered level heads
 
 \begin{document}
 
 \title[Article Title]{Discriminant Validity - Multi Group Method}
 
-%%=============================================================%%
-%% GivenName	-> \fnm{Joergen W.}
-%% Particle	-> \spfx{van der} -> surname prefix
-%% FamilyName	-> \sur{Ploeg}
-%% Suffix	-> \sfx{IV}
-%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
-%%  \sfx{IV}}\email{iauthor@gmail.com}
-%%=============================================================%%
 
 \author*[1,2]{\fnm{First} \sur{Author}}\email{iauthor@gmail.com}
 
@@ -123,9 +55,6 @@
 
 \keywords{keyword1, Keyword2, Keyword3, Keyword4}
 
-%%\pacs[JEL Classification]{D8, H51}
-
-%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
 
 \maketitle
 
@@ -180,7 +109,7 @@ Their logic: type I error of an individual test equals $\alpha$ the probability 
 Multiple comparison correction address this issue by adjusting the individual test $\alpha$ level to keep the familywise tyep I error at the intended level. 
 These corrections make that all individual null hypotheses are true to the universal null hypothesis. 
 
-While the classical vanishing tetrad test assesses whether the number of factors is correctly specified, the cross-factor tetrads proposed here isolate the discriminant validity question by testing φ = 1 conditional on the measurement model.
+While the classical vanishing tetrad test assesses whether the number of factors is correctly specified, the cross-factor tetrads proposed here isolate the discriminant validity question by testing $\Phi = 1$ conditional on the measurement model.
 
 
 
@@ -188,7 +117,7 @@ While the classical vanishing tetrad test assesses whether the number of factors
 
  
 \setlength{\arraycolsep}{8pt}
-S*:=
+$S*:=
 \begin{pmatrix}
 c_{i1} & r_{i1,i2} & r_{i1,i3} & r_{i1,i4} & r_{i1,j1} & r_{i1,j2} & r_{i1,j3} \\[6pt]
 r_{i2,i1} & c_{i2} & r_{i2,i3} & r_{i2,i4} & r_{i2,j1} & r_{i2,j2} & r_{i2,j3} \\[6pt]
@@ -197,17 +126,17 @@ r_{i4,i1} & r_{i4,i2} & r_{i4,i3} & c_{i4} & r_{i4,j1} & r_{i4,j2} & r_{i4,j3} \
 r_{j1,i1} & r_{j1,i2} & r_{j1,i3} & r_{j1,i4} & c_{j1} & r_{j1,j2} & r_{j1,j3} \\[6pt]
 r_{j2,i1} & r_{j2,i2} & r_{j2,i3} & r_{j2,i4} & r_{j2,j1} & c_{j2} & r_{j2,j3} \\[6pt]
 r_{j3,i1} & r_{j3,i2} & r_{j3,i3} & r_{j3,i4} & r_{j3,j1} & r_{j3,j2} & c_{j3}
-\end{pmatrix}
+\end{pmatrix}$
 
 \section{Fornell-Larcker}\label{sec3}
 
 \setlength{\arraycolsep}{8pt}
-P := 
+$P := 
 \begin{pmatrix}
 1 & 1 & 1 & 1 & 0 & 0 & 0 \\[6pt]
 0 & 0 & 0 & 0 & 1 & 1 & 1 
 
-\end{pmatrix}
+\end{pmatrix}$
 
 \section{Monte Carlo}
 
@@ -247,10 +176,6 @@ Some journals require declarations to be submitted in a standardised format. Ple
 \noindent
 If any of the sections are not relevant to your manuscript, please include the heading and write `Not applicable' for that section. 
 
-%%===================================================%%
-%% For presentation purpose, we have included        %%
-%% \bigskip command. Please ignore this.             %%
-%%===================================================%%
 \bigskip
 \begin{flushleft}%
 Editorial Policies for:
@@ -272,33 +197,9 @@ BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies
 
 \section{Section title of first appendix}\label{secA1}
 
-An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
-
-%%=============================================%%
-%% For submissions to Nature Portfolio Journals %%
-%% please use the heading ``Extended Data''.   %%
-%%=============================================%%
-
-%%=============================================================%%
-%% Sample for another appendix section			       %%
-%%=============================================================%%
-
-%% \section{Example of another appendix section}\label{secA2}%
-%% Appendices may be used for helpful, supporting or essential material that would otherwise 
-%% clutter, break up or be distracting to the text. Appendices can consist of sections, figures, 
-%% tables and equations etc.
 
 \end{appendices}
 
-%%===========================================================================================%%
-%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
-%% system, please include the references within the manuscript file itself. You may do this  %%
-%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
-%% file, and delete the associated \verb+\bibliography+ commands.                            %%
-%%===========================================================================================%%
 
 \bibliography{references}% common bib file
-%% if required, the content of .bbl file can be included here once bbl is generated
-%%\input sn-article.bbl
-
 \end{document}
