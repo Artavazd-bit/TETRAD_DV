@@ -1,5 +1,7 @@
 source("renv/activate.R")
 
+# hallo
+
 suppressPackageStartupMessages({
   library(lavaan)
   library(covsim)
