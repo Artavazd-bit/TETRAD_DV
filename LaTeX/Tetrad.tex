@@ -76,6 +76,7 @@ Define a pattern matrix of order $s \times n$ such that you have ones indicating
 \end{equation} 
 This is the covariance matrix of the $n$ observed variables with the $s$ common factors. 
 
+Hallo 
 Then calculate the variance-covariance matrix between the $s$ common factors: 
 \begin{equation}
     L_0 = X G X^\top
@@ -104,14 +105,14 @@ We set in lavaan the covariance to one, so we need to set the variances of the l
 (dont do scaling the latent variables by fixing the first item loadings. 
 this can produce either an inflated false positive or false negative rate depending on whether the estimated factor variance are greater than one or less than one)
 
-secondly articles suggest that the significance level of the $\chi^2$ difference test should be adjusted for multiple comparisons. 
+Secondly articles suggest that the significance level of the $\chi^2$ difference test should be adjusted for multiple comparisons. 
 Their logic: type I error of an individual test equals $\alpha$ the probability that a type I error occurs at least once is much greater than $\alpha$ when multiple tests are done. 
 Multiple comparison correction address this issue by adjusting the individual test $\alpha$ level to keep the familywise tyep I error at the intended level. 
 These corrections make that all individual null hypotheses are true to the universal null hypothesis. 
 
 While the classical vanishing tetrad test assesses whether the number of factors is correctly specified, the cross-factor tetrads proposed here isolate the discriminant validity question by testing $\Phi = 1$ conditional on the measurement model.
 
-
+\input{Outputs/tables/boot_validity_all}
 
 \section{HTMT}\label{sec3}
 
