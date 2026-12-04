@@ -1,0 +1,476 @@
+% ======================================================================
+% tetrad_ratio_method.tex
+% Fragment for Tetrad.tex (no preamble). Needs only what the preamble of
+% Tetrad.tex provides: class sn-jnl, amsmath, amssymb, amsthm, mathtools and
+% the environments theorem, proposition, remark, definition (proof: amsthm).
+% Citations: only keys that exist in references.bib. Kenny (1979) is not in
+% references.bib and is cited in plain text. Costner (1969) is cited with
+% \citeauthor plus a typed year because its bib entry has no year field.
+% Numerical checks of the statements: LaTeX/verification/ (scripts 01-09).
+% ======================================================================
+\section{The tetrad ratio}\label{sec:tetrad-ratio}
+
+This section gives a self-contained account of the \emph{tetrad ratio}, the statistic on which the proposed test of discriminant validity is based.
+The point estimator is not new: computed from the correlation matrix it is the pooled path-analytic estimate of the squared correlation between two constructs described by Kenny (1979, ch.~8), who credits the underlying estimates to \citeauthor{costner_theory_nodate} (1969).
+What is added here is (i) its interpretation as the normalised mean of exactly those tetrads which the two-factor model does not force to vanish, (ii) an asymptotic distribution theory with an explicit, distribution-free standard error, and (iii) a test of $\phi^2=1$ with a precise decision rule.
+We also state how the statistic relates to the HTMT \citep{henseler_new_2015} and the HTMT2 \citep{roemer_htmt2improved_2021}, what a joint test of all tetrads involved would test instead, and how much efficiency is lost by aggregating with equal weights.
+
+\subsection{Model, assumptions and notation}\label{sec:tr-setup}
+
+Let $x=(x_1,\dots,x_p)^{\top}$ be the vector of indicators, $p=p_1+p_2$ with $p_1,p_2\ge 2$.
+The indicators in $I_1=\{1,\dots,p_1\}$ measure the factor $\xi_1$, those in $I_2=\{p_1+1,\dots,p\}$ the factor $\xi_2$; $t(i)\in\{1,2\}$ denotes the block of indicator $i$.
+Throughout, $a,b$ denote indicators in $I_1$, $c,d$ indicators in $I_2$, and $i,j,k,l$ arbitrary indicators.
+
+\begin{itemize}
+\item[(A1)] \emph{Congeneric two-factor model.}
+$x_i=\mu_i+\lambda_i\,\xi_{t(i)}+\varepsilon_i$ with $\operatorname{Var}(\xi_1)=\operatorname{Var}(\xi_2)=1$, $\operatorname{Cov}(\xi_1,\xi_2)=\phi\in[-1,1]$, $\operatorname{E}(\varepsilon_i)=0$, $\operatorname{Cov}(\varepsilon_i,\xi_1)=\operatorname{Cov}(\varepsilon_i,\xi_2)=0$ and $\operatorname{Cov}(\varepsilon_i,\varepsilon_j)=0$ for $i\neq j$.
+Hence the covariance matrix $\Sigma=(\sigma_{ij})$ of $x$ satisfies
+\begin{equation}\label{eq:tr-model}
+\sigma_{ij}=
+\begin{cases}
+\lambda_i\lambda_j, & t(i)=t(j),\ i\neq j,\\
+\phi\,\lambda_i\lambda_j, & t(i)\neq t(j).
+\end{cases}
+\end{equation}
+Only \eqref{eq:tr-model} is used below. The variances $\sigma_{ii}=\lambda_i^2+\theta_i$, $\theta_i=\operatorname{Var}(\varepsilon_i)$, are unrestricted and never enter, and the loadings within a block need not be equal (no tau-equivalence).
+\item[(A2)] \emph{Non-degeneracy.} For $t=1,2$, the sum $W_t\coloneqq\sum_{i<j;\ i,j\in I_t}\lambda_i\lambda_j$ of the products of the loadings of block $t$ is non-zero.
+Since $W_t=\tfrac12\bigl\{\bigl(\sum_{i\in I_t}\lambda_i\bigr)^2-\sum_{i\in I_t}\lambda_i^2\bigr\}$, (A2) holds whenever the loadings of each block are non-zero and have the same sign, which can be arranged by reverse-coding indicators.
+\item[(A3)] \emph{Sampling.} $x_1,\dots,x_n$ are independent copies of $x$, and $x$ has finite fourth moments.
+$S=(s_{ij})$ is the sample covariance matrix (divisor $n$ or $n-1$) and $R=(r_{ij})$ the sample correlation matrix.
+(A3) does not presuppose (A1).
+\end{itemize}
+
+For an arbitrary symmetric $p\times p$ matrix $A=(a_{ij})$ we write
+\[
+W_1(A)=\sum_{a<b}a_{ab},\qquad W_2(A)=\sum_{c<d}a_{cd},\qquad m_t(A)=W_t(A)\Big/\binom{p_t}{2},
+\]
+for the sum and the mean of the within-block off-diagonal elements, and $a_{a\cdot}=\sum_{c}a_{ac}$, $a_{\cdot c}=\sum_{a}a_{ac}$, $a_{\cdot\cdot}=\sum_{a,c}a_{ac}$ for the row sums, column sums and total of the $p_1\times p_2$ cross block $(a_{ac})_{a\in I_1,c\in I_2}$.
+Under (A1), $W_t(\Sigma)=W_t$.
+
+\subsection{Tetrads under the two-factor model}\label{sec:tr-tetrads}
+
+\begin{definition}[Tetrads, cross tetrads]\label{def:tr-tetrads}
+Four distinct indicators $i,j,k,l$ can be split into two pairs in three ways, which gives the three products $a_{ij}a_{kl}$, $a_{ik}a_{jl}$ and $a_{il}a_{jk}$.
+A \emph{tetrad} of $A$ is the difference of two of these products; it \emph{vanishes} if it is zero.
+Let $\mathcal{Q}$ be the set of quadruples $(a,b,c,d)$ with $a<b$ in $I_1$ and $c<d$ in $I_2$, and $K=|\mathcal{Q}|=\binom{p_1}{2}\binom{p_2}{2}$.
+For $(a,b,c,d)\in\mathcal{Q}$ the two \emph{cross tetrads} (within $\times$ within minus cross $\times$ cross) are
+\begin{equation}\label{eq:tr-crosstetrads}
+\tau'_{abcd}(A)=a_{ab}a_{cd}-a_{ac}a_{bd},\qquad
+\tau''_{abcd}(A)=a_{ab}a_{cd}-a_{ad}a_{bc}.
+\end{equation}
+There are $m\coloneqq 2K$ cross tetrads.
+\end{definition}
+
+\begin{proposition}[Classification of the tetrads]\label{prop:tr-classification}
+Assume \eqref{eq:tr-model} and let $i,j,k,l$ be distinct.
+\begin{enumerate}
+\item[(i)] If at least three of the four indicators belong to the same block, the three products coincide, so that all three tetrads vanish for every $\phi$.
+\item[(ii)] If $a,b\in I_1$ and $c,d\in I_2$, then $\sigma_{ac}\sigma_{bd}-\sigma_{ad}\sigma_{bc}=0$ for every $\phi$, whereas
+\begin{equation}\label{eq:tr-crossvalue}
+\tau'_{abcd}(\Sigma)=\tau''_{abcd}(\Sigma)=\lambda_a\lambda_b\lambda_c\lambda_d\,(1-\phi^2).
+\end{equation}
+\end{enumerate}
+Consequently, among all tetrads of four distinct indicators the $2K$ cross tetrads are the only ones that depend on $\phi$. Each of them depends on $\phi$ only through $\phi^2$ and, provided $\lambda_a\lambda_b\lambda_c\lambda_d\neq0$, vanishes if and only if $\phi^2=1$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:tr-model} each of the three products equals $\lambda_i\lambda_j\lambda_k\lambda_l\,\phi^{e}$, where $e\in\{0,1,2\}$ is the number of its two pairs that join indicators of different blocks.
+If all four indicators belong to one block, $e=0$ for all three products.
+If exactly three do, the pair containing the fourth indicator is the only mixed pair in each product, so $e=1$ throughout.
+If $a,b\in I_1$ and $c,d\in I_2$, then $e=0$ for $\sigma_{ab}\sigma_{cd}$ and $e=2$ for $\sigma_{ac}\sigma_{bd}$ and $\sigma_{ad}\sigma_{bc}$.
+\end{proof}
+
+\begin{remark}[Relation to Kenny's classification]\label{rem:tr-kenny-classes}
+Kenny (1979, ch.~8) partitions the overidentifying restrictions of model (A1) into \emph{homogeneity within} a construct (four indicators of one block), \emph{consistency} (three and one) and \emph{homogeneity between} constructs ($\sigma_{ac}\sigma_{bd}-\sigma_{ad}\sigma_{bc}=0$), with $p(p-3)/2-1$ independent restrictions in total.
+These are precisely the tetrads that vanish for every $\phi$ in Proposition~\ref{prop:tr-classification}: they test the measurement model and carry no information on $\phi$.
+The cross tetrads \eqref{eq:tr-crosstetrads} form the complementary class. They are not restrictions of the model but functions of its parameter $\phi^2$, and it is this class that is used here.
+\end{remark}
+
+\subsection{Definition and algebraic properties}\label{sec:tr-definition}
+
+\begin{definition}[Tetrad ratio]\label{def:tr-ratio}
+For a symmetric matrix $A$ with $W_1(A)W_2(A)\neq0$ let
+\begin{equation}\label{eq:tr-def}
+N(A)=\sum_{(a,b,c,d)\in\mathcal{Q}}\bigl(a_{ac}a_{bd}+a_{ad}a_{bc}\bigr),\qquad
+\rho^2(A)=\frac{N(A)}{2\,W_1(A)\,W_2(A)} .
+\end{equation}
+The superscript is part of the symbol: $\rho^2(A)$ may be negative or exceed one.
+The \emph{tetrad ratio} is $\hat\rho^2\coloneqq\rho^2(S)$; its correlation-based version is $\hat\rho^2_R\coloneqq\rho^2(R)$. If $\hat\rho^2\ge0$ we put $\hat\rho\coloneqq(\hat\rho^2)^{1/2}$.
+\end{definition}
+
+\begin{proposition}[Tetrad representation and population value]\label{prop:tr-identity}
+Let $A$ be symmetric with $W_1(A)W_2(A)\neq0$.
+\begin{enumerate}
+\item[(i)] With $\bar\tau(A)$ the arithmetic mean of the $2K$ cross tetrads of $A$ and $\bar\pi(A)=W_1(A)W_2(A)/K$ the mean of $a_{ab}a_{cd}$ over $\mathcal{Q}$,
+\begin{equation}\label{eq:tr-meantetrad}
+1-\rho^2(A)=\frac{\sum_{\mathcal{Q}}\bigl(\tau'_{abcd}(A)+\tau''_{abcd}(A)\bigr)}{2\,W_1(A)W_2(A)}=\frac{\bar\tau(A)}{\bar\pi(A)} .
+\end{equation}
+\item[(ii)] Under (A1) and (A2), $\rho^2(\Sigma)=\phi^2$. In particular, $\phi^2=1$ if and only if the mean cross tetrad of $\Sigma$ vanishes.
+\item[(iii)] If $a_{ab}a_{cd}\neq0$ for all $(a,b,c,d)\in\mathcal{Q}$, define the \emph{elementary ratios}
+\begin{equation}\label{eq:tr-elementary}
+q'_{abcd}(A)=\frac{a_{ac}a_{bd}}{a_{ab}a_{cd}},\qquad q''_{abcd}(A)=\frac{a_{ad}a_{bc}}{a_{ab}a_{cd}} .
+\end{equation}
+Then $\rho^2(A)$ is their weighted mean,
+\begin{equation}\label{eq:tr-pooled}
+\rho^2(A)=\sum_{\mathcal{Q}}\frac{a_{ab}a_{cd}}{W_1(A)W_2(A)}\cdot\frac{q'_{abcd}(A)+q''_{abcd}(A)}{2},
+\end{equation}
+with weights that sum to one and are positive if all within-block elements $a_{ab}$, $a_{cd}$ are positive.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\sum_{\mathcal{Q}}a_{ab}a_{cd}=W_1(A)W_2(A)$, summing \eqref{eq:tr-crosstetrads} over $\mathcal{Q}$ gives $\sum_{\mathcal{Q}}(\tau'+\tau'')=2W_1(A)W_2(A)-N(A)$, which is (i).
+For (ii), \eqref{eq:tr-crossvalue} yields $\sum_{\mathcal{Q}}(\tau'+\tau'')=2(1-\phi^2)\sum_{\mathcal{Q}}\lambda_a\lambda_b\lambda_c\lambda_d=2(1-\phi^2)W_1W_2$; insert this into (i).
+(iii) is \eqref{eq:tr-def} with each summand written as $a_{ab}a_{cd}\,(q'_{abcd}+q''_{abcd})$.
+\end{proof}
+
+\begin{remark}[The Costner--Kenny pooled estimate]\label{rem:tr-costner-kenny}
+Evaluated at $R$, the elementary ratios \eqref{eq:tr-elementary} are the estimates $r_{ik}r_{jl}/(r_{ij}r_{lk})$ of the squared construct correlation given by Kenny (1979, ch.~8) with reference to \citeauthor{costner_theory_nodate} (1969); Kenny counts $p_1p_2(p_1-1)(p_2-1)/2=2K$ of them and pools them as ``the ratio of the pooled numerator to the pooled denominator''.
+The sum of the numerators is $N(R)$ and the sum of the denominators is $2W_1(R)W_2(R)$, so the pooled estimate is $\hat\rho^2_R$.
+(For the loadings Kenny sums the absolute values of numerators and denominators, and the estimates of the construct correlation are pooled ``again'' in this manner; \eqref{eq:tr-def} takes no absolute values, and the two coincide when all correlations involved are positive.)
+Kenny gives no standard error, confidence interval or decision rule for the pooled estimate; discriminant validity is assessed there by a $\chi^2$ difference test with the factor correlation fixed at one.
+\end{remark}
+
+\begin{proposition}[Closed form]\label{prop:tr-closed}
+For every symmetric $A$,
+\begin{equation}\label{eq:tr-closed}
+2N(A)=\sum_{a\neq b}\sum_{c\neq d}a_{ac}a_{bd}
+=a_{\cdot\cdot}^2-\sum_{a}a_{a\cdot}^2-\sum_{c}a_{\cdot c}^2+\sum_{a,c}a_{ac}^2 .
+\end{equation}
+Hence, if $W_1(A)W_2(A)\neq0$,
+\begin{equation}\label{eq:tr-closed-rho}
+\rho^2(A)=\frac{a_{\cdot\cdot}^2-\sum_{a}a_{a\cdot}^2-\sum_{c}a_{\cdot c}^2+\sum_{a,c}a_{ac}^2}{4\,W_1(A)W_2(A)}
+=\frac{\dfrac{1}{p_1(p_1-1)p_2(p_2-1)}\displaystyle\sum_{a\neq b}\sum_{c\neq d}a_{ac}a_{bd}}{m_1(A)\,m_2(A)} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Each $(a,b,c,d)\in\mathcal{Q}$ corresponds to the four ordered choices $(a,b),(b,a)$ and $(c,d),(d,c)$, which contribute $2(a_{ac}a_{bd}+a_{ad}a_{bc})$ to the double sum; this is the first equality.
+The second follows from $a_{\cdot\cdot}^2=\sum_{a,b}\sum_{c,d}a_{ac}a_{bd}$ by removing the terms with $a=b$ (these sum to $\sum_a a_{a\cdot}^2$) and with $c=d$ ($\sum_c a_{\cdot c}^2$) and adding back those with $a=b$ and $c=d$ ($\sum_{a,c}a_{ac}^2$).
+The last expression in \eqref{eq:tr-closed-rho} uses $W_t(A)=\binom{p_t}{2}m_t(A)$.
+\end{proof}
+
+\begin{proposition}[Invariance]\label{prop:tr-invariance}
+Let $A$ be symmetric with $W_1(A)W_2(A)\neq0$ and $\Delta=\operatorname{diag}(\delta_1,\dots,\delta_p)$ with all $\delta_i\neq0$.
+\begin{enumerate}
+\item[(i)] $\rho^2(A)$ is invariant under permutations of the indicators within a block, under exchanging the two blocks, and under block-wise rescaling, i.e.\ $\rho^2(\Delta A\Delta)=\rho^2(A)$ if $\delta_i$ depends on $i$ only through $t(i)$. In particular $\rho^2(\kappa A)=\rho^2(A)$ for $\kappa\neq0$, and reflecting all indicators of a block changes nothing.
+\item[(ii)] Each elementary ratio \eqref{eq:tr-elementary} is invariant under every $\Delta$, but $\rho^2$ is not: in \eqref{eq:tr-pooled} the weights of $\rho^2(\Delta A\Delta)$ are proportional to $\delta_a\delta_b\delta_c\delta_d\,a_{ab}a_{cd}$. Rescaling the indicators of block $t$ individually leaves $\rho^2$ unchanged if $p_t=2$, and changes it in general if $p_t\ge3$. In particular $\rho^2(S)\neq\rho^2(R)$ in general, unless $p_1=p_2=2$.
+\item[(iii)] Under (A1), $\rho^2(\Delta\Sigma\Delta)=\phi^2$ for every $\Delta$ with $W_1(\Delta\Sigma\Delta)W_2(\Delta\Sigma\Delta)\neq0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $N(A)$ and $W_1(A)W_2(A)$ are symmetric in the indicators of each block and in the two blocks, and block-wise rescaling multiplies both by $\delta_1^2\delta_p^2$, the squared scale factors of the two blocks.
+(ii) $q'$ and $q''$ are ratios in which every indicator appears once in the numerator and once in the denominator; the weights follow from \eqref{eq:tr-pooled}. If $p_1=2$, the factor $\delta_1\delta_2$ is common to all weights and cancels.
+For non-invariance take $p_1=3$, $p_2=2$, all off-diagonal elements of $A$ equal to one except $a_{34}=x$ and $a_{35}=y$, and rescale indicator~3 by $\delta$: then $\rho^2(\Delta A\Delta)=\{1+\delta(x+y)\}/(1+2\delta)$, which depends on $\delta$ unless $x+y=2$.
+(iii) $\Delta\Sigma\Delta$ satisfies \eqref{eq:tr-model} with loadings $\delta_i\lambda_i$ and the same $\phi$; apply Proposition~\ref{prop:tr-identity}(ii).
+\end{proof}
+
+\begin{remark}[Covariances or correlations]\label{rem:tr-cov-cor}
+By Proposition~\ref{prop:tr-invariance}, the \emph{parameter} $\rho^2(\Sigma)=\phi^2$ does not depend on the scale of the indicators, but the \emph{estimator} does: $\hat\rho^2$ and $\hat\rho^2_R$ are two different consistent estimators of $\phi^2$ (two different weightings of the same elementary ratios), with different sampling variances and different standard errors (Theorem~\ref{thm:tr-asymptotics} and Remark~\ref{rem:tr-correlation}).
+Likewise, reverse-coding a single indicator of a block with $p_t\ge3$ changes the estimate, although it leaves $\phi^2$ unchanged; indicators should be coded such that the within-block covariances are positive.
+The HTMT2, being a function of the elementary ratios alone, is invariant under indicator-wise rescaling.
+\end{remark}
+
+\begin{remark}[Minimal requirements]\label{rem:tr-identification}
+The tetrad ratio requires two indicators per factor ($p_1,p_2\ge2$) and (A2), and nothing else.
+With a single indicator in a block there is no cross tetrad, and $\phi$ is not identified without further assumptions (at most the product $\lambda_1\phi$ is).
+The statistic uses the off-diagonal elements of $S$ only, so that unique variances (and Heywood cases) play no role; it requires neither three indicators per factor nor $\phi\neq0$ (for $p_1=p_2=2$ and $\phi=0$ the loadings of the factor model are not identified, whereas $\rho^2(\Sigma)=0$ is), and no iterative estimation.
+For $p_1=p_2=2$ there is a single quadruple and $\hat\rho^2=\tfrac12(q'_{1234}+q''_{1234})(S)$.
+\end{remark}
+
+\subsection{Relation to HTMT, HTMT2 and the correction for attenuation}\label{sec:tr-htmt}
+
+For a symmetric matrix $A$ let
+\begin{align*}
+\mathrm{HTMT}(A)&=\frac{a_{\cdot\cdot}/(p_1p_2)}{\sqrt{m_1(A)\,m_2(A)}},\\[4pt]
+\mathrm{HTMT2}(A)&=\frac{\bigl(\prod_{a,c}a_{ac}\bigr)^{1/(p_1p_2)}}{\bigl(\prod_{a<b}a_{ab}\bigr)^{1/\{2\binom{p_1}{2}\}}\bigl(\prod_{c<d}a_{cd}\bigr)^{1/\{2\binom{p_2}{2}\}}},
+\end{align*}
+the ratio of the arithmetic (geometric) mean of the cross-block elements to the geometric mean of the two arithmetic (geometric) means of the within-block elements.
+$\mathrm{HTMT}(A)$ requires $m_1(A)m_2(A)>0$; $\mathrm{HTMT2}(A)$ requires all elements involved to be positive.
+Both were proposed for $A=R$ \citep{henseler_new_2015,roemer_htmt2improved_2021}; the statements below hold for $A=S$ as well.
+
+\begin{proposition}[HTMT and HTMT2]\label{prop:tr-htmt}
+Let $A$ be a symmetric $p\times p$ matrix.
+\begin{enumerate}
+\item[(i)] If $m_1(A)m_2(A)>0$,
+\begin{equation}\label{eq:tr-htmt-sq}
+\mathrm{HTMT}(A)^2=\frac{\dfrac{1}{p_1^2p_2^2}\displaystyle\sum_{a,b}\sum_{c,d}a_{ac}a_{bd}}{m_1(A)\,m_2(A)} ,
+\end{equation}
+where the sums run over all $a,b\in I_1$ and $c,d\in I_2$. By \eqref{eq:tr-closed-rho}, $\rho^2(A)$ is $\mathrm{HTMT}(A)^2$ with all products that share an indicator ($a=b$ or $c=d$) removed from the average, and
+\begin{equation}\label{eq:tr-htmt-identity}
+\rho^2(A)=\frac{p_1p_2}{(p_1-1)(p_2-1)}\,\mathrm{HTMT}(A)^2-\frac{\sum_a a_{a\cdot}^2+\sum_c a_{\cdot c}^2-\sum_{a,c}a_{ac}^2}{4\,W_1(A)W_2(A)} .
+\end{equation}
+In particular, $\rho^2(A)=\mathrm{HTMT}(A)^2$ if and only if the $p_1p_2(p_1+p_2-1)$ products that share an indicator have the same mean as those that do not, for instance if all cross-block elements of $A$ are equal.
+\item[(ii)] Assume (A1) with positive loadings, and let $\bar\lambda_t$ and $v_t=p_t^{-1}\sum_{i\in I_t}(\lambda_i-\bar\lambda_t)^2$ be the mean and the variance of the loadings of block $t$. Then $m_t(\Sigma)=\bar\lambda_t^2-v_t/(p_t-1)$ and
+\begin{equation}\label{eq:tr-htmt-limit}
+\mathrm{HTMT}(\Sigma)=\phi\,\sqrt{(1+\kappa_1)(1+\kappa_2)},\qquad \kappa_t=\frac{v_t}{(p_t-1)\,m_t(\Sigma)}\ \ge 0 .
+\end{equation}
+Thus $|\mathrm{HTMT}(\Sigma)|\ge|\phi|$, with equality if and only if $\phi=0$ or the loadings are equal within each block, whereas $\rho^2(\Sigma)=\phi^2$ for all loadings.
+\item[(iii)] If all off-diagonal elements of $A$ are positive, $\mathrm{HTMT2}(A)^2$ is the geometric mean of the $2K$ elementary ratios \eqref{eq:tr-elementary}, whereas $\rho^2(A)$ is their arithmetic mean with weights proportional to $a_{ab}a_{cd}$. The two coincide whenever all elementary ratios are equal; in particular, under (A1) with positive loadings and $\phi>0$, $\mathrm{HTMT2}(\Sigma)^2=\rho^2(\Sigma)=\phi^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $a_{\cdot\cdot}^2=\sum_{a,b}\sum_{c,d}a_{ac}a_{bd}$ gives \eqref{eq:tr-htmt-sq}; \eqref{eq:tr-htmt-identity} follows from \eqref{eq:tr-closed-rho} and $4W_1(A)W_2(A)=p_1(p_1-1)p_2(p_2-1)\,m_1(A)m_2(A)$. Of the $p_1^2p_2^2$ products in \eqref{eq:tr-htmt-sq}, $p_1(p_1-1)p_2(p_2-1)$ share no indicator, and the mean of all products equals the mean of these if and only if it equals the mean of the remaining ones.
+(ii) $\sum_{a\neq b}\lambda_a\lambda_b=p_1^2\bar\lambda_1^2-\sum_a\lambda_a^2=p_1(p_1-1)\bar\lambda_1^2-p_1v_1$ gives $m_1(\Sigma)$, hence $\bar\lambda_1^2/m_1(\Sigma)=1+\kappa_1$, and likewise for block 2; moreover $\sigma_{\cdot\cdot}/(p_1p_2)=\phi\bar\lambda_1\bar\lambda_2$.
+(iii) In the product of all $2K$ elementary ratios each $a_{ac}$ occurs $(p_1-1)(p_2-1)$ times in a numerator, each $a_{ab}$ occurs $2\binom{p_2}{2}$ times and each $a_{cd}$ occurs $2\binom{p_1}{2}$ times in a denominator. Taking the $2K$-th root gives the exponents $2/(p_1p_2)$, $1/\binom{p_1}{2}$ and $1/\binom{p_2}{2}$, i.e.\ $\mathrm{HTMT2}(A)^2$. The statement on $\rho^2(A)$ is \eqref{eq:tr-pooled}; a weighted arithmetic and a geometric mean of equal numbers coincide, and under (A1) all elementary ratios of $\Sigma$ equal $\phi^2$.
+\end{proof}
+
+\begin{remark}[Consequences]\label{rem:tr-htmt}
+\emph{(a) HTMT.}
+The HTMT is consistent for $\phi$ only under tau-equivalence in the metric analysed (equal $\lambda_i$ within blocks for $A=S$, equal standardised loadings for $A=R$).
+Otherwise it converges to a value that exceeds $|\phi|$ (if $\phi\neq0$), and $\mathrm{HTMT}(\Sigma)\ge1$ for all $\phi\ge\phi^{*}\coloneqq\{(1+\kappa_1)(1+\kappa_2)\}^{-1/2}<1$.
+That the HTMT presupposes tau-equivalence and is biased upwards otherwise is known \citep{roemer_htmt2improved_2021,ronkko_updated_2022}; \eqref{eq:tr-htmt-limit} gives the exact size of the inconsistency.
+For $\phi^{*}<\phi<1$ a rule that concludes discriminant validity when an upper confidence limit of the HTMT is below one therefore has asymptotic power zero although $\phi<1$, and at $\phi=1$ its type~I error rate tends to zero; the corresponding rule for the tetrad ratio has asymptotic power one and the nominal error rate (Proposition~\ref{prop:tr-test}).
+Example: for standardised loadings $(0.9,0.6,0.3)$ in both blocks, $\kappa_t=1/11$, $\mathrm{HTMT}(\Sigma)=\tfrac{12}{11}\phi$ and $\phi^{*}=11/12\approx0.917$.
+Conversely, in designs with equal loadings within blocks (in the metric analysed) the HTMT, the HTMT2 and the tetrad ratio are indistinguishable to first order (Remark~\ref{rem:tr-firstorder}).
+
+\emph{(b) HTMT2.}
+The tetrad ratio and the HTMT2 aggregate the same $2K$ elementary ratios and have the same population value under (A1). They differ in the following respects.
+(1) Aggregation: weighted arithmetic versus unweighted geometric mean. To first order the HTMT2 gives every elementary ratio the weight $1/(2K)$, the tetrad ratio the weight $\lambda_a\lambda_b\lambda_c\lambda_d/(2W_1W_2)$, which down-weights ratios that involve weak indicators (Remark~\ref{rem:tr-firstorder}).
+(2) Domain: $\rho^2(A)$ is a rational function defined whenever $W_1(A)W_2(A)\neq0$, whereas the HTMT2 is undefined as soon as one of the correlations involved is not positive.
+(3) Invariance: the HTMT2 is the same for $S$ and $R$; the tetrad ratio is not (Proposition~\ref{prop:tr-invariance}).
+(4) Interpretation: $1-\rho^2(A)$ is linear in the cross tetrads, see \eqref{eq:tr-meantetrad}, which makes $\phi^2=1$ a statement about a mean tetrad; $\log\mathrm{HTMT2}(A)$ is linear in the logarithms of the elements of $A$.
+(5) Inference: \citet{roemer_htmt2improved_2021} rely on bootstrap confidence intervals; for the tetrad ratio an analytic standard error is given below. (This is not an intrinsic difference: the delta method of Theorem~\ref{thm:tr-asymptotics} applies to the HTMT2 as well, with $\partial\,\mathrm{HTMT2}(A)^2/\partial a_{ac}=2\,\mathrm{HTMT2}(A)^2/(p_1p_2\,a_{ac})$ and $\partial\,\mathrm{HTMT2}(A)^2/\partial a_{ab}=-\mathrm{HTMT2}(A)^2/\{\binom{p_1}{2}a_{ab}\}$, analogously for $a_{cd}$.)
+
+\emph{(c) Correction for attenuation.}
+For $p_1=p_2=2$, $\mathrm{HTMT}(R)=\tfrac14(r_{13}+r_{14}+r_{23}+r_{24})/\sqrt{r_{12}r_{34}}$ is the correction for attenuation of \citet{spearman_proof_1904} with the arithmetic mean of the four cross-correlations in the numerator, and $\mathrm{HTMT2}(R)$ is the variant with the geometric mean, which Spearman prescribes when the measurements differ in accuracy.
+The tetrad ratio is neither: $\hat\rho^2_R=\tfrac12(q'+q'')$ is the arithmetic mean of Costner's two estimates, while $\mathrm{HTMT2}(R)^2=(q'q'')^{1/2}$ is their geometric mean. Hence $\hat\rho^2_R\ge\mathrm{HTMT2}(R)^2$ if $q',q''>0$, with equality if and only if the sample tetrad $r_{13}r_{24}-r_{14}r_{23}$ vanishes, and the two are asymptotically equivalent (Remark~\ref{rem:tr-firstorder}). All three are disattenuated correlations in Spearman's sense; only the last two are consistent for congeneric indicators.
+\end{remark}
+
+\subsection{Asymptotic distribution, standard error and test}\label{sec:tr-asymptotics}
+
+Let $p^{*}=p(p-1)/2$, and let $\boldsymbol\sigma=(\sigma_{ij})_{i<j}$ and $\boldsymbol s=(s_{ij})_{i<j}$ be the vectors of the $p^{*}$ off-diagonal elements of $\Sigma$ and $S$.
+Under (A3), $\sqrt n(\boldsymbol s-\boldsymbol\sigma)\to N(0,\Omega)$ in distribution, where
+\begin{equation}\label{eq:tr-omega}
+\Omega_{ij,kl}=\sigma_{ijkl}-\sigma_{ij}\sigma_{kl},\qquad
+\sigma_{ijkl}=\operatorname{E}\{(x_i-\mu_i)(x_j-\mu_j)(x_k-\mu_k)(x_l-\mu_l)\},
+\end{equation}
+with $\mu_i=\operatorname{E}(x_i)$ \citep{browne_asymptotically_1984}; for normal $x$, $\Omega_{ij,kl}=\sigma_{ik}\sigma_{jl}+\sigma_{il}\sigma_{jk}$.
+With $z_\nu=x_\nu-\bar x$ and $\tilde s_{ij}=n^{-1}\sum_{\nu}z_{\nu i}z_{\nu j}$, the distribution-free estimator $\hat\Omega$ has elements $\hat\Omega_{ij,kl}=n^{-1}\sum_{\nu=1}^n z_{\nu i}z_{\nu j}z_{\nu k}z_{\nu l}-\tilde s_{ij}\tilde s_{kl}$.
+
+\begin{theorem}[Asymptotic normality]\label{thm:tr-asymptotics}
+Assume (A3) and $W_1(\Sigma)W_2(\Sigma)\neq0$; (A1) is not required.
+\begin{enumerate}
+\item[(i)] $\hat\rho^2\to\rho^2(\Sigma)$ in probability and
+\[
+\sqrt n\,\bigl\{\hat\rho^2-\rho^2(\Sigma)\bigr\}\ \to\ N(0,\omega^2)\quad\text{in distribution},\qquad \omega^2=\boldsymbol g^{\top}\Omega\,\boldsymbol g,
+\]
+where $\boldsymbol g=(G_{ij})_{i<j}$ is the gradient of $\rho^2$ with respect to $\boldsymbol\sigma$ and $G=G(\Sigma)$ is the symmetric $p\times p$ matrix with zero diagonal and
+\begin{equation}\label{eq:tr-gradient}
+\begin{aligned}
+G_{ab}(A)&=-\frac{\rho^2(A)}{W_1(A)},\qquad G_{cd}(A)=-\frac{\rho^2(A)}{W_2(A)},\\[4pt]
+G_{ac}(A)&=\frac{M_{ac}(A)}{2\,W_1(A)W_2(A)},\qquad M_{ac}(A)=a_{\cdot\cdot}-a_{a\cdot}-a_{\cdot c}+a_{ac},
+\end{aligned}
+\end{equation}
+for $a\neq b$ in $I_1$ and $c\neq d$ in $I_2$; $M_{ac}(A)=\sum_{b\neq a}\sum_{d\neq c}a_{bd}$ is the total of the cross block after deleting row $a$ and column $c$.
+\item[(ii)] $\sum_{i<j}G_{ij}(A)\,a_{ij}=0$ for every $A$.
+\item[(iii)] Under (A1) and (A2), $\rho^2(\Sigma)=\phi^2$ and, with $\Lambda_t=\sum_{i\in I_t}\lambda_i$,
+\begin{equation}\label{eq:tr-gradient-pop}
+G_{ab}=-\frac{\phi^2}{W_1},\qquad G_{cd}=-\frac{\phi^2}{W_2},\qquad
+G_{ac}=\frac{\phi\,(\Lambda_1-\lambda_a)(\Lambda_2-\lambda_c)}{2\,W_1W_2} .
+\end{equation}
+In particular, $\boldsymbol g=0$ if and only if $\phi=0$.
+\item[(iv)] Let $\hat G=G(S)$, $\hat{\boldsymbol g}=(\hat G_{ij})_{i<j}$ and $\hat\psi_\nu=\tfrac12z_\nu^{\top}\hat G z_\nu=\sum_{i<j}\hat G_{ij}z_{\nu i}z_{\nu j}$. Then
+\begin{equation}\label{eq:tr-se}
+\begin{aligned}
+\hat\omega^2&\coloneqq\hat{\boldsymbol g}^{\top}\hat\Omega\,\hat{\boldsymbol g}=\frac1n\sum_{\nu=1}^n\hat\psi_\nu^2\ \to\ \omega^2\quad\text{in probability},\\
+\operatorname{se}(\hat\rho^2)&\coloneqq\frac{\hat\omega}{\sqrt n}=\frac1n\Bigl(\sum_{\nu=1}^n\hat\psi_\nu^2\Bigr)^{1/2},
+\end{aligned}
+\end{equation}
+and if $\omega^2>0$, $\{\hat\rho^2-\rho^2(\Sigma)\}/\operatorname{se}(\hat\rho^2)\to N(0,1)$ in distribution.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $\rho^2$ is a rational function of the off-diagonal elements, continuously differentiable on the open set $\{W_1W_2\neq0\}$, so the delta method applies.
+By \eqref{eq:tr-closed}, $N(A)=\tfrac12\sum_{a\neq b}\sum_{c\neq d}a_{ac}a_{bd}$, in which $a_{ac}$ multiplies exactly the elements $a_{bd}$ with $b\neq a$, $d\neq c$; hence $\partial N/\partial a_{ac}=M_{ac}$. Further $\partial W_1/\partial a_{ab}=1$, so $\partial\rho^2/\partial a_{ab}=-N/(2W_1^2W_2)=-\rho^2/W_1$, and similarly for $a_{cd}$.
+(ii) $\sum_{a,c}a_{ac}M_{ac}(A)=2N(A)$ by \eqref{eq:tr-closed}, so the sum equals $-\rho^2-\rho^2+2\rho^2=0$ (Euler's identity for the function $\rho^2$, which is homogeneous of degree zero).
+(iii) $M_{ac}(\Sigma)=\phi\sum_{b\neq a}\lambda_b\sum_{d\neq c}\lambda_d$ by \eqref{eq:tr-model}. If $\phi\neq0$, then $G_{ab}\neq0$.
+(iv) $\hat\Omega\to\Omega$ by the law of large numbers, which requires finite fourth moments only, and $\hat{\boldsymbol g}\to\boldsymbol g$ by continuity. By the definition of $\hat\Omega$, $\hat{\boldsymbol g}^{\top}\hat\Omega\hat{\boldsymbol g}=n^{-1}\sum_\nu\hat\psi_\nu^2-(\sum_{i<j}\hat G_{ij}\tilde s_{ij})^2$, and the last term vanishes by (ii) because $\tilde s_{ij}$ is proportional to $s_{ij}$. The last claim is Slutsky's lemma.
+\end{proof}
+
+\begin{remark}[Regularity conditions and edge cases]\label{rem:tr-regularity}
+\emph{(a) Non-degeneracy.} $\omega^2>0$ if $\boldsymbol g\neq0$ and $\Omega$ is positive definite. The latter fails only if some non-trivial quadratic form $\sum_{i<j}c_{ij}(x_i-\mu_i)(x_j-\mu_j)$ is almost surely constant; it holds, e.g., for every non-singular normal distribution.
+
+\emph{(b) $\phi=0$.} Then $\boldsymbol g=0$ and $\omega^2=0$: the limit in Theorem~\ref{thm:tr-asymptotics} is degenerate, $\hat\rho^2$ is of order $n^{-1}$, and $n\hat\rho^2$ converges to a quadratic form in normal variables (with expectation one for normal data). Normal-theory intervals are then not valid (in simulations they over-cover), and $\hat\rho^2<0$ occurs with substantial probability, in which case $\hat\rho$ is undefined. This is immaterial for discriminant validity, which concerns the neighbourhood of $\phi^2=1$, but $\phi\neq0$ is needed for Theorem~\ref{thm:tr-asymptotics} to be useful and not only for the square root in Proposition~\ref{prop:tr-test}.
+
+\emph{(c) $\phi^2=1$.} Nothing special happens at the null value. $\rho^2(\cdot)$ is smooth in a full neighbourhood of $\Sigma$, the statistic is not confined to $[0,1]$ and exceeds one with probability tending to $1/2$, so $\phi^2=1$ is not a boundary point for $\hat\rho^2$ and the normal limit holds under the null hypothesis.
+
+\emph{(d) $\phi=-1$.} Because $\rho^2(\Sigma)=\phi^2$, the cases $\phi=1$ and $\phi=-1$ are not distinguished; both mean $\xi_1=\pm\xi_2$ almost surely, i.e.\ no discriminant validity. If the factors are oriented such that $\Lambda_1,\Lambda_2>0$, the sign of $\phi$ is that of the sum $\sigma_{\cdot\cdot}$ of the cross-block covariances, which is estimated by the sign of its sample counterpart.
+
+\emph{(e) Denominators.} Under (A2), $W_1(S)W_2(S)\neq0$ with probability tending to one. If the indicators are coded such that $W_t>0$ is expected and nevertheless $W_t(S)\le0$, the data contradict the measurement model and the statistic should not be interpreted.
+\end{remark}
+
+\begin{remark}[Correlation-based version]\label{rem:tr-correlation}
+$\hat\rho^2_R=\rho^2(R)$ depends on all elements of $S$, including the variances, so \eqref{eq:tr-se} does not apply to it.
+Let $P$ be the population correlation matrix and assume $W_1(P)W_2(P)\neq0$. With $\hat G_R=G(R)$, $\hat\beta_i=\sum_{j\neq i}\hat G_{R,ij}r_{ij}$ and standardised observations $\tilde z_{\nu i}=z_{\nu i}/s_{ii}^{1/2}$, the delta method for $R$ as a function of $S$ gives
+\begin{gather*}
+\sqrt n\,\bigl\{\hat\rho^2_R-\rho^2(P)\bigr\}\to N(0,\omega_R^2),\qquad
+\hat\omega_R^2=\frac1n\sum_{\nu=1}^n\bigl(\hat\psi^{R}_\nu\bigr)^2,\\
+\hat\psi^{R}_\nu=\tfrac12\,\tilde z_\nu^{\top}\bigl\{\hat G_R-\operatorname{diag}(\hat\beta_1,\dots,\hat\beta_p)\bigr\}\tilde z_\nu ,
+\end{gather*}
+because $\partial r_{ij}/\partial s_{ij}=(s_{ii}s_{jj})^{-1/2}$ and $\partial r_{ij}/\partial s_{ii}=-r_{ij}/(2s_{ii})$. Under (A1) and (A2), $\rho^2(P)=\phi^2$.
+In general $\omega_R^2\neq\omega^2$ and neither version dominates the other; for $p_1=p_2=2$ the two versions coincide.
+\end{remark}
+
+\begin{remark}[First-order comparison with HTMT and HTMT2]\label{rem:tr-firstorder}
+Assume (A1)--(A3) with non-zero loadings and $\phi\neq0$, and let $\hat q_e$, $e=1,\dots,2K$, be the elementary ratios of $S$. Because all of them converge to $\phi^2$ and the weights in \eqref{eq:tr-pooled} sum to one,
+\[
+\hat\rho^2-\phi^2=\sum_{e}w_e\,(\hat q_e-\phi^2)+o_p(n^{-1/2}),\qquad w_e=\frac{\lambda_a\lambda_b\lambda_c\lambda_d}{2\,W_1W_2},
+\]
+and, for positive loadings and $\phi>0$, $\mathrm{HTMT2}(S)^2-\phi^2=(2K)^{-1}\sum_e(\hat q_e-\phi^2)+o_p(n^{-1/2})$.
+Hence the two are asymptotically equivalent whenever the two linear combinations coincide, which is the case if the loadings are equal within each block, and always if $p_1=p_2=2$ (where $w_e=\tfrac12$).
+If the loadings are equal within each block, the gradient of $\mathrm{HTMT}(\cdot)^2$ at $\Sigma$ also equals \eqref{eq:tr-gradient-pop} (both have cross-block elements $2\phi/(p_1p_2\lambda_a\lambda_c)$ and within-block elements $-\phi^2/W_t$), so that $\mathrm{HTMT}(S)^2$, $\mathrm{HTMT2}(S)^2$ and $\hat\rho^2$ are then asymptotically equivalent.
+With unequal loadings the asymptotic variances differ; in the normal-theory examples we computed, that of the tetrad ratio was the smaller one (e.g.\ $n\operatorname{Var}\approx4.2$ versus $9.3$ for standardised loadings $(0.9,0.6,0.3)$ in both blocks and $\phi=0.8$), but we do not claim this ordering in general.
+\end{remark}
+
+\begin{proposition}[Confidence intervals and test]\label{prop:tr-test}
+Assume (A1)--(A3) and that $\Omega$ is positive definite, so that $\omega^2>0$ if and only if $\phi\neq0$. Fix $\alpha\in(0,1)$, let $z=z_{1-\alpha/2}$ be the standard normal quantile, $\operatorname{se}=\operatorname{se}(\hat\rho^2)$ as in \eqref{eq:tr-se}, and
+\[
+L=\hat\rho^2-z\operatorname{se},\qquad U=\hat\rho^2+z\operatorname{se},\qquad Z=\frac{\hat\rho^2-1}{\operatorname{se}} .
+\]
+\begin{enumerate}
+\item[(i)] Let $\phi\neq0$. Then $[L,U]$ is a confidence interval for $\phi^2$ with asymptotic coverage $1-\alpha$. Moreover $\sqrt n(\hat\rho-|\phi|)\to N(0,\omega^2/(4\phi^2))$, so that $\operatorname{se}(\hat\rho)=\operatorname{se}/(2\hat\rho)$ and $\hat\rho\pm z\operatorname{se}/(2\hat\rho)$ is an asymptotic $1-\alpha$ interval for $|\phi|$. So is $[\sqrt{\max(L,0)},\sqrt{U}]$, which (for $U\ge0$) covers $|\phi|$ exactly when $[L,U]$ covers $\phi^2$.
+\item[(ii)] \emph{Test of $H_0\colon\phi^2=1$ against $H_1\colon\phi^2<1$.} Conclude discriminant validity (reject $H_0$) if and only if
+\begin{equation}\label{eq:tr-rule}
+U<1,\qquad\text{equivalently}\qquad Z<-z_{1-\alpha/2}.
+\end{equation}
+This test has asymptotic level $\alpha/2$, for $\phi=1$ as well as $\phi=-1$, and is consistent against every $\phi^2<1$, with power approximately $\Phi\bigl(\sqrt n(1-\phi^2)/\omega-z_{1-\alpha/2}\bigr)$, where $\Phi$ is the standard normal distribution function. Its $p$-value is $\Phi(Z)$.
+\item[(iii)] The corresponding rule on the $\rho$ scale, $\hat\rho^2>0$ and $\hat\rho+z\operatorname{se}/(2\hat\rho)<1$, implies \eqref{eq:tr-rule} but not conversely. It has the same asymptotic level and is consistent against every $\phi$ with $0<\phi^2<1$; at $\phi=0$ it is not, because $\hat\rho^2<0$ then has non-vanishing probability.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) and (ii) follow from Theorem~\ref{thm:tr-asymptotics}, Proposition~\ref{prop:tr-identity}(ii) and the delta method for the square root; note that $\Pr(U<1)=\Pr(Z<-z_{1-\alpha/2})\to\alpha/2$ if $\phi^2=1$, and $U\to\phi^2<1$ in probability otherwise (also for $\phi=0$).
+(iii) Write $r=\hat\rho>0$. If $r+z\operatorname{se}/(2r)<1$, then $z\operatorname{se}<2r(1-r)$ and $U=r^2+z\operatorname{se}<2r-r^2=1-(1-r)^2\le1$. Moreover, the rule is equivalent to $Z\cdot2\hat\rho/(1+\hat\rho)<-z$, and $2\hat\rho/(1+\hat\rho)\to1$ in probability if $\phi^2=1$.
+\end{proof}
+
+\begin{remark}[Use with two-sided intervals; computation]\label{rem:tr-computation}
+The event that the upper limit of a two-sided interval with confidence level $1-\alpha$ lies below one is a one-sided test at level $\alpha/2$.
+For the confidence levels $0.90$, $0.95$ and $0.99$ used in the simulation study, the rule \eqref{eq:tr-rule} therefore has asymptotic type~I error rates $0.05$, $0.025$ and $0.005$; the remaining $\alpha/2$ of the non-coverage under $H_0$ consists of intervals lying entirely above one, which are not evidence for discriminant validity.
+If the interval is computed on the $\rho$ scale, the rule is slightly more conservative in finite samples by Proposition~\ref{prop:tr-test}(iii). If $\hat\rho^2\le0$, $\hat\rho$ and its standard error are undefined, while \eqref{eq:tr-rule} remains applicable; we therefore recommend to test on the $\rho^2$ scale and to report $[\sqrt{\max(L,0)},\sqrt{U}]$ as interval for $|\phi|$.
+
+The computation requires $O(np^2)$ operations and no $p^{*}\times p^{*}$ matrix:
+(1) compute $S$, the cross block, its row sums, column sums and total, and $W_1(S)$, $W_2(S)$;
+(2) $\hat\rho^2$ from \eqref{eq:tr-closed-rho};
+(3) $\hat G$ from \eqref{eq:tr-gradient};
+(4) $\hat\psi_\nu=\tfrac12z_\nu^{\top}\hat Gz_\nu$ for the centred observations and $\operatorname{se}(\hat\rho^2)=n^{-1}(\sum_\nu\hat\psi_\nu^2)^{1/2}$;
+(5) $U$ and the decision \eqref{eq:tr-rule}.
+\end{remark}
+
+\subsection{One degree of freedom versus the joint test of all cross tetrads}\label{sec:tr-joint}
+
+Let $\boldsymbol\tau(\boldsymbol\sigma)\in\mathbb{R}^{m}$ be the vector of all $m=2K$ cross tetrads as a function of the off-diagonal covariances, $J(\boldsymbol\sigma)=\partial\boldsymbol\tau/\partial\boldsymbol\sigma^{\top}$ its $m\times p^{*}$ Jacobian, and $\mathcal{V}=\{\boldsymbol\sigma\in\mathbb{R}^{p^{*}}:\sigma_{ij}\neq0\text{ for all }i<j\}$.
+
+\begin{proposition}[What the joint hypothesis is]\label{prop:tr-joint}
+The cross tetrads have the following joint properties.
+\begin{enumerate}
+\item[(i)] For $\boldsymbol\sigma\in\mathcal{V}$ the following are equivalent: (a) $\boldsymbol\tau(\boldsymbol\sigma)=0$; (b) all tetrads of the $p$ indicators vanish; (c) there are $\epsilon\in\{-1,1\}$ and $\lambda_1,\dots,\lambda_p\neq0$ with $\sigma_{ij}=\epsilon\lambda_i\lambda_j$ for all $i<j$. With $\epsilon=1$, (c) is the covariance structure of the one-factor model for all $p$ indicators; $\epsilon=-1$ does not correspond to a factor model and cannot occur if, e.g., all $\sigma_{ij}$ are positive.
+\item[(ii)] At every $\boldsymbol\sigma\in\mathcal{V}$ with $\boldsymbol\tau(\boldsymbol\sigma)=0$, $\operatorname{rank}J(\boldsymbol\sigma)=p(p-3)/2$, and the null space of $J(\boldsymbol\sigma)$ is the tangent space $\{(\sigma_{ij}(u_i+u_j))_{i<j}:u\in\mathbb{R}^p\}$ of the set described in (c).
+\item[(iii)] Assume \eqref{eq:tr-model} with non-zero loadings and $\phi^2=1$, and let $\mathcal{T}_1=\operatorname{span}\{\partial\boldsymbol\sigma/\partial\lambda_i\}$ and $\mathcal{T}_2=\mathcal{T}_1+\operatorname{span}\{\partial\boldsymbol\sigma/\partial\phi\}$ be the tangent spaces of the one-factor and of the two-factor model. Then $\mathcal{T}_1$ is the null space of $J$, $\dim\mathcal{T}_2=p+1$, and the row space $\mathcal{T}_1^{\perp}$ of $J$, of dimension $p(p-3)/2$, contains the $\{p(p-3)/2-1\}$-dimensional space $\mathcal{T}_2^{\perp}$. The gradient $\boldsymbol g$ of the tetrad ratio lies in $\mathcal{T}_1^{\perp}$ but not in $\mathcal{T}_2^{\perp}$: $\boldsymbol g^{\top}\partial\boldsymbol\sigma/\partial\lambda_i=0$ for all $i$ and $\boldsymbol g^{\top}\partial\boldsymbol\sigma/\partial\phi=2\phi$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $\boldsymbol\sigma\in\mathcal{V}$ and $\boldsymbol\tau(\boldsymbol\sigma)=0$, i.e.
+\begin{equation}\label{eq:tr-star}
+\sigma_{ab}\sigma_{cd}=\sigma_{ac}\sigma_{bd}=\sigma_{ad}\sigma_{bc}\qquad\text{for all }a\neq b\text{ in }I_1,\ c\neq d\text{ in }I_2 .
+\end{equation}
+Tetrads with two indicators in each block vanish by \eqref{eq:tr-star}.
+For distinct $a,b,b'\in I_1$ and $c\in I_2$ choose $d\in I_2$, $d\neq c$. By \eqref{eq:tr-star}, $\sigma_{ab}\sigma_{cd}=\sigma_{ad}\sigma_{bc}$ and $\sigma_{ab'}\sigma_{cd}=\sigma_{ad}\sigma_{b'c}$, hence $\sigma_{ab}\sigma_{b'c}\sigma_{cd}=\sigma_{ad}\sigma_{bc}\sigma_{b'c}=\sigma_{ab'}\sigma_{bc}\sigma_{cd}$ and, as $\sigma_{cd}\neq0$, $\sigma_{ab}\sigma_{b'c}=\sigma_{ab'}\sigma_{bc}$. By symmetry all tetrads of $\{a,b,b',c\}$ vanish, and likewise with the roles of the blocks exchanged.
+For distinct $a,a',b,b'\in I_1$ and $c\neq d$ in $I_2$, \eqref{eq:tr-star} gives $\sigma_{ab}\sigma_{a'b'}\sigma_{cd}^2=\sigma_{ac}\sigma_{bd}\,\sigma_{a'c}\sigma_{b'd}$ and $\sigma_{aa'}\sigma_{bb'}\sigma_{cd}^2=\sigma_{ac}\sigma_{a'd}\,\sigma_{bc}\sigma_{b'd}$, and the right-hand sides agree because $\sigma_{a'c}\sigma_{bd}=\sigma_{a'd}\sigma_{bc}$. This proves (b).
+Given (b), $\eta_i\coloneqq\sigma_{ij}\sigma_{ik}/\sigma_{jk}$ does not depend on the choice of $j\neq k$ different from $i$ (changing $k$ to $l$ leaves $\eta_i$ unchanged because $\sigma_{ik}\sigma_{jl}=\sigma_{il}\sigma_{jk}$), and $\eta_i\eta_j=\sigma_{ij}^2>0$. So all $\eta_i$ have the same sign $\epsilon$. Put $\lambda_1=|\eta_1|^{1/2}$ and $\lambda_j=\epsilon\sigma_{1j}/\lambda_1$ for $j\ge2$; then $\epsilon\lambda_1\lambda_j=\sigma_{1j}$ and $\epsilon\lambda_j\lambda_k=\sigma_{1j}\sigma_{1k}/\eta_1=\sigma_{jk}$, which is (c). That (c) implies (a) is immediate.
+
+(ii) On the set $\{\boldsymbol\tau=0\}\cap\mathcal{V}$,
+\[
+\mathrm{d}\tau'_{abcd}=\sigma_{ab}\sigma_{cd}\Bigl(\frac{\mathrm{d}\sigma_{ab}}{\sigma_{ab}}+\frac{\mathrm{d}\sigma_{cd}}{\sigma_{cd}}-\frac{\mathrm{d}\sigma_{ac}}{\sigma_{ac}}-\frac{\mathrm{d}\sigma_{bd}}{\sigma_{bd}}\Bigr),
+\]
+since $\sigma_{ab}\sigma_{cd}=\sigma_{ac}\sigma_{bd}$, and analogously for $\tau''_{abcd}$. Thus $J=\operatorname{diag}(\boldsymbol\pi)\,B\,\operatorname{diag}(\boldsymbol\sigma)^{-1}$, where $\boldsymbol\pi$ collects the products $\sigma_{ab}\sigma_{cd}$ and $B$ is the constant $m\times p^{*}$ matrix with rows $\boldsymbol e_{ab}+\boldsymbol e_{cd}-\boldsymbol e_{ac}-\boldsymbol e_{bd}$ and $\boldsymbol e_{ab}+\boldsymbol e_{cd}-\boldsymbol e_{ad}-\boldsymbol e_{bc}$ ($\boldsymbol e_{ij}$ denoting unit vectors of $\mathbb{R}^{p^{*}}$), so that $\operatorname{rank}J=\operatorname{rank}B$.
+A vector $\boldsymbol\ell$ lies in the null space of $B$ if and only if $\ell_{ab}+\ell_{cd}=\ell_{ac}+\ell_{bd}=\ell_{ad}+\ell_{bc}$ on $\mathcal{Q}$. The argument of (i) with products replaced by sums (no division is needed) shows that then $\ell_{ij}+\ell_{kl}=\ell_{ik}+\ell_{jl}$ for all distinct $i,j,k,l$, and that $\ell_{ij}=u_i+u_j$ with $u_i=\tfrac12(\ell_{ij}+\ell_{ik}-\ell_{jk})$; conversely every such $\boldsymbol\ell$ lies in the null space. As $u\mapsto(u_i+u_j)_{i<j}$ is injective for $p\ge3$, the null space of $B$ has dimension $p$ and $\operatorname{rank}B=p^{*}-p=p(p-3)/2$. The null space of $J$ is $\operatorname{diag}(\boldsymbol\sigma)$ times that of $B$.
+
+(iii) For $\phi^2=1$, \eqref{eq:tr-model} has the form (c), and $\partial\boldsymbol\sigma/\partial\lambda_i=(\sigma_{jk}(u_j+u_k))_{j<k}$ with $u$ equal to $\lambda_i^{-1}$ times the $i$th unit vector of $\mathbb{R}^p$; these $p$ vectors are linearly independent and span the null space of $J$ by (ii). By \eqref{eq:tr-crossvalue}, $J\,\partial\boldsymbol\sigma/\partial\phi$ has the elements $-2\phi\lambda_a\lambda_b\lambda_c\lambda_d\neq0$, so $\partial\boldsymbol\sigma/\partial\phi\notin\mathcal{T}_1$ and $\dim\mathcal{T}_2=p+1$. The row space of $J$ is $\mathcal{T}_1^{\perp}$. Finally, differentiating $\rho^2(\Sigma)=\phi^2$ (Proposition~\ref{prop:tr-identity}) with respect to $\lambda_i$ and $\phi$ gives the statements on $\boldsymbol g$.
+\end{proof}
+
+\begin{remark}[Interpretation]\label{rem:tr-joint}
+Within model (A1), $\phi^2=1$ is a single restriction, and the tetrad ratio tests it through the single contrast $\boldsymbol g$: $Z^2$ is asymptotically $\chi^2_1$ under $H_0$.
+A joint Wald test of $\boldsymbol\tau(\boldsymbol\sigma)=0$ in the manner of \citet{bollen_confirmatory_1993} is a different test. By Proposition~\ref{prop:tr-joint}, its null hypothesis is the one-factor structure of all $p$ indicators, and its degrees of freedom, $p(p-3)/2$, are those of the one-factor model (nine for $p_1=p_2=3$): it is a goodness-of-fit test of the one-factor model against an unrestricted covariance matrix.
+Only one of these degrees of freedom concerns $\phi$; the other $p(p-3)/2-1$ are the overidentifying restrictions of the two-factor model itself (Remark~\ref{rem:tr-kenny-classes}), which hold for every $\phi$.
+Consequently the joint test also rejects when the measurement model (A1) is violated, so that a rejection does not establish $\phi^2<1$; and when (A1) holds, its non-centrality is spread over $p(p-3)/2$ degrees of freedom (the consequences for power are quantified in Remark~\ref{rem:tr-efficiency}).
+Note also that $J$ has rank $p(p-3)/2$ under the null hypothesis but a larger rank at $S$ (14 for $p_1=p_2=3$), so that the estimated covariance matrix of the cross tetrads must be inverted with the rank fixed at $p(p-3)/2$, e.g.\ by selecting non-redundant tetrads.
+\end{remark}
+
+\begin{proposition}[Limits under misspecification]\label{prop:tr-misspec}
+Assume (A3), and let $\Sigma$ satisfy \eqref{eq:tr-model} and (A2) up to one of the following modifications, with $W_1(\Sigma)W_2(\Sigma)\neq0$. Then $\hat\rho^2\to\rho^2(\Sigma)$ in probability (Theorem~\ref{thm:tr-asymptotics}), and:
+\begin{enumerate}
+\item[(i)] \emph{Cross-loading.} If one indicator $a_0\in I_1$ loads on both factors, $x_{a_0}=\mu_{a_0}+\lambda_{a_0}\xi_1+\gamma\xi_2+\varepsilon_{a_0}$, then with $\vartheta=\gamma\phi(\Lambda_1-\lambda_{a_0})$
+\[
+\rho^2(\Sigma)=\frac{\phi^2W_1+\vartheta}{W_1+\vartheta} .
+\]
+Hence $\rho^2(\Sigma)=1$ if $\phi^2=1$, and $\phi^2<\rho^2(\Sigma)<1$ if $\phi^2<1$ and $W_1,\vartheta>0$. More generally, if $\phi^2=1$ then $\rho^2(\Sigma)=1$ for an arbitrary pattern of cross-loadings.
+\item[(ii)] \emph{Within-block error covariance.} If $\operatorname{Cov}(\varepsilon_{a_0},\varepsilon_{b_0})=\theta$ for one pair $a_0\neq b_0$ in $I_1$, then $\rho^2(\Sigma)=\phi^2\,W_1/(W_1+\theta)$.
+\item[(iii)] \emph{Cross-block error covariance.} If $\operatorname{Cov}(\varepsilon_{a_0},\varepsilon_{c_0})=\theta$ for one $a_0\in I_1$ and one $c_0\in I_2$, then
+\[
+\rho^2(\Sigma)=\phi^2+\theta\,\frac{\phi\,(\Lambda_1-\lambda_{a_0})(\Lambda_2-\lambda_{c_0})}{2\,W_1W_2} .
+\]
+\item[(iv)] For a general small perturbation, $\rho^2(\Sigma+E)=\phi^2+\sum_{i<j}G_{ij}E_{ij}+O(\lVert E\rVert^2)$ with $G$ from \eqref{eq:tr-gradient-pop}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Now $\sigma_{a_0b}=\lambda_b(\lambda_{a_0}+\gamma\phi)$ and $\sigma_{ac}=\zeta_a\lambda_c$ with $\zeta_a=\phi\lambda_a$ for $a\neq a_0$ and $\zeta_{a_0}=\phi\lambda_{a_0}+\gamma$. Thus $W_1(\Sigma)=W_1+\vartheta$, and by \eqref{eq:tr-closed} $2N(\Sigma)=(\sum_{a\neq b}\zeta_a\zeta_b)(\sum_{c\neq d}\lambda_c\lambda_d)=4W_2(\phi^2W_1+\vartheta)$. If $\phi=\pm1$, any pattern of cross-loadings yields a one-factor structure $\sigma_{ij}=\tilde\lambda_i\tilde\lambda_j$, for which $N=2W_1W_2$.
+(ii) Only $W_1(\Sigma)=W_1+\theta$ changes.
+(iii) $N(A)$ is affine in each single cross-block element with slope $M_{ac}(A)$, and $M_{a_0c_0}$ does not involve $a_{a_0c_0}$.
+(iv) is a first-order Taylor expansion.
+\end{proof}
+
+\begin{remark}[What the test is and is not sensitive to]\label{rem:tr-sensitivity}
+The rule \eqref{eq:tr-rule} is a test about the functional $\rho^2(\Sigma)$, i.e.\ about the normalised mean cross tetrad; ``$\rho^2(\Sigma)<1$'' means ``$\phi^2<1$'' only under (A1).
+\emph{Cross-loadings} do not affect the size of the test, since $\rho^2(\Sigma)=1$ whenever $\phi^2=1$; for $\phi^2<1$ and positive loadings a cross-loading with $\gamma\phi>0$ moves the limit towards one but not beyond, so that power is reduced while consistency is retained.
+\emph{Error covariances} do affect the size. A positive error covariance within a block (e.g.\ a method or wording effect shared by indicators of the same construct) lowers the limit at $\phi^2=1$ to $W_1/(W_1+\theta)<1$, so that the test concludes discriminant validity with probability tending to one although $\phi^2=1$. A positive error covariance across blocks raises the limit above one and makes the test conservative; negative error covariances act in the opposite directions.
+Departures from (A1) that are orthogonal to $\boldsymbol g$ have no first-order effect. In contrast, the joint test of Remark~\ref{rem:tr-joint} reacts to every departure from the one-factor structure.
+\end{remark}
+
+\subsection{Efficiency}\label{sec:tr-efficiency}
+
+The tetrad ratio gives the cross tetrads equal weights. This is convenient but not the minimum-variance combination.
+
+\begin{proposition}[Efficiency bound and optimal weights]\label{prop:tr-efficiency}
+Assume (A1) with non-zero loadings and $\phi\neq0$, (A3), and that $\Omega$ is positive definite. Let $D=\partial\boldsymbol\sigma/\partial(\lambda_1,\dots,\lambda_p,\phi)$ be the $p^{*}\times(p+1)$ Jacobian of \eqref{eq:tr-model}, $\boldsymbol e_{p+1}$ the last unit vector of $\mathbb{R}^{p+1}$, and
+\[
+\omega^2_{\mathrm{opt}}\coloneqq4\phi^2\,\boldsymbol e_{p+1}^{\top}\bigl(D^{\top}\Omega^{-1}D\bigr)^{-1}\boldsymbol e_{p+1}.
+\]
+\begin{enumerate}
+\item[(i)] $D$ has rank $p+1$. Let $f(S)$ be an estimator of $\phi^2$ that is differentiable at $\Sigma$ and satisfies $f(\Sigma(\lambda,\phi,\theta))=\phi^2$ for all parameter values in a neighbourhood of the true ones, where $\Sigma(\lambda,\phi,\theta)$ has the off-diagonal elements \eqref{eq:tr-model} and the diagonal elements $\lambda_i^2+\theta_i$ with free unique variances $\theta_i$. Then the partial derivatives of $f$ with respect to the diagonal elements vanish at $\Sigma$, and the asymptotic variance of $\sqrt n\{f(S)-\phi^2\}$ is at least $\omega^2_{\mathrm{opt}}$.
+\item[(ii)] Let $\hat{\boldsymbol q}$ be the vector of the $m=2K$ elementary ratios of $S$, $\Gamma$ the asymptotic covariance matrix of $\sqrt n\,\hat{\boldsymbol q}$, and $\mathbf 1$ the vector of ones. For weights $\hat{\boldsymbol w}\to\boldsymbol w$ in probability with $\mathbf 1^{\top}\hat{\boldsymbol w}=1$, $\sqrt n(\hat{\boldsymbol w}^{\top}\hat{\boldsymbol q}-\phi^2)\to N(0,\boldsymbol w^{\top}\Gamma\boldsymbol w)$, and
+\[
+\min_{\mathbf 1^{\top}\boldsymbol w=1}\boldsymbol w^{\top}\Gamma\boldsymbol w=\bigl(\mathbf 1^{\top}\Gamma^{+}\mathbf 1\bigr)^{-1}=\omega^2_{\mathrm{opt}},
+\qquad\text{attained at }\boldsymbol w_{\mathrm{opt}}=\Gamma^{+}\mathbf 1/(\mathbf 1^{\top}\Gamma^{+}\mathbf 1),
+\]
+where $\Gamma^{+}$ is the Moore--Penrose inverse ($\Gamma$ has rank $p(p-3)/2$).
+\item[(iii)] The tetrad ratio corresponds to $w_e=\lambda_a\lambda_b\lambda_c\lambda_d/(2W_1W_2)$, so that $\omega^2\ge\omega^2_{\mathrm{opt}}$. Equality holds if the indicators are parallel within blocks (equal loadings and equal unique variances) and $\Omega$ is invariant under permutations of the indicators within blocks, as it is for normal data.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Write $\ell_{ij}=\log|\sigma_{ij}|$, $u_i=\log|\lambda_i|$ and $u_0=\log|\phi|$. By \eqref{eq:tr-model}, $\ell_{ab}=u_a+u_b$, $\ell_{cd}=u_c+u_d$ and $\ell_{ac}=u_a+u_c+u_0$, which is a linear map of $(u_1,\dots,u_p,u_0)$. If it vanishes, then $u_a+u_c=-u_0$ for all $a\in I_1$, $c\in I_2$, so $u$ is constant on each block, and $u_a+u_b=0$, $u_c+u_d=0$ force both constants and $u_0$ to be zero. Hence the map is injective and $D$, which is its matrix pre- and post-multiplied by non-singular diagonal matrices, has rank $p+1$.
+Differentiating $f(\Sigma(\lambda,\phi,\theta))=\phi^2$ with respect to $\theta_i$ gives $\partial f/\partial\sigma_{ii}=0$; differentiating with respect to $(\lambda,\phi)$ then gives $D^{\top}\boldsymbol g_f=2\phi\,\boldsymbol e_{p+1}$ for the vector $\boldsymbol g_f$ of off-diagonal partial derivatives, and the asymptotic variance is $\boldsymbol g_f^{\top}\Omega\boldsymbol g_f$. The minimum of $\boldsymbol g^{\top}\Omega\boldsymbol g$ subject to $D^{\top}\boldsymbol g=2\phi\,\boldsymbol e_{p+1}$ is attained at $\boldsymbol g_{\mathrm{opt}}=2\phi\,\Omega^{-1}D(D^{\top}\Omega^{-1}D)^{-1}\boldsymbol e_{p+1}$ and equals $\omega^2_{\mathrm{opt}}$, because $\boldsymbol g_{\mathrm{opt}}^{\top}\Omega(\boldsymbol g-\boldsymbol g_{\mathrm{opt}})=0$ for every feasible $\boldsymbol g$.
+
+(ii) Since $\mathbf 1^{\top}\hat{\boldsymbol w}=1$ and all elementary ratios of $\Sigma$ equal $\phi^2$, $\hat{\boldsymbol w}^{\top}\hat{\boldsymbol q}-\phi^2=\hat{\boldsymbol w}^{\top}(\hat{\boldsymbol q}-\phi^2\mathbf 1)$, which gives the limit distribution with $\Gamma=Q\Omega Q^{\top}$, $Q=\partial\boldsymbol q/\partial\boldsymbol\sigma^{\top}$.
+The elementary ratios are monomials, so $Q=-\operatorname{diag}(\boldsymbol q)\,B\,\operatorname{diag}(\boldsymbol\sigma)^{-1}$ with $B$ from the proof of Proposition~\ref{prop:tr-joint}, and $\operatorname{rank}Q=p(p-3)/2$. As $\boldsymbol q(\boldsymbol\sigma(\lambda,\phi))=\phi^2\mathbf 1$ identically, $QD=2\phi\,\mathbf 1\boldsymbol e_{p+1}^{\top}$. Hence $\mathcal{A}=\{Q^{\top}\boldsymbol w:\mathbf 1^{\top}\boldsymbol w=1\}$ is contained in $\mathcal{B}=\{\boldsymbol g:D^{\top}\boldsymbol g=2\phi\,\boldsymbol e_{p+1}\}$, and $Q^{\top}\boldsymbol w=0$ implies $\mathbf 1^{\top}\boldsymbol w=0$. Both are affine spaces of dimension $p(p-3)/2-1$ (for $\mathcal{A}$ this is $\operatorname{rank}Q-1$, for $\mathcal{B}$ it is $p^{*}-p-1$), so $\mathcal{A}=\mathcal{B}$ and the minimum over $\mathcal{A}$ equals that of (i). The formula for $\boldsymbol w_{\mathrm{opt}}$ is the usual one, valid because $\mathbf 1=(2\phi)^{-1}Q\,\partial\boldsymbol\sigma/\partial\phi$ lies in the column space of $\Gamma$.
+
+(iii) The weights are those of Remark~\ref{rem:tr-firstorder}. In the parallel case the minimisation problem in (i) is invariant under permutations of the indicators within blocks, hence so is its unique solution $\boldsymbol g_{\mathrm{opt}}$. A feasible $\boldsymbol g$ with this invariance has three distinct elements (within block 1, within block 2, across blocks), which are determined uniquely by $D^{\top}\boldsymbol g=2\phi\,\boldsymbol e_{p+1}$; the gradient \eqref{eq:tr-gradient-pop} is feasible and invariant, hence equal to $\boldsymbol g_{\mathrm{opt}}$.
+\end{proof}
+
+\begin{remark}[Optimal weighting and the $\chi^2$ difference test]\label{rem:tr-efficiency}
+\emph{(a) What optimal weighting is.} By Proposition~\ref{prop:tr-efficiency}, the optimally weighted combination of the elementary ratios attains the bound for all estimators of $\phi^2$ of the kind described in part (i), i.e.\ smooth functions of $S$ that are consistent under the model; the diagonal of $S$ carries no first-order information. The bound $\omega^2_{\mathrm{opt}}$ is the asymptotic variance of the minimum-distance estimator of $\phi^2$ in the two-factor model with weight matrix $\Omega^{-1}$, i.e.\ of the asymptotically distribution-free estimator of \citet{browne_asymptotically_1984}. Optimal weighting therefore reproduces, to first order, the confirmatory factor analysis estimate of $\phi^2$. The optimal weights depend on $\Omega$ and the loadings and need not be positive.
+
+\emph{(b) Size of the loss.} For normal data the maximum likelihood estimator is asymptotically efficient, so that its asymptotic variance equals $\omega^2_{\mathrm{opt}}$ computed with the normal-theory $\Omega$ (a standard result, see \citealp{browne_asymptotically_1984}, which we use without proof). The asymptotic relative efficiency of the tetrad ratio, $\omega^2_{\mathrm{opt}}/\omega^2$, is then one for parallel indicators; for equal loadings with unique variances $(0.6,0.5,0.2)$ in both blocks it decreases from $0.92$ at $\phi=0.7$ to $0.78$ at $\phi=1$; for standardised loadings $(0.9,0.6,0.3)$ in both blocks it is $0.42$ at $\phi=0.8$ and $0.29$ at $\phi=1$. The loss is thus moderate for homogeneous and substantial for strongly heterogeneous loadings.
+
+\emph{(c) Relation to the $\chi^2$ difference test.} Let $T_d$ be the normal-theory $\chi^2$ difference statistic for $\phi$ fixed at one, with $\phi$ unrestricted in the unconstrained model. Under normality, (A1) and $H_0$ or local alternatives $\phi_n^2=1-h/\sqrt n$, standard likelihood theory gives $T_d=Z_{\mathrm{ML}}^2+o_p(1)$ with $Z_{\mathrm{ML}}=\sqrt n(\hat\phi^2_{\mathrm{ML}}-1)/\omega_{\mathrm{opt}}$. Combined with (a) and (b), the $\chi^2$ difference test is asymptotically equivalent to the test \eqref{eq:tr-rule} based on the optimally weighted statistic (two-sided at level $\alpha$, or one-sided at level $\alpha/2$ when only $\hat\phi_{\mathrm{ML}}<1$ counts), and the Pitman efficiency of the tetrad-ratio test relative to the $\chi^2$ difference test is $\omega^2_{\mathrm{opt}}/\omega^2$. We have not proved the first statement beyond this appeal to standard theory; in simulations the correlation between $T_d$ and the squared optimally weighted statistic was $0.98$ and $0.94$ in the two designs of (b) under $H_0$.
+
+\emph{(d) Joint test.} Under the same local alternatives, $Z\to N(-h/\omega,1)$, whereas the joint Wald statistic of Remark~\ref{rem:tr-joint} is asymptotically non-central $\chi^2$ with $p(p-3)/2$ degrees of freedom and non-centrality $h^2/\omega^2_{\mathrm{opt}}$ (again by standard theory). In terms of local power, the one-degree-of-freedom test with optimal weights therefore dominates the joint test. For the tetrad ratio the comparison depends on $\omega^2_{\mathrm{opt}}/\omega^2$: with these approximations, at level $0.05$ (one-sided for the two $z$-tests) and for the equal-loading design of (b) with $n=100$ and $\phi=0.95$, the power is $0.71$ for the tetrad ratio, $0.80$ for the optimally weighted statistic and $0.35$ for the joint test; for loadings $(0.9,0.6,0.3)$ with $n=400$ and $\phi=0.9$ the values are $0.57$, $0.96$ and $0.64$. With strongly heterogeneous loadings the joint test can thus be more powerful than the equal-weight tetrad ratio. A one-degree-of-freedom test can also be obtained from tetrads alone, as the difference between the joint statistic and the analogous statistic for the $p(p-3)/2-1$ restrictions of the two-factor model (cf.\ the nested tetrad tests of \citealp{bollen_confirmatory_1993}); by the same standard theory this difference is asymptotically equivalent to the optimally weighted test, not to the tetrad ratio.
+
+\emph{(e) Open point.} Whether feasible optimal weighting is preferable in finite samples is not settled. It requires the inverse of an estimated fourth-moment matrix; in our simulations with plug-in normal-theory weights the one-sided rejection rate under $H_0$ at nominal level $0.05$ was $0.06$ and $0.09$ in the two designs of (b), with $n=1000$ and $n=2000$ (tetrad ratio: $0.05$ in both). We conjecture, but have not shown, that the equal-weight statistic controls the level more reliably in small samples.
+\end{remark}

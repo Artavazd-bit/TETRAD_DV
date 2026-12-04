@@ -1,0 +1,50 @@
+Excerpt (pdftotext -layout) from C. Spearman (1904), The proof and measurement of association between two things,
+American Journal of Psychology 15, 72-101, as reprinted in Int. J. Epidemiol. 2010; 39: 1137-1150; used for Remark 5(c).
+
+                                                     is p with q, for the first pair only correspond at all by
+                                                     the intermediation of the second pair; the real corre-
+                                                     spondence between p and q, shortly r , has been
+                                                                                                                                                                                                 pq
+                                                     ‘‘attenuated’’ into rp’q’.
+                                                          To ascertain the amount of this attenuation, and
+                                                     thereby discover the true correlation, it appears neces-
+                                                     sary to make two or more independent series of observations
+                                                     of both p and q. Then,
+                                                                                                                                                   r0
+                                                                                                                                                         0   0
+                                                                                                                     r        ¼                       pq
+                                                                                                                        pq           pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                                                                                                                            r 0 0  r 0 0
+                                                                                                                                               pp                   qq
+                                                     where rp’q’¼the mean of the correlations between
+                                                                                                   each series of values obtained for p
+                                                                                                   with each series obtained for q.
+                                                                             rp’p’ ¼the average correlation between one and
+                                                                                                  another of these several independently
+                                                                                                  obtained series of values for p.
+                                                                             rq’q’ ¼the same as regards q.
+                                                          and                   r         ¼the required real correlation between the
+                                                                                   pq
+                                                                                                  true objective values of p and q.
+                                                          Thus, if for each characteristic two such indepen-
+                                                     dent series of observations be made, say p                                                                                                                            p q
+                                                                                                                                                                                                                   1           2          1
+                                                     and q , then the true
+                                                                         2
+                                                                                                                     rp q þrp q þrp q þrp q
+                                                                                                    r        ¼ 1 1                            1 2                 2 1                 2 2
+                                                                                                       pq                              pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                                                                                                                   4 rp p rq q
+                                                                                                                                                   1 2                 1 2
+                                                     Should circumstances happen to render, say, p , much
+                                                                                                                                                                                                                   1
+                                                     more accurate than p2, then the correlations involving
+                                                     p1 will be considerably greater than those involving
+                                                     p2. In such case, the numerator of the above fraction
+                                                     must be formed by the geometrical instead of by the
+                                                     arithmetical mean; hereby the accidental errors of the
+                                                     respective observations cease to eliminate one another
+                                                     and therefore double their final influence; they also
+
+                                                     introduce an undue diminution of the fraction.20
+

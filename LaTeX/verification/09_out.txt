@@ -1,0 +1,2 @@
+== 09 staged implementation vs formulas of the text ==
+max |rho_hat (text) - staged tetrad_delta_se()$tetrad| = 3.33e-16 | max |se(rho2)/(2 rho) - staged se| = 1.39e-16 | max |rho_hat - staged tetrad_ratio()| = 3.33e-16 

@@ -1,0 +1,27 @@
+== 06 ML comparison ==
+
+phi=1.00 n=1000 reps=2000 (converged 2000)
+  n*var: phi2_ML=0.1606 | tetrad ratio=0.2026 | optimally weighted ratios=0.1542 | ratio var(ML)/var(TR)=0.792
+  cor(phi2_ML, optimal-weight estimate)=0.9954 | cor(phi2_ML, tetrad ratio)=0.8794
+  H0: mean(Td)=1.044 (chi2_1: 1) | P(Td > 3.841)=0.0590 | P(phi_ML>1)=0.512 | cor(Td, z_opt^2)=0.9772 | cor(Td, z_TR^2)=0.7737
+  one-sided size at alpha=0.050: LR (Td > chi2_{1,1-2a} & phi_ML<1)=0.0525 | tetrad ratio=0.0480 | optimal weights=0.0620
+  one-sided size at alpha=0.025: LR (Td > chi2_{1,1-2a} & phi_ML<1)=0.0295 | tetrad ratio=0.0235 | optimal weights=0.0340
+
+phi=0.97 n=1000 reps=2000 (converged 2000)
+  n*var: phi2_ML=0.2160 | tetrad ratio=0.2641 | optimally weighted ratios=0.2096 | ratio var(ML)/var(TR)=0.818
+  cor(phi2_ML, optimal-weight estimate)=0.9978 | cor(phi2_ML, tetrad ratio)=0.8965
+  one-sided power at alpha=0.050: LR=0.9930 | tetrad ratio=0.9835 | optimal weights=0.9950
+  one-sided power at alpha=0.025: LR=0.9870 | tetrad ratio=0.9600 | optimal weights=0.9895
+
+phi=1.00 n=2000 reps=2000 (converged 2000)
+  n*var: phi2_ML=1.3219 | tetrad ratio=4.5314 | optimally weighted ratios=1.2666 | ratio var(ML)/var(TR)=0.292
+  cor(phi2_ML, optimal-weight estimate)=0.9933 | cor(phi2_ML, tetrad ratio)=0.5528
+  H0: mean(Td)=1.046 (chi2_1: 1) | P(Td > 3.841)=0.0520 | P(phi_ML>1)=0.484 | cor(Td, z_opt^2)=0.9421 | cor(Td, z_TR^2)=0.3132
+  one-sided size at alpha=0.050: LR (Td > chi2_{1,1-2a} & phi_ML<1)=0.0600 | tetrad ratio=0.0520 | optimal weights=0.0860
+  one-sided size at alpha=0.025: LR (Td > chi2_{1,1-2a} & phi_ML<1)=0.0260 | tetrad ratio=0.0250 | optimal weights=0.0435
+
+phi=0.90 n=2000 reps=2000 (converged 2000)
+  n*var: phi2_ML=1.6066 | tetrad ratio=4.5495 | optimally weighted ratios=1.5701 | ratio var(ML)/var(TR)=0.353
+  cor(phi2_ML, optimal-weight estimate)=0.9955 | cor(phi2_ML, tetrad ratio)=0.6132
+  one-sided power at alpha=0.050: LR=1.0000 | tetrad ratio=0.9885 | optimal weights=1.0000
+  one-sided power at alpha=0.025: LR=1.0000 | tetrad ratio=0.9765 | optimal weights=1.0000

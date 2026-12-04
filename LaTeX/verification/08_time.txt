@@ -1,0 +1,1 @@
+Rscript 08_htmt_vs_tetrad_ratio_mc.R > 08_out.txt 2>&1  93.76s user 0.24s system 99% cpu 1:34.59 total

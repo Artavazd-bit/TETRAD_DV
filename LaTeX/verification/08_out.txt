@@ -1,0 +1,11 @@
+== 08 HTMT vs tetrad ratio, heterogeneous loadings (.9,.6,.3) in both blocks, normal data ==
+population: kappa = 1/11, HTMT(Sigma) = (12/11) phi; phi* = 11/12 = 0.9167
+phi=0.80 n= 400 reps=1000 | HTMT: mean=0.8779 (limit 0.8727), sd=0.0598, mean SE=0.0591, P(upper 95% limit < 1)=0.553 | tetrad ratio: mean rho2=0.6454 (phi^2=0.6400), sd=0.1056, mean SE=0.1035, P(upper 95% limit < 1)=0.911
+phi=0.80 n=1600 reps=1000 | HTMT: mean=0.8721 (limit 0.8727), sd=0.0293, mean SE=0.0292, P(upper 95% limit < 1)=0.988 | tetrad ratio: mean rho2=0.6377 (phi^2=0.6400), sd=0.0508, mean SE=0.0510, P(upper 95% limit < 1)=1.000
+phi=0.80 n=6400 reps=1000 | HTMT: mean=0.8724 (limit 0.8727), sd=0.0148, mean SE=0.0146, P(upper 95% limit < 1)=1.000 | tetrad ratio: mean rho2=0.6392 (phi^2=0.6400), sd=0.0261, mean SE=0.0255, P(upper 95% limit < 1)=1.000
+phi=0.95 n= 400 reps=1000 | HTMT: mean=1.0432 (limit 1.0364), sd=0.0524, mean SE=0.0524, P(upper 95% limit < 1)=0.002 | tetrad ratio: mean rho2=0.9109 (phi^2=0.9025), sd=0.1079, mean SE=0.1067, P(upper 95% limit < 1)=0.143
+phi=0.95 n=1600 reps=1000 | HTMT: mean=1.0362 (limit 1.0364), sd=0.0253, mean SE=0.0257, P(upper 95% limit < 1)=0.000 | tetrad ratio: mean rho2=0.9005 (phi^2=0.9025), sd=0.0510, mean SE=0.0522, P(upper 95% limit < 1)=0.482
+phi=0.95 n=6400 reps=1000 | HTMT: mean=1.0363 (limit 1.0364), sd=0.0127, mean SE=0.0128, P(upper 95% limit < 1)=0.000 | tetrad ratio: mean rho2=0.9017 (phi^2=0.9025), sd=0.0262, mean SE=0.0261, P(upper 95% limit < 1)=0.959
+phi=1.00 n= 400 reps=1000 | HTMT: mean=1.0984 (limit 1.0909), sd=0.0505, mean SE=0.0507, P(upper 95% limit < 1)=0.000 | tetrad ratio: mean rho2=1.0097 (phi^2=1.0000), sd=0.1075, mean SE=0.1070, P(upper 95% limit < 1)=0.020
+phi=1.00 n=1600 reps=1000 | HTMT: mean=1.0909 (limit 1.0909), sd=0.0243, mean SE=0.0247, P(upper 95% limit < 1)=0.000 | tetrad ratio: mean rho2=0.9982 (phi^2=1.0000), sd=0.0506, mean SE=0.0522, P(upper 95% limit < 1)=0.025
+phi=1.00 n=6400 reps=1000 | HTMT: mean=1.0909 (limit 1.0909), sd=0.0121, mean SE=0.0124, P(upper 95% limit < 1)=0.000 | tetrad ratio: mean rho2=0.9993 (phi^2=1.0000), sd=0.0260, mean SE=0.0261, P(upper 95% limit < 1)=0.031

@@ -1,0 +1,17 @@
+== 02 closed form / invariance / gradient / se ==
+closed form vs brute force, 7 (p1,p2) configs x 50 random symmetric matrices: max rel. diff = 2.31e-14 
+rho2(S)=0.6156488870 | block-wise rescaled=0.6156488870 | indicator-wise rescaled=0.6634113529 | rho2(R)=0.6224426406
+HTMT2(S)=0.7979542783 | indicator-wise rescaled=0.7979542783 | HTMT2(R)=0.7979542783
+elementary ratios invariant to indicator-wise rescaling: max diff = 2.22e-16 
+HTMT(S)=0.825476 vs HTMT(R)=0.813752 (HTMT not invariant either)
+gradient (sample S, p1=3,p2=4): max |analytic - FD| = 3.16e-10  max |grad| = 0.474 
+Euler check sum g_ij s_ij = -4.16e-17 
+population gradient formula vs tetrad_ratio(Sigma)$G: max diff = 1.11e-16 
+max |grad| at phi = 0: 0 
+se(rho2): quadratic-form formula = 0.096524777143 | sqrt(g' Omega_hat g / n) with calcovcov = 0.096524777143
+correlation input: max |analytic - FD| over off-diagonal and diagonal derivatives = 3.31e-10 
+se(rho2(R)): quadratic-form formula = 0.0963953950 | explicit delta method = 0.0963953950 | mean(psi) = 3.20e-16
+project HTMT (3+3) = 0.8412296764 | htmt() here = 0.8412296764
+tau-equivalent population (study design, phi=.9): max |grad HTMT^2 - grad rho2| = 8.66e-11 ; max |grad HTMT2^2 - grad rho2| = 8.66e-11 
+unequal loadings: max |grad HTMT2^2 - grad rho2| = 0.346 (not first-order equivalent)
+2+2 unequal loadings: max |grad HTMT2^2 - grad rho2| = 2.03e-10 

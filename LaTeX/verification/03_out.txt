@@ -1,0 +1,87 @@
+== 03 Monte Carlo ==
+
+[A: p1=3,p2=4 unequal loadings] dist=normal phi=1.00 n=200 reps=5000
+  cov input: mean(rho2)=1.0047 (phi^2=1.0000) | empirical SD=0.07827 | mean delta SE=0.07719 | ratio SE/SD=0.986 | NT asymptotic sd omega/sqrt(n)=0.07633
+  cor input: mean(rho2)=1.0048 | empirical SD=0.07932 | mean delta SE=0.07845 | ratio=0.989 | cor(rho2_cov, rho2_cor)=0.9873 | mean|diff|=0.0099
+  rho scale: P(rho2<=0)=0.0000 | mean(rho)=1.0016 | empirical SD=0.03903 | mean SE=0.03856 | ratio=0.988
+  level 0.90: coverage=0.8996 | P(upper<1) rho2-scale=0.0442, rho-scale=0.0398 (one-sided nominal 0.050) | miss below=0.0562 above=0.0442 | B implies A: TRUE
+  level 0.95: coverage=0.9480 | P(upper<1) rho2-scale=0.0222, rho-scale=0.0174 (one-sided nominal 0.025) | miss below=0.0298 above=0.0222 | B implies A: TRUE
+  level 0.99: coverage=0.9912 | P(upper<1) rho2-scale=0.0038, rho-scale=0.0028 (one-sided nominal 0.005) | miss below=0.0050 above=0.0038 | B implies A: TRUE
+  P(rho2 > 1) = 0.5110
+
+[A: p1=3,p2=4 unequal loadings] dist=normal phi=1.00 n=800 reps=5000
+  cov input: mean(rho2)=1.0015 (phi^2=1.0000) | empirical SD=0.03882 | mean delta SE=0.03824 | ratio SE/SD=0.985 | NT asymptotic sd omega/sqrt(n)=0.03816
+  cor input: mean(rho2)=1.0015 | empirical SD=0.03936 | mean delta SE=0.03891 | ratio=0.988 | cor(rho2_cov, rho2_cor)=0.9888 | mean|diff|=0.0047
+  rho scale: P(rho2<=0)=0.0000 | mean(rho)=1.0006 | empirical SD=0.01940 | mean SE=0.01911 | ratio=0.985
+  level 0.90: coverage=0.8994 | P(upper<1) rho2-scale=0.0486, rho-scale=0.0444 (one-sided nominal 0.050) | miss below=0.0520 above=0.0486 | B implies A: TRUE
+  level 0.95: coverage=0.9498 | P(upper<1) rho2-scale=0.0238, rho-scale=0.0218 (one-sided nominal 0.025) | miss below=0.0264 above=0.0238 | B implies A: TRUE
+  level 0.99: coverage=0.9902 | P(upper<1) rho2-scale=0.0042, rho-scale=0.0034 (one-sided nominal 0.005) | miss below=0.0056 above=0.0042 | B implies A: TRUE
+  P(rho2 > 1) = 0.5128
+
+[A: p1=3,p2=4 unequal loadings] dist=normal phi=0.80 n=200 reps=5000
+  cov input: mean(rho2)=0.6434 (phi^2=0.6400) | empirical SD=0.09024 | mean delta SE=0.08946 | ratio SE/SD=0.991 | NT asymptotic sd omega/sqrt(n)=0.09008
+  cor input: mean(rho2)=0.6434 | empirical SD=0.09129 | mean delta SE=0.09053 | ratio=0.992 | cor(rho2_cov, rho2_cor)=0.9933 | mean|diff|=0.0084
+  rho scale: P(rho2<=0)=0.0000 | mean(rho)=0.8001 | empirical SD=0.05669 | mean SE=0.05628 | ratio=0.993
+  level 0.90: coverage=0.8904 | P(upper<1) rho2-scale=0.9892, rho-scale=0.9862 (one-sided nominal 0.050) | miss below=0.0660 above=0.0436 | B implies A: TRUE
+  level 0.95: coverage=0.9456 | P(upper<1) rho2-scale=0.9750, rho-scale=0.9684 (one-sided nominal 0.025) | miss below=0.0326 above=0.0218 | B implies A: TRUE
+  level 0.99: coverage=0.9862 | P(upper<1) rho2-scale=0.9232, rho-scale=0.8876 (one-sided nominal 0.005) | miss below=0.0102 above=0.0036 | B implies A: TRUE
+  power of 'upper<1' at level 0.90: empirical=0.9892 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=0.9907
+  power of 'upper<1' at level 0.95: empirical=0.9750 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=0.9791
+
+[A: p1=3,p2=4 unequal loadings] dist=normal phi=0.80 n=800 reps=5000
+  cov input: mean(rho2)=0.6414 (phi^2=0.6400) | empirical SD=0.04540 | mean delta SE=0.04493 | ratio SE/SD=0.990 | NT asymptotic sd omega/sqrt(n)=0.04504
+  cor input: mean(rho2)=0.6414 | empirical SD=0.04586 | mean delta SE=0.04551 | ratio=0.992 | cor(rho2_cov, rho2_cor)=0.9942 | mean|diff|=0.0040
+  rho scale: P(rho2<=0)=0.0000 | mean(rho)=0.8004 | empirical SD=0.02841 | mean SE=0.02811 | ratio=0.990
+  level 0.90: coverage=0.8980 | P(upper<1) rho2-scale=1.0000, rho-scale=1.0000 (one-sided nominal 0.050) | miss below=0.0538 above=0.0482 | B implies A: TRUE
+  level 0.95: coverage=0.9452 | P(upper<1) rho2-scale=1.0000, rho-scale=1.0000 (one-sided nominal 0.025) | miss below=0.0310 above=0.0238 | B implies A: TRUE
+  level 0.99: coverage=0.9854 | P(upper<1) rho2-scale=1.0000, rho-scale=1.0000 (one-sided nominal 0.005) | miss below=0.0092 above=0.0054 | B implies A: TRUE
+  power of 'upper<1' at level 0.90: empirical=1.0000 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=1.0000
+  power of 'upper<1' at level 0.95: empirical=1.0000 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=1.0000
+
+[B: study design 3+3] dist=normal phi=1.00 n=400 reps=5000
+  cov input: mean(rho2)=1.0003 (phi^2=1.0000) | empirical SD=0.02230 | mean delta SE=0.02233 | ratio SE/SD=1.002 | NT asymptotic sd omega/sqrt(n)=0.02231
+  cor input: mean(rho2)=1.0003 | empirical SD=0.02168 | mean delta SE=0.02174 | ratio=1.003 | cor(rho2_cov, rho2_cor)=0.9983 | mean|diff|=0.0011
+  rho scale: P(rho2<=0)=0.0000 | mean(rho)=1.0001 | empirical SD=0.01115 | mean SE=0.01117 | ratio=1.002
+  level 0.90: coverage=0.9028 | P(upper<1) rho2-scale=0.0422, rho-scale=0.0404 (one-sided nominal 0.050) | miss below=0.0550 above=0.0422 | B implies A: TRUE
+  level 0.95: coverage=0.9526 | P(upper<1) rho2-scale=0.0184, rho-scale=0.0176 (one-sided nominal 0.025) | miss below=0.0290 above=0.0184 | B implies A: TRUE
+  level 0.99: coverage=0.9906 | P(upper<1) rho2-scale=0.0022, rho-scale=0.0018 (one-sided nominal 0.005) | miss below=0.0072 above=0.0022 | B implies A: TRUE
+  P(rho2 > 1) = 0.5136
+
+[B: study design 3+3] dist=normal phi=0.80 n=400 reps=5000
+  cov input: mean(rho2)=0.6397 (phi^2=0.6400) | empirical SD=0.04147 | mean delta SE=0.04153 | ratio SE/SD=1.002 | NT asymptotic sd omega/sqrt(n)=0.04180
+  cor input: mean(rho2)=0.6397 | empirical SD=0.04114 | mean delta SE=0.04118 | ratio=1.001 | cor(rho2_cov, rho2_cor)=0.9996 | mean|diff|=0.0009
+  rho scale: P(rho2<=0)=0.0000 | mean(rho)=0.7994 | empirical SD=0.02599 | mean SE=0.02605 | ratio=1.002
+  level 0.90: coverage=0.8914 | P(upper<1) rho2-scale=1.0000, rho-scale=1.0000 (one-sided nominal 0.050) | miss below=0.0644 above=0.0442 | B implies A: TRUE
+  level 0.95: coverage=0.9458 | P(upper<1) rho2-scale=1.0000, rho-scale=1.0000 (one-sided nominal 0.025) | miss below=0.0354 above=0.0188 | B implies A: TRUE
+  level 0.99: coverage=0.9876 | P(upper<1) rho2-scale=1.0000, rho-scale=1.0000 (one-sided nominal 0.005) | miss below=0.0102 above=0.0022 | B implies A: TRUE
+  power of 'upper<1' at level 0.90: empirical=1.0000 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=1.0000
+  power of 'upper<1' at level 0.95: empirical=1.0000 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=1.0000
+
+[C: p1=3,p2=4 unequal loadings] dist=chisq3 phi=1.00 n=800 reps=5000
+  cov input: mean(rho2)=1.0003 (phi^2=1.0000) | empirical SD=0.03880 | mean delta SE=0.03850 | ratio SE/SD=0.992 | NT asymptotic sd omega/sqrt(n)=0.03816
+  cor input: mean(rho2)=1.0003 | empirical SD=0.03945 | mean delta SE=0.03906 | ratio=0.990 | cor(rho2_cov, rho2_cor)=0.9889 | mean|diff|=0.0046
+  rho scale: P(rho2<=0)=0.0000 | mean(rho)=1.0000 | empirical SD=0.01940 | mean SE=0.01925 | ratio=0.993
+  level 0.90: coverage=0.9046 | P(upper<1) rho2-scale=0.0452, rho-scale=0.0428 (one-sided nominal 0.050) | miss below=0.0502 above=0.0452 | B implies A: TRUE
+  level 0.95: coverage=0.9512 | P(upper<1) rho2-scale=0.0242, rho-scale=0.0216 (one-sided nominal 0.025) | miss below=0.0246 above=0.0242 | B implies A: TRUE
+  level 0.99: coverage=0.9910 | P(upper<1) rho2-scale=0.0044, rho-scale=0.0040 (one-sided nominal 0.005) | miss below=0.0046 above=0.0044 | B implies A: TRUE
+  P(rho2 > 1) = 0.4950
+
+[C: p1=3,p2=4 unequal loadings] dist=chisq3 phi=0.80 n=800 reps=5000
+  cov input: mean(rho2)=0.6398 (phi^2=0.6400) | empirical SD=0.05116 | mean delta SE=0.05025 | ratio SE/SD=0.982 | NT asymptotic sd omega/sqrt(n)=0.04504
+  cor input: mean(rho2)=0.6399 | empirical SD=0.05174 | mean delta SE=0.05068 | ratio=0.979 | cor(rho2_cov, rho2_cor)=0.9953 | mean|diff|=0.0040
+  rho scale: P(rho2<=0)=0.0000 | mean(rho)=0.7993 | empirical SD=0.03208 | mean SE=0.03152 | ratio=0.983
+  level 0.90: coverage=0.8872 | P(upper<1) rho2-scale=1.0000, rho-scale=1.0000 (one-sided nominal 0.050) | miss below=0.0636 above=0.0492 | B implies A: TRUE
+  level 0.95: coverage=0.9434 | P(upper<1) rho2-scale=1.0000, rho-scale=1.0000 (one-sided nominal 0.025) | miss below=0.0344 above=0.0222 | B implies A: TRUE
+  level 0.99: coverage=0.9878 | P(upper<1) rho2-scale=1.0000, rho-scale=1.0000 (one-sided nominal 0.005) | miss below=0.0088 above=0.0034 | B implies A: TRUE
+  power of 'upper<1' at level 0.90: empirical=1.0000 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=1.0000
+  power of 'upper<1' at level 0.95: empirical=1.0000 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=1.0000
+
+[D: phi=-1] dist=normal phi=-1.00 n=800 reps=5000
+  cov input: mean(rho2)=1.0007 (phi^2=1.0000) | empirical SD=0.03897 | mean delta SE=0.03833 | ratio SE/SD=0.984 | NT asymptotic sd omega/sqrt(n)=0.03816
+  cor input: mean(rho2)=1.0007 | empirical SD=0.03974 | mean delta SE=0.03901 | ratio=0.982 | cor(rho2_cov, rho2_cor)=0.9886 | mean|diff|=0.0048
+  rho scale: P(rho2<=0)=0.0000 | mean(rho)=1.0002 | empirical SD=0.01949 | mean SE=0.01917 | ratio=0.983
+  level 0.90: coverage=0.8960 | P(upper<1) rho2-scale=0.0512, rho-scale=0.0490 (one-sided nominal 0.050) | miss below=0.0528 above=0.0512 | B implies A: TRUE
+  level 0.95: coverage=0.9504 | P(upper<1) rho2-scale=0.0258, rho-scale=0.0230 (one-sided nominal 0.025) | miss below=0.0238 above=0.0258 | B implies A: TRUE
+  level 0.99: coverage=0.9900 | P(upper<1) rho2-scale=0.0060, rho-scale=0.0050 (one-sided nominal 0.005) | miss below=0.0040 above=0.0060 | B implies A: TRUE
+  power of 'upper<1' at level 0.90: empirical=0.0512 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=0.0500
+  power of 'upper<1' at level 0.95: empirical=0.0258 | normal approx Phi((1-phi^2)sqrt(n)/omega - z)=0.0250

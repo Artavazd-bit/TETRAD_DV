@@ -1,0 +1,27 @@
+== 04 joint test rank / misspecification ==
+(a) rank of d(cross tetrads)/d(off-diagonal covariances):
+  p1=2 p2=2: #cross tetrads=  2, #covariances= 6 | rank at phi=1:  2 (p(p-3)/2 =  2) | rank at phi=.7:  2 | df two-factor model:  1
+  p1=2 p2=3: #cross tetrads=  6, #covariances=10 | rank at phi=1:  5 (p(p-3)/2 =  5) | rank at phi=.7:  5 | df two-factor model:  4
+  p1=3 p2=3: #cross tetrads= 18, #covariances=15 | rank at phi=1:  9 (p(p-3)/2 =  9) | rank at phi=.7:  9 | df two-factor model:  8
+  p1=3 p2=4: #cross tetrads= 36, #covariances=21 | rank at phi=1: 14 (p(p-3)/2 = 14) | rank at phi=.7: 14 | df two-factor model: 13
+  p1=2 p2=5: #cross tetrads= 20, #covariances=21 | rank at phi=1: 14 (p(p-3)/2 = 14) | rank at phi=.7: 14 | df two-factor model: 13
+  p1=4 p2=4: #cross tetrads= 72, #covariances=28 | rank at phi=1: 20 (p(p-3)/2 = 20) | rank at phi=.7: 20 | df two-factor model: 19
+  p1=3 p2=5: #cross tetrads= 60, #covariances=28 | rank at phi=1: 20 (p(p-3)/2 = 20) | rank at phi=.7: 20 | df two-factor model: 19
+(b) the single direction not implied by the two-factor model:
+  rank D1 = 6  rank D2 = 7  | max |J1 %*% D1| = 4.2e-11  | max |J1 %*% d sigma/d phi| = 0.605 
+  rank of J1 restricted to the orthogonal complement of the two-factor tangent space: 8 (= 8)
+  gradient of rho2 at phi=1: g'D1 = 0? max = 4.5e-12  | g' d sigma/d phi = 2 (= 2 phi = 2)
+(c) misspecification limits:
+  cross-loading gamma= 0.30 phi=1.0: rho2=1.0000000000 | formula phi^2 + gamma phi (1-phi^2)(L1-l_a)/W1~ = 1.0000000000
+  cross-loading gamma=-0.30 phi=1.0: rho2=1.0000000000 | formula phi^2 + gamma phi (1-phi^2)(L1-l_a)/W1~ = 1.0000000000
+  cross-loading gamma= 0.30 phi=0.8: rho2=0.7003492433 | formula phi^2 + gamma phi (1-phi^2)(L1-l_a)/W1~ = 0.7003492433
+  cross-loading gamma=-0.30 phi=0.8: rho2=0.5492119089 | formula phi^2 + gamma phi (1-phi^2)(L1-l_a)/W1~ = 0.5492119089
+  within-block error cov theta= 0.20 phi=1.0: rho2=0.8773006135 | formula phi^2 W1/(W1+theta) = 0.8773006135
+  cross-block  error cov theta= 0.20 phi=1.0: rho2=1.0670335582 | formula phi^2 + theta phi (L1-l_a)(L2-l_c)/(2 W1 W2) = 1.0670335582
+  within-block error cov theta=-0.20 phi=1.0: rho2=1.1626016260 | formula phi^2 W1/(W1+theta) = 1.1626016260
+  cross-block  error cov theta=-0.20 phi=1.0: rho2=0.9329664418 | formula phi^2 + theta phi (L1-l_a)(L2-l_c)/(2 W1 W2) = 0.9329664418
+  within-block error cov theta= 0.20 phi=0.8: rho2=0.5614723926 | formula phi^2 W1/(W1+theta) = 0.5614723926
+  cross-block  error cov theta= 0.20 phi=0.8: rho2=0.6936268465 | formula phi^2 + theta phi (L1-l_a)(L2-l_c)/(2 W1 W2) = 0.6936268465
+  within-block error cov theta=-0.20 phi=0.8: rho2=0.7440650407 | formula phi^2 W1/(W1+theta) = 0.7440650407
+  cross-block  error cov theta=-0.20 phi=0.8: rho2=0.5863731535 | formula phi^2 + theta phi (L1-l_a)(L2-l_c)/(2 W1 W2) = 0.5863731535
+  max |cross tetrad| with cross-loading at phi=1: 1.1e-16 

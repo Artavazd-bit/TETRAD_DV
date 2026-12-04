@@ -1,0 +1,108 @@
+== 07 additional checks ==
+
+(A) invariance
+  p1=p2=2: rho2(A)=-0.2690357061  rho2(DAD)=-0.2690357061  (indicator-wise rescaling incl. a sign change)
+  p1=2,p2=3: rho2(A)=1.1717279120 | rescale block 1 only: 1.1717279120 | rescale block 2 only: -2.5371099495
+  counterexample (x=y=1/2): d=1: 0.666667 (=2/3) | d=2: 0.600000 (=3/5) | formula (1+d(x+y))/(1+2d)
+  p1=3,p2=4: rho2(A)=-8.2124920585 | permuted within blocks: -8.2124920585 | blocks exchanged: -8.2124920585
+  population: max |rho2(D Sigma D) - phi^2| over 200 random rescalings/reflections: 1.29e-13 
+  sample: rho2(S)=0.604974 | indicator 1 reflected: rho2=0.674498 (W1=-0.754) | HTMT2 defined after reflection: FALSE
+
+(B) constant matrix B (rows e_ab + e_cd - e_ac - e_bd and e_ab + e_cd - e_ad - e_bc)
+  p1=2 p2=2: B is   2 x  6 | rank(B)= 2 (exact, Matrix::rankMatrix:  2) | p(p-3)/2= 2 | max|B U|=0 | rank(U)=4
+  p1=2 p2=3: B is   6 x 10 | rank(B)= 5 (exact, Matrix::rankMatrix:  5) | p(p-3)/2= 5 | max|B U|=0 | rank(U)=5
+  p1=3 p2=3: B is  18 x 15 | rank(B)= 9 (exact, Matrix::rankMatrix:  9) | p(p-3)/2= 9 | max|B U|=0 | rank(U)=6
+  p1=2 p2=4: B is  12 x 15 | rank(B)= 9 (exact, Matrix::rankMatrix:  9) | p(p-3)/2= 9 | max|B U|=0 | rank(U)=6
+  p1=3 p2=4: B is  36 x 21 | rank(B)=14 (exact, Matrix::rankMatrix: 14) | p(p-3)/2=14 | max|B U|=0 | rank(U)=7
+  p1=4 p2=4: B is  72 x 28 | rank(B)=20 (exact, Matrix::rankMatrix: 20) | p(p-3)/2=20 | max|B U|=0 | rank(U)=8
+  p1=2 p2=6: B is  30 x 28 | rank(B)=20 (exact, Matrix::rankMatrix: 20) | p(p-3)/2=20 | max|B U|=0 | rank(U)=8
+  p1=5 p2=3: B is  60 x 28 | rank(B)=20 (exact, Matrix::rankMatrix: 20) | p(p-3)/2=20 | max|B U|=0 | rank(U)=8
+  p1=5 p2=5: B is 200 x 45 | rank(B)=35 (exact, Matrix::rankMatrix: 35) | p(p-3)/2=35 | max|B U|=0 | rank(U)=10
+  p1=4 p2=7: B is 252 x 55 | rank(B)=44 (exact, Matrix::rankMatrix: 44) | p(p-3)/2=44 | max|B U|=0 | rank(U)=11
+  one-factor point (mixed-sign loadings): max |J - diag(pi) B Delta^-1| = 7.27e-11 
+  arbitrary symmetric matrix: max |Q + diag(q) B Delta^-1| = 4.01e-10 | rank(Q) = 14 
+
+(C) solutions of t(sigma) = 0 found numerically from random starts (Levenberg-Marquardt, analytic Jacobian)
+  p1=2 p2=2: 300 starts, 300 converged to a zero, 250 of these with all |sigma_ij| > .02 | there: max |any tetrad| = 1.9e-14 | max |sigma_ij - eps l_i l_j| = 9.3e-14 | eps=-1: 113, eps=+1: 137
+  p1=2 p2=3: 300 starts, 300 converged to a zero,  98 of these with all |sigma_ij| > .02 | there: max |any tetrad| = 7.7e-14 | max |sigma_ij - eps l_i l_j| = 1.2e-13 | eps=-1: 36, eps=+1: 62
+  p1=3 p2=3: 300 starts, 300 converged to a zero,  28 of these with all |sigma_ij| > .02 | there: max |any tetrad| = 1.8e-14 | max |sigma_ij - eps l_i l_j| = 7.9e-14 | eps=-1: 14, eps=+1: 14
+  p1=2 p2=4: 300 starts, 300 converged to a zero,  20 of these with all |sigma_ij| > .02 | there: max |any tetrad| = 1.2e-13 | max |sigma_ij - eps l_i l_j| = 6.2e-14 | eps=-1: 7, eps=+1: 13
+  p1=3 p2=4: 300 starts, 300 converged to a zero,   2 of these with all |sigma_ij| > .02 | there: max |any tetrad| = 9.9e-14 | max |sigma_ij - eps l_i l_j| = 1.2e-13 | eps=-1: 0, eps=+1: 2
+  p1=4 p2=4: 300 starts, 300 converged to a zero,   0 of these with all |sigma_ij| > .02 | there: max |any tetrad| = 0.0e+00 | max |sigma_ij - eps l_i l_j| = 0.0e+00 | eps=-1: 0, eps=+1: 0
+  perturbed starts p1=3 p2=4: 200 starts, 200 converged,  13 with all |sigma_ij| > .02 (mean |move| 0.41) | max |any tetrad| = 6.5e-14 | max |sigma_ij - eps l_i l_j| = 4.7e-14 | eps=-1: 4, eps=+1: 9
+  perturbed starts p1=4 p2=4: 200 starts, 200 converged,   2 with all |sigma_ij| > .02 (mean |move| 0.35) | max |any tetrad| = 2.4e-14 | max |sigma_ij - eps l_i l_j| = 2.7e-14 | eps=-1: 2, eps=+1: 0
+  perturbed starts p1=3 p2=5: 200 starts, 200 converged,   2 with all |sigma_ij| > .02 (mean |move| 0.48) | max |any tetrad| = 5.6e-16 | max |sigma_ij - eps l_i l_j| = 4.4e-16 | eps=-1: 1, eps=+1: 1
+  eps = -1 example: sigma_ij = -0.1, unit variances: max |tetrad| = 0 | smallest eigenvalue = 0.5 | triad sigma_12 sigma_13 / sigma_23 = -0.1 
+
+(D) phi = 0: first-order limit is degenerate (normal data, loadings/uniquenesses of design A)
+  phi=0.0 n= 200: mean(rho2)= 0.00476  n*mean=  0.951 | sd=0.01336  sqrt(n)*sd=0.1889  n*sd=   2.672 | mean SE/sd=1.169 | 95% coverage=1.000 | P(rho2<0)=0.456
+  phi=0.0 n= 800: mean(rho2)= 0.00131  n*mean=  1.049 | sd=0.00330  sqrt(n)*sd=0.0932  n*sd=   2.637 | mean SE/sd=1.223 | 95% coverage=1.000 | P(rho2<0)=0.434
+  phi=0.0 n=3200: mean(rho2)= 0.00032  n*mean=  1.021 | sd=0.00083  sqrt(n)*sd=0.0470  n*sd=   2.658 | mean SE/sd=1.220 | 95% coverage=0.999 | P(rho2<0)=0.454
+  phi=0.8 n= 200: mean(rho2)= 0.64116  n*mean=128.231 | sd=0.09261  sqrt(n)*sd=1.3096  n*sd=  18.521 | mean SE/sd=0.968 | 95% coverage=0.930 | P(rho2<0)=0.000
+  phi=0.8 n= 800: mean(rho2)= 0.63990  n*mean=511.919 | sd=0.04570  sqrt(n)*sd=1.2927  n*sd=  36.564 | mean SE/sd=0.986 | 95% coverage=0.947 | P(rho2<0)=0.000
+  phi=0.8 n=3200: mean(rho2)= 0.64001  n*mean=2048.023 | sd=0.02274  sqrt(n)*sd=1.2866  n*sd=  72.784 | mean SE/sd=0.990 | 95% coverage=0.948 | P(rho2<0)=0.000
+
+(E) efficiency: arbitrary positive definite Omega (not normal theory)
+  p1=3 p2=3 phi=0.80: rank(D)=7 (p+1=7) | max|Q D - 1 c'|=9.3e-11 | bound=2.660572 | optimal weights 1/(1'Gam^+1)=2.660572 | max|Q'w* - g_opt|=4.6e-11 | full-S bound (free uniquenesses)=2.660572 | tetrad ratio g'Om g=4.835944 | sum(w*)=1.000000, range(w*)=[-0.12, 0.26]
+  p1=3 p2=4 phi=1.00: rank(D)=8 (p+1=8) | max|Q D - 1 c'|=3.5e-10 | bound=1.658050 | optimal weights 1/(1'Gam^+1)=1.658050 | max|Q'w* - g_opt|=5.6e-11 | full-S bound (free uniquenesses)=1.658050 | tetrad ratio g'Om g=3.075407 | sum(w*)=1.000000, range(w*)=[-0.06, 0.12]
+  p1=2 p2=2 phi=0.60: rank(D)=5 (p+1=5) | max|Q D - 1 c'|=5.5e-11 | bound=3.289600 | optimal weights 1/(1'Gam^+1)=3.289600 | max|Q'w* - g_opt|=6.6e-11 | full-S bound (free uniquenesses)=3.289600 | tetrad ratio g'Om g=5.347857 | sum(w*)=1.000000, range(w*)=[0.23, 0.77]
+  p1=2 p2=3 phi=-0.70: rank(D)=6 (p+1=6) | max|Q D - 1 c'|=9.0e-11 | bound=4.005599 | optimal weights 1/(1'Gam^+1)=4.005599 | max|Q'w* - g_opt|=7.7e-11 | full-S bound (free uniquenesses)=4.005599 | tetrad ratio g'Om g=5.387428 | sum(w*)=1.000000, range(w*)=[-0.17, 0.46]
+  parallel indicators, normal theory (3+3, phi=.9): 1.717587047 1.717587047  (2+4, phi=1): 1.343155221 1.343155221 
+
+(F) joint test of all cross tetrads vs 1-df tests: non-centrality and local power (normal theory, phi = 1)
+  [study design 3+3] r=9 | d'Qd=6.471232 | 1/omega_opt^2=6.471232 | Wald(non-redundant cross tetrads) ncp=6.471232 | omega_opt^2=0.15453 omega^2=0.19901 ARE=0.7765
+     n= 100 phi=0.90 (alpha=.05): tetrad ratio, one-sided z: 0.996 | optimal 1-df one-sided z: 0.999 | joint chi2_9: 0.948
+     n= 100 phi=0.95 (alpha=.05): tetrad ratio, one-sided z: 0.706 | optimal 1-df one-sided z: 0.798 | joint chi2_9: 0.348
+     n= 200 phi=0.90 (alpha=.05): tetrad ratio, one-sided z: 1.000 | optimal 1-df one-sided z: 1.000 | joint chi2_9: 1.000
+     n= 200 phi=0.95 (alpha=.05): tetrad ratio, one-sided z: 0.926 | optimal 1-df one-sided z: 0.969 | joint chi2_9: 0.675
+  [std. loadings (.9,.6,.3) x 2] r=9 | d'Qd=0.798255 | 1/omega_opt^2=0.798255 | Wald(non-redundant cross tetrads) ncp=0.798255 | omega_opt^2=1.25273 omega^2=4.32771 ARE=0.2895
+     n= 400 phi=0.80 (alpha=.05): tetrad ratio, one-sided z: 0.965 | optimal 1-df one-sided z: 1.000 | joint chi2_9: 0.999
+     n= 400 phi=0.90 (alpha=.05): tetrad ratio, one-sided z: 0.572 | optimal 1-df one-sided z: 0.960 | joint chi2_9: 0.640
+     n= 800 phi=0.80 (alpha=.05): tetrad ratio, one-sided z: 0.999 | optimal 1-df one-sided z: 1.000 | joint chi2_9: 1.000
+     n= 800 phi=0.90 (alpha=.05): tetrad ratio, one-sided z: 0.826 | optimal 1-df one-sided z: 0.999 | joint chi2_9: 0.945
+
+(G) rank of the cross-tetrad Jacobian at a sample covariance matrix
+  p1=2 p2=2: #tetrads=2, #covariances=6, rank at S=2, rank under H0=2
+  p1=3 p2=3: #tetrads=18, #covariances=15, rank at S=14, rank under H0=9
+  p1=2 p2=4: #tetrads=12, #covariances=15, rank at S=11, rank under H0=9
+  p1=3 p2=4: #tetrads=36, #covariances=21, rank at S=20, rank under H0=14
+
+(H) cross-loadings
+  phi = +-1 with a full 7 x 2 loading matrix (every indicator cross-loads): max |rho2 - 1| = 8.35e-14 
+  gamma= 0.30 phi=0.8: rho2=0.7003492433 | (phi^2 W1 + D)/(W1 + D) = 0.7003492433  (D=0.2880, W1=1.4300)
+  gamma=-0.30 phi=0.8: rho2=0.5492119089 | (phi^2 W1 + D)/(W1 + D) = 0.5492119089  (D=-0.2880, W1=1.4300)
+  gamma= 0.30 phi=0.5: rho2=0.3338509317 | (phi^2 W1 + D)/(W1 + D) = 0.3338509317  (D=0.1800, W1=1.4300)
+  gamma=-0.30 phi=0.5: rho2=0.1420000000 | (phi^2 W1 + D)/(W1 + D) = 0.1420000000  (D=-0.1800, W1=1.4300)
+
+(I) Monte Carlo at phi = 1 with error covariances (design A, n = 400, 2000 replications, normal data)
+  within-block error covariance +.2: rho2(Sigma)=0.8773 | mean(rho2)=0.8780 | sd=0.0511 mean SE=0.0506 | coverage of rho2(Sigma) (95%)=0.942 | P(upper 95% limit < 1)=0.684
+  cross-block  error covariance +.2: rho2(Sigma)=1.0670 | mean(rho2)=1.0684 | sd=0.0531 mean SE=0.0520 | coverage of rho2(Sigma) (95%)=0.945 | P(upper 95% limit < 1)=0.001
+  correctly specified              : rho2(Sigma)=1.0000 | mean(rho2)=1.0010 | sd=0.0550 mean SE=0.0544 | coverage of rho2(Sigma) (95%)=0.953 | P(upper 95% limit < 1)=0.025
+
+(J) asymptotic variance (normal theory) of rho2(S) and rho2(R)
+  [study design] phi=0.80: n*avar rho2(S)=0.69876 | rho2(R)=0.68749 (analytic gradient: 0.68749) | asymptotic correlation of the two=0.9997
+  [study design] phi=1.00: n*avar rho2(S)=0.19901 | rho2(R)=0.18859 (analytic gradient: 0.18859) | asymptotic correlation of the two=0.9986
+  [design A (3+4, unequal)] phi=0.80: n*avar rho2(S)=1.62296 | rho2(R)=1.66585 (analytic gradient: 1.66585) | asymptotic correlation of the two=0.9942
+  [design A (3+4, unequal)] phi=1.00: n*avar rho2(S)=1.16524 | rho2(R)=1.20770 (analytic gradient: 1.20770) | asymptotic correlation of the two=0.9887
+  [2+2 unequal] phi=0.80: n*avar rho2(S)=6.84468 | rho2(R)=6.84468 (analytic gradient: 6.84468) | asymptotic correlation of the two=1.0000
+  [2+2 unequal] phi=1.00: n*avar rho2(S)=8.93880 | rho2(R)=8.93880 (analytic gradient: 8.93880) | asymptotic correlation of the two=1.0000
+
+(K) decision rules: rho-scale rule implies rho2-scale rule (grid check)
+  grid points: 60150 | B and not A: 0 | A and not B: 6571 
+
+(L) analytic gradients of HTMT^2 and HTMT2^2 (used in the first-order comparison) vs finite differences
+  max |analytic - FD|: HTMT^2: 7.63e-11 | HTMT2^2: 1.36e-10 
+  tau-equivalent 3+4 population: max |grad HTMT^2 - grad rho2| = 6.85e-11 | max |grad HTMT2^2 - grad rho2| = 5.72e-11 
+
+(M) rho2(A) = HTMT(A)^2 iff products sharing an indicator have the same mean as the others
+      rho2      htmt2    n_share mean_share mean_other 
+  0.935162   0.958895  72.000000   2.692202   2.562155 
+      rho2      htmt2    n_share mean_share mean_other 
+  0.049967   0.049967  72.000000   0.136900   0.136900 
+  number of products sharing an indicator: p1 p2 (p1 + p2 - 1) = 72 
+
+(N) joint statistic (one-factor tetrads) minus statistic of the two-factor restrictions: quadratic-form identity at phi = 1
+  p1=3 p2=3: #cross tetrads=18 (rank 9), #tetrads vanishing for every phi=27 (rank 8; p(p-3)/2-1=8) | max |A1 - A2 - g_opt g_opt'/omega_opt^2| = 3.9e-11 (scale 3.77)
+  p1=3 p2=4: #cross tetrads=36 (rank 14), #tetrads vanishing for every phi=69 (rank 13; p(p-3)/2-1=13) | max |A1 - A2 - g_opt g_opt'/omega_opt^2| = 7.6e-11 (scale 4.65)
+  p1=2 p2=2: #cross tetrads=2 (rank 2), #tetrads vanishing for every phi=1 (rank 1; p(p-3)/2-1=1) | max |A1 - A2 - g_opt g_opt'/omega_opt^2| = 2.1e-11 (scale 1.77)
+  p1=3 p2=3: #cross tetrads=18 (rank 9), #tetrads vanishing for every phi=27 (rank 8; p(p-3)/2-1=8) | max |A1 - A2 - g_opt g_opt'/omega_opt^2| = 1.1e-11 (scale 1.80)

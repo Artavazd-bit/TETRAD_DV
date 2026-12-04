@@ -1,0 +1,279 @@
+% ======================================================================
+% tetrad_two_step.tex
+% Fragment for Tetrad.tex (no preamble); to be \input AFTER
+% tetrad_ratio_method.tex, whose notation, labels (tr-...) and results it uses.
+% Needs only the preamble of Tetrad.tex (sn-jnl, amsmath, amssymb, amsthm,
+% mathtools, booktabs; environments theorem, proposition, remark, definition).
+% Citations: only keys that exist in references.bib; Kenny (1979) in plain text.
+% Numerical checks of every statement: LaTeX/verification/10_two_step.R
+% (output 10_out.txt). All labels are prefixed ts-.
+% ======================================================================
+\section{A two-step procedure: testing the measurement model before testing \texorpdfstring{$\phi^2=1$}{phi squared = 1}}\label{sec:two-step}
+
+The test of Proposition~\ref{prop:tr-test} is a statement about $\phi^2$ only if the measurement model (A1) holds: under a within-block error covariance, for instance, the tetrad ratio converges to a value below one although $\phi^2=1$ (Proposition~\ref{prop:tr-misspec}, Remark~\ref{rem:tr-sensitivity}).
+The tetrads that vanish for every $\phi$ (Proposition~\ref{prop:tr-classification}) are exactly the restrictions which (A1) imposes on the off-diagonal covariances.
+This section uses them to test the measurement model \emph{before} the tetrad ratio is interpreted, so that the phrase ``conditional on the measurement model'' becomes an explicit step of the procedure.
+We (i) characterise the set of covariance matrices on which these tetrads vanish, (ii) give a specification statistic and its limit distribution, (iii) show that the joint statistic for all cross tetrads splits exactly into this specification statistic and a one-degree-of-freedom statistic for $\phi$, (iv) state the error rates of the resulting two-step rule, (v) describe which violations of (A1) the first step can and cannot detect, and (vi) report a small simulation.
+The notation is that of Section~\ref{sec:tetrad-ratio}; in particular $p^{*}=p(p-1)/2$, $\boldsymbol\sigma$ and $\boldsymbol s$ are the vectors of off-diagonal covariances, $\mathcal{V}$ is the set of $\boldsymbol\sigma$ without zero elements, $B$ is the constant contrast matrix of the cross tetrads, and $\boldsymbol e_{ij}$ are the unit vectors of $\mathbb{R}^{p^{*}}$.
+
+\subsection{The model tetrads}\label{sec:ts-model-tetrads}
+
+\begin{definition}[Model tetrads]\label{def:ts-model-tetrads}
+The \emph{model tetrads} are all tetrads of four distinct indicators other than the cross tetrads \eqref{eq:tr-crosstetrads}, namely
+(a) the three tetrads of any four indicators of the same block (\emph{homogeneity within}),
+(b) the three tetrads of any three indicators of one block and one indicator of the other (\emph{consistency}), and
+(c) $\sigma_{ac}\sigma_{bd}-\sigma_{ad}\sigma_{bc}$ for $(a,b,c,d)\in\mathcal{Q}$ (\emph{homogeneity between});
+the names are those of Kenny (1979, ch.~8).
+Let $\boldsymbol\tau_0(\boldsymbol\sigma)\in\mathbb{R}^{m_0}$ be the vector of all model tetrads, with
+\[
+m_0=3\Bigl\{\tbinom{p_1}{4}+\tbinom{p_2}{4}+\tbinom{p_1}{3}p_2+p_1\tbinom{p_2}{3}\Bigr\}+K,
+\qquad
+r_M\coloneqq\frac{p(p-3)}{2}-1=p^{*}-(p+1),
+\]
+and let $H_M$ denote the hypothesis $\boldsymbol\tau_0(\boldsymbol\sigma)=0$.
+For $p_1=p_2=3$, $m_0=27$ and $r_M=8$.
+Further, let $B_0$ be the constant $m_0\times p^{*}$ matrix whose row for the model tetrad $\sigma_{ij}\sigma_{kl}-\sigma_{ik}\sigma_{jl}$ is $\boldsymbol e_{ij}+\boldsymbol e_{kl}-\boldsymbol e_{ik}-\boldsymbol e_{jl}$, and let $X$ be the $p^{*}\times(p+1)$ matrix of the linear map
+\begin{equation}\label{eq:ts-X}
+(u_1,\dots,u_p,u_0)\ \mapsto\ \bigl(u_i+u_j+u_0\,\mathbf 1\{t(i)\neq t(j)\}\bigr)_{i<j},
+\end{equation}
+with $X_1$ its first $p$ columns.
+\end{definition}
+
+By Proposition~\ref{prop:tr-classification}, $H_M$ holds under (A1) for every $\phi$. The next result describes $H_M$ completely.
+
+\begin{proposition}[What the model tetrads characterise]\label{prop:ts-structure}
+Let $\boldsymbol\sigma\in\mathcal{V}$.
+\begin{enumerate}
+\item[(i)] $\boldsymbol\tau_0(\boldsymbol\sigma)=0$ if and only if there are non-zero numbers $\mu_1,\dots,\mu_p$ and non-zero constants $c_1,c_2$ such that
+\begin{equation}\label{eq:ts-structure}
+\sigma_{ab}=c_1\,\mu_a\mu_b,\qquad \sigma_{cd}=c_2\,\mu_c\mu_d,\qquad \sigma_{ac}=\mu_a\mu_c
+\end{equation}
+for all $a\neq b$ in $I_1$ and $c\neq d$ in $I_2$. The signs of $c_1$ and $c_2$ and the product $c_1c_2$ are uniquely determined by $\boldsymbol\sigma$.
+\item[(ii)] Under \eqref{eq:ts-structure}, every cross tetrad equals $\tau'_{abcd}=\tau''_{abcd}=\mu_a\mu_b\mu_c\mu_d\,(c_1c_2-1)$, and if $W_1(\Sigma)W_2(\Sigma)\neq0$,
+\[
+\rho^2(\Sigma)=\frac{1}{c_1c_2}.
+\]
+\item[(iii)] \eqref{eq:ts-structure} is the structure \eqref{eq:tr-model} of the two-factor model with non-zero loadings and $0<\phi^2\le1$ if and only if $c_1>0$, $c_2>0$ and $c_1c_2\ge1$; then $\phi^2=1/(c_1c_2)$. If all elements of $\boldsymbol\sigma$ are positive, $c_1>0$ and $c_2>0$ hold automatically.
+\item[(iv)] $\operatorname{rank}B_0=r_M$, and the null space of $B_0$ is the column space of $X$, which has dimension $p+1$. At every $\boldsymbol\sigma\in\mathcal{V}$ with $\boldsymbol\tau_0(\boldsymbol\sigma)=0$, the Jacobian $J_0=\partial\boldsymbol\tau_0/\partial\boldsymbol\sigma^{\top}$ has rank $r_M$; in particular the rank is the same for $\phi^2=1$ and for $\phi^2<1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If \eqref{eq:ts-structure} holds, the three products of four indicators of block~1 all equal $c_1^2\mu_i\mu_j\mu_k\mu_l$, those of $a,b,b'\in I_1$ and $c\in I_2$ all equal $c_1\mu_a\mu_b\mu_{b'}\mu_c$, and $\sigma_{ac}\sigma_{bd}=\sigma_{ad}\sigma_{bc}=\mu_a\mu_b\mu_c\mu_d$; likewise with the blocks exchanged. So all model tetrads vanish.
+Conversely, let $\boldsymbol\tau_0(\boldsymbol\sigma)=0$. Fix $a_0\in I_1$, $c_0\in I_2$ and put $\mu_a=\sigma_{ac_0}$ for $a\in I_1$ and $\mu_c=\sigma_{a_0c}/\sigma_{a_0c_0}$ for $c\in I_2$. Homogeneity between gives $\sigma_{ac}\sigma_{a_0c_0}=\sigma_{ac_0}\sigma_{a_0c}$, i.e.\ $\sigma_{ac}=\mu_a\mu_c$.
+If $p_1=2$, put $c_1=\sigma_{ab}/(\mu_a\mu_b)$ for the single pair of block~1.
+If $p_1\ge3$, let $a,b,b'\in I_1$ be distinct and $c\in I_2$. Consistency gives $\sigma_{ab}\sigma_{b'c}=\sigma_{ab'}\sigma_{bc}$, hence $\sigma_{ab}/\mu_b=\sigma_{ab'}/\mu_{b'}\eqqcolon w_a$, which does not depend on $b$. Then $\sigma_{ab}=w_a\mu_b=w_b\mu_a$ by symmetry, so $w_a/\mu_a$ is the same for all $a\in I_1$; call it $c_1$. Thus $\sigma_{ab}=c_1\mu_a\mu_b$ with $c_1\neq0$, and in the same way $\sigma_{cd}=c_2\mu_c\mu_d$.
+The representation is unique up to $\mu_a\mapsto\kappa\mu_a$ ($a\in I_1$), $\mu_c\mapsto\mu_c/\kappa$ ($c\in I_2$), $c_1\mapsto c_1/\kappa^2$, $c_2\mapsto c_2\kappa^2$ with $\kappa\neq0$, which changes neither the signs of $c_1,c_2$ nor $c_1c_2=\sigma_{ab}\sigma_{cd}/(\sigma_{ac}\sigma_{bd})$.
+
+(ii) The value of the cross tetrads is immediate from \eqref{eq:ts-structure}. Summing over $\mathcal{Q}$ and using \eqref{eq:tr-meantetrad}, $1-\rho^2(\Sigma)=(c_1c_2-1)\,m_{12}/(c_1c_2\,m_{12})$ with $m_{12}=\sum_{a<b}\mu_a\mu_b\sum_{c<d}\mu_c\mu_d\neq0$.
+
+(iii) If $c_1,c_2>0$ and $c_1c_2\ge1$, then $\lambda_a=c_1^{1/2}\mu_a$, $\lambda_c=c_2^{1/2}\mu_c$ and $\phi=(c_1c_2)^{-1/2}$ satisfy \eqref{eq:tr-model}. Conversely \eqref{eq:tr-model} with $\phi\neq0$ is \eqref{eq:ts-structure} with $\mu_a=\lambda_a$, $\mu_c=\phi\lambda_c$, $c_1=1$ and $c_2=\phi^{-2}$. If all $\sigma_{ac}=\mu_a\mu_c$ are positive, all $\mu_i$ have the same sign, so $\sigma_{ab}=c_1\mu_a\mu_b>0$ forces $c_1>0$, and similarly $c_2>0$.
+
+(iv) $\boldsymbol\ell$ lies in the null space of $B_0$ if and only if $\ell_{ij}+\ell_{kl}=\ell_{ik}+\ell_{jl}$ for all model tetrads. The argument of (i) with products replaced by sums gives $\ell_{ac}=v_a+v_c$, $\ell_{ab}=k_1+v_a+v_b$ and $\ell_{cd}=k_2+v_c+v_d$, which is \eqref{eq:ts-X} with $u_a=v_a+k_1/2$, $u_c=v_c+k_2/2$ and $u_0=-(k_1+k_2)/2$; conversely $B_0X=0$. The map \eqref{eq:ts-X} is injective (proof of Proposition~\ref{prop:tr-efficiency}(i)), so the null space has dimension $p+1$ and $\operatorname{rank}B_0=p^{*}-(p+1)$.
+As in the proof of Proposition~\ref{prop:tr-joint}(ii), on $\{\boldsymbol\tau_0=0\}\cap\mathcal{V}$ the differential of $\sigma_{ij}\sigma_{kl}-\sigma_{ik}\sigma_{jl}$ is $\sigma_{ij}\sigma_{kl}$ times $\mathrm{d}\sigma_{ij}/\sigma_{ij}+\mathrm{d}\sigma_{kl}/\sigma_{kl}-\mathrm{d}\sigma_{ik}/\sigma_{ik}-\mathrm{d}\sigma_{jl}/\sigma_{jl}$, so that $J_0=\operatorname{diag}(\boldsymbol\pi_0)\,B_0\operatorname{diag}(\boldsymbol\sigma)^{-1}$ with a vector $\boldsymbol\pi_0$ of non-zero products, and $\operatorname{rank}J_0=\operatorname{rank}B_0$.
+\end{proof}
+
+\begin{remark}[Interpretation]\label{rem:ts-interpretation}
+$H_M$ is the two-factor model (A1) without its inequality constraints: it also contains structures with $c_1c_2<1$ (formally a factor correlation above one, $\rho^2(\Sigma)>1$) and with $c_t<0$ (within-block covariances whose sign contradicts the cross-block covariances, so that no real loadings exist).
+Within $H_M$ the only quantity left besides the $\mu_i$ is $c_1c_2=1/\rho^2(\Sigma)$, and by Proposition~\ref{prop:ts-structure}(ii) all cross tetrads vanish if and only if one of them does, if and only if $\rho^2(\Sigma)=1$.
+The joint hypothesis of Remark~\ref{rem:tr-joint} (all cross tetrads vanish, $p(p-3)/2$ restrictions) is therefore the conjunction of $H_M$ ($r_M$ restrictions, which do not involve $\phi$) and of the single restriction $\rho^2(\Sigma)=1$.
+The number $r_M$ agrees with the number of independent overidentifying restrictions counted by Kenny (Remark~\ref{rem:tr-kenny-classes}).
+\end{remark}
+
+\subsection{The specification statistic}\label{sec:ts-statistic}
+
+In this subsection all off-diagonal covariances are assumed to be positive, $\sigma_{ij}>0$ for $i<j$; under (A1) this holds for positive loadings and $\phi>0$. Then $s_{ij}>0$ for all $i<j$ with probability tending to one.
+Let $\boldsymbol\ell=(\log\sigma_{ij})_{i<j}$ and $\hat{\boldsymbol\ell}=(\log s_{ij})_{i<j}$. Under (A3), $\sqrt n(\hat{\boldsymbol\ell}-\boldsymbol\ell)\to N(0,\Omega_\ell)$ with $\Omega_\ell=\operatorname{diag}(\boldsymbol\sigma)^{-1}\Omega\operatorname{diag}(\boldsymbol\sigma)^{-1}$, which is estimated by $\hat\Omega_\ell=\operatorname{diag}(\boldsymbol s)^{-1}\hat\Omega\operatorname{diag}(\boldsymbol s)^{-1}$.
+By Proposition~\ref{prop:ts-structure}(iv), $H_M$ is \emph{linear} in these coordinates: $\boldsymbol\tau_0(\boldsymbol\sigma)=0$ if and only if $B_0\boldsymbol\ell=0$, if and only if
+\begin{equation}\label{eq:ts-loglinear}
+\log\sigma_{ij}=u_i+u_j+u_0\,\mathbf 1\{t(i)\neq t(j)\}\qquad\text{for some }u\in\mathbb{R}^{p+1},
+\end{equation}
+where $u_0=-\tfrac12\log(c_1c_2)=\tfrac12\log\rho^2(\Sigma)$; under (A1), $u_i=\log\lambda_i$ and $u_0=\log\phi$. The one-factor structure is the submodel $u_0=0$.
+
+\begin{definition}[Specification statistic]\label{def:ts-statistic}
+Let
+\begin{align*}
+T_M&=n\min_{u\in\mathbb{R}^{p+1}}(\hat{\boldsymbol\ell}-Xu)^{\top}\hat\Omega_\ell^{-1}(\hat{\boldsymbol\ell}-Xu),
+&
+T_1&=n\min_{u\in\mathbb{R}^{p}}(\hat{\boldsymbol\ell}-X_1u)^{\top}\hat\Omega_\ell^{-1}(\hat{\boldsymbol\ell}-X_1u),
+\end{align*}
+let $\hat u=(X^{\top}\hat\Omega_\ell^{-1}X)^{-1}X^{\top}\hat\Omega_\ell^{-1}\hat{\boldsymbol\ell}$ be the minimiser in $T_M$ with last element $\hat u_0$, and
+\[
+Z_0=\frac{\hat u_0}{\operatorname{se}(\hat u_0)},\qquad \operatorname{se}(\hat u_0)^2=\frac1n\bigl[(X^{\top}\hat\Omega_\ell^{-1}X)^{-1}\bigr]_{p+1,p+1}.
+\]
+$T_M$ is the \emph{specification statistic}; it is referred to the $\chi^2$ distribution with $r_M$ degrees of freedom.
+\end{definition}
+
+\begin{theorem}[Distribution and exact decomposition]\label{thm:ts-statistic}
+Assume (A3), $\sigma_{ij}>0$ for all $i<j$, and that $\Omega$ is positive definite.
+\begin{enumerate}
+\item[(i)] Let $K_0$ be any $r_M\times p^{*}$ matrix whose rows span the row space of $B_0$, e.g.\ $r_M$ linearly independent rows of $B_0$. Then
+\begin{equation}\label{eq:ts-wald}
+T_M=n\,(K_0\hat{\boldsymbol\ell})^{\top}\bigl(K_0\hat\Omega_\ell K_0^{\top}\bigr)^{-1}K_0\hat{\boldsymbol\ell}.
+\end{equation}
+That is, $T_M$ is the Wald statistic of $r_M$ non-redundant \emph{log tetrad ratios} $\log\{s_{ij}s_{kl}/(s_{ik}s_{jl})\}$ of the model tetrads, and it does not depend on which ones are selected. $T_M$ is invariant under rescaling of individual indicators, under permutations of the indicators within a block and under exchanging the blocks.
+\item[(ii)] If $\boldsymbol\tau_0(\boldsymbol\sigma)=0$, then $T_M\to\chi^2_{r_M}$ in distribution. This holds for every value of $\rho^2(\Sigma)$, hence under (A1) for $\phi^2=1$ as well as for $\phi^2<1$. If $\boldsymbol\tau_0(\boldsymbol\sigma)\neq0$, then $T_M/n\to\delta_M\coloneqq(K_0\boldsymbol\ell)^{\top}(K_0\Omega_\ell K_0^{\top})^{-1}K_0\boldsymbol\ell>0$ in probability.
+\item[(iii)] In every sample,
+\begin{equation}\label{eq:ts-decomposition}
+T_1=T_M+Z_0^2 .
+\end{equation}
+Here $T_1$ is the statistic \eqref{eq:ts-wald} for the hypothesis that all cross tetrads vanish, i.e.\ with $K_0$ replaced by a basis of the row space of $B$; it has $p(p-3)/2=r_M+1$ degrees of freedom.
+\item[(iv)] If $\boldsymbol\tau_0(\boldsymbol\sigma)=0$, then $\exp(2\hat u_0)\to\rho^2(\Sigma)$ in probability and
+\[
+\sqrt n\,\bigl\{\exp(2\hat u_0)-\rho^2(\Sigma)\bigr\}\to N\bigl(0,\ 4\rho^4(\Sigma)\,[(X^{\top}\Omega_\ell^{-1}X)^{-1}]_{p+1,p+1}\bigr).
+\]
+Under (A1) this variance equals the bound $\omega^2_{\mathrm{opt}}$ of Proposition~\ref{prop:tr-efficiency}. Moreover $T_M$ and $\sqrt n(\hat u_0-u_0)$ are asymptotically independent.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $V=\hat\Omega_\ell$, which is positive definite with probability tending to one.
+(i) For a matrix $K_0$ of full row rank with $K_0X=0$ and $\operatorname{rank}K_0+\operatorname{rank}X=p^{*}$,
+\[
+V^{-1}-V^{-1}X(X^{\top}V^{-1}X)^{-1}X^{\top}V^{-1}=K_0^{\top}(K_0VK_0^{\top})^{-1}K_0 :
+\]
+both sides annihilate the columns of $X$ and map $VK_0^{\top}$ to $K_0^{\top}$, and $(X,\,VK_0^{\top})$ is non-singular. The left-hand side is the matrix of the minimised quadratic form, and the row space of $B_0$ is the orthogonal complement of the column space of $X$ by Proposition~\ref{prop:ts-structure}(iv); this gives \eqref{eq:ts-wald}. Replacing $K_0$ by $AK_0$ with non-singular $A$ does not change \eqref{eq:ts-wald}. The elements of $B_0\hat{\boldsymbol\ell}$ are the log tetrad ratios.
+Rescaling the indicators by $\delta_1,\dots,\delta_p>0$ adds $X(\log\delta_1,\dots,\log\delta_p,0)^{\top}$ to $\hat{\boldsymbol\ell}$, which $K_0$ annihilates, and leaves $\hat\Omega_\ell$ unchanged. The permutations mentioned permute the elements of $\hat{\boldsymbol\ell}$ and of $\hat\Omega_\ell$ accordingly and map the column space of $X$ onto itself.
+
+(ii) If $\boldsymbol\tau_0(\boldsymbol\sigma)=0$ then $K_0\boldsymbol\ell=0$, so $\sqrt n\,K_0\hat{\boldsymbol\ell}\to N(0,K_0\Omega_\ell K_0^{\top})$ with a positive definite covariance matrix, and $K_0\hat\Omega_\ell K_0^{\top}\to K_0\Omega_\ell K_0^{\top}$ in probability. No property of $\boldsymbol\sigma$ other than $K_0\boldsymbol\ell=0$ is used. The second statement follows from $\hat{\boldsymbol\ell}\to\boldsymbol\ell$ and $K_0\boldsymbol\ell\neq0$.
+
+(iii) $X=(X_1,\boldsymbol x_0)$ with a single additional column $\boldsymbol x_0$. For generalised least squares with a fixed weight matrix, the reduction of the minimised quadratic form when one regressor is added equals the squared estimate of its coefficient divided by the corresponding diagonal element of $(X^{\top}V^{-1}X)^{-1}$. Multiplying by $n$ gives \eqref{eq:ts-decomposition}. Since $BX_1=0$ and $\operatorname{rank}B=p^{*}-p$ (Proposition~\ref{prop:tr-joint}(ii)), the row space of $B$ is the orthogonal complement of the column space of $X_1$, and the argument of (i) applies to $T_1$.
+
+(iv) Under \eqref{eq:ts-loglinear}, $\hat u-u=(X^{\top}V^{-1}X)^{-1}X^{\top}V^{-1}(\hat{\boldsymbol\ell}-\boldsymbol\ell)$, so $\sqrt n(\hat u-u)\to N(0,(X^{\top}\Omega_\ell^{-1}X)^{-1})$; apply the delta method to $\exp(2u_0)=\rho^2(\Sigma)$.
+Under (A1), $\log\boldsymbol\sigma=X(\log\lambda_1,\dots,\log\lambda_p,\log\phi)^{\top}$, hence the Jacobian of Proposition~\ref{prop:tr-efficiency} is $D=\operatorname{diag}(\boldsymbol\sigma)X\Delta$ with $\Delta=\operatorname{diag}(\lambda_1^{-1},\dots,\lambda_p^{-1},\phi^{-1})$, and $D^{\top}\Omega^{-1}D=\Delta X^{\top}\Omega_\ell^{-1}X\Delta$. Therefore $\omega^2_{\mathrm{opt}}=4\phi^2\cdot\phi^2[(X^{\top}\Omega_\ell^{-1}X)^{-1}]_{p+1,p+1}$.
+Finally, the asymptotic covariance of $\sqrt n\,K_0\hat{\boldsymbol\ell}$ and $\sqrt n(\hat u-u)$ is $K_0\Omega_\ell\,\Omega_\ell^{-1}X(X^{\top}\Omega_\ell^{-1}X)^{-1}=0$ because $K_0X=0$, and the two are jointly asymptotically normal.
+\end{proof}
+
+\begin{remark}[The split of the joint test]\label{rem:ts-split}
+\eqref{eq:ts-decomposition} is the precise form of Remark~\ref{rem:tr-joint}: the joint statistic for all cross tetrads is the sum of the specification statistic for the measurement model ($r_M$ degrees of freedom, eight for $p_1=p_2=3$) and of the squared $z$ statistic of the single parameter $u_0=\log\phi$.
+A large value of $T_1$ can thus be attributed: to $\phi^2\neq1$ if it is due to $Z_0^2$, and to a violation of the measurement model if it is due to $T_M$.
+By Theorem~\ref{thm:ts-statistic}(iv), $\exp(2\hat u_0)$ is a feasible version of the optimally weighted estimator of Proposition~\ref{prop:tr-efficiency}, and $Z_0$ is the statistic of the ``nested'' one-degree-of-freedom test mentioned in Remark~\ref{rem:tr-efficiency}(d).
+The tetrad ratio is the equal-weight alternative for this single degree of freedom; it needs no estimated weights, and in the simulation of Section~\ref{sec:ts-simulation} it was the more powerful of the two in small samples.
+\end{remark}
+
+\begin{remark}[Wald form with tetrad differences]\label{rem:ts-waldform}
+In the manner of \citet{bollen_confirmatory_1993}, the model tetrads themselves can be used instead of their log ratios,
+\[
+T_M^{W}=n\,\boldsymbol\tau_0(\boldsymbol s)^{\top}\bigl[\hat J_0\hat\Omega\hat J_0^{\top}\bigr]^{-}\boldsymbol\tau_0(\boldsymbol s),\qquad\hat J_0=J_0(\boldsymbol s),
+\]
+with a generalised inverse whose rank is fixed at $r_M$. Because $\boldsymbol\tau_0(\boldsymbol s)=\operatorname{diag}(\boldsymbol\pi_0)B_0(\hat{\boldsymbol\ell}-\boldsymbol\ell)+o_p(n^{-1/2})$ under $H_M$, the two statistics have the same linearisation and the same $\chi^2_{r_M}$ limit; we have not written out the proof for the rank-truncated inverse.
+$T_M^{W}$ does not require positive covariances.
+If the rank is fixed by selecting $r_M$ tetrads (a selection that can be made once and for all, since $B_0$ is constant), the value depends on the selection in finite samples: in one sample with $n=300$ two selections gave $6.24$ and $6.12$, against $T_M=6.05$.
+If instead all $m_0$ tetrads are scaled to unit estimated variance and the inverse is truncated to the $r_M$ largest eigenvalues, the statistic is invariant under rescaling and relabelling of the indicators (verified numerically). The exact decomposition \eqref{eq:ts-decomposition} has no counterpart for $T_M^{W}$.
+\end{remark}
+
+\subsection{The two-step rule and its error rates}\label{sec:ts-rule}
+
+\begin{definition}[Two-step rule]\label{def:ts-rule}
+Fix the level $\alpha_M$ of the specification test and $\alpha$ as in Proposition~\ref{prop:tr-test}.
+\begin{enumerate}
+\item[Step 1.] If $T_M>\chi^2_{r_M;1-\alpha_M}$, the measurement model is rejected. The tetrad ratio is then not interpreted: discriminant validity is neither concluded nor refuted.
+\item[Step 2.] Otherwise, conclude discriminant validity if and only if $U<1$, i.e.\ by rule \eqref{eq:tr-rule}.
+\end{enumerate}
+Let $E_n=\{T_M\le\chi^2_{r_M;1-\alpha_M}\}\cap\{U<1\}$ be the event that discriminant validity is concluded.
+\end{definition}
+
+\begin{proposition}[Error rates of the two-step rule]\label{prop:ts-errors}
+Assume (A3), $\sigma_{ij}>0$ for all $i<j$, $W_1(\Sigma)W_2(\Sigma)\neq0$ and that $\Omega$ is positive definite.
+\begin{enumerate}
+\item[(i)] \emph{Size.} $E_n\subset\{U<1\}$ in every sample. Hence under (A1) with $\phi^2=1$, $\limsup_n\Pr(E_n)\le\alpha/2$: the two-step rule concludes discriminant validity at most as often as the tetrad ratio alone.
+\item[(ii)] \emph{Power.} For every $n$, $\Pr(E_n)\ge\Pr(U<1)-\Pr(T_M>\chi^2_{r_M;1-\alpha_M})$. Under (A1) with $0<\phi^2<1$, $\Pr(E_n)\to1-\alpha_M$. The price of the first step is a loss of power of at most the rejection probability of the specification test, which tends to $\alpha_M$.
+\item[(iii)] \emph{Detectable misspecification.} If $\boldsymbol\tau_0(\boldsymbol\sigma)\neq0$, then $\Pr(E_n)\to0$, whatever the value of $\rho^2(\Sigma)$.
+\item[(iv)] \emph{Undetectable misspecification.} If $\boldsymbol\tau_0(\boldsymbol\sigma)=0$ and $\rho^2(\Sigma)<1$, then $\Pr(E_n)\to1-\alpha_M$. By Proposition~\ref{prop:ts-structure}, such a $\boldsymbol\sigma$ is the off-diagonal covariance structure of a two-factor model with $\phi^2=\rho^2(\Sigma)<1$, whatever process generated the data.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is the inclusion together with Proposition~\ref{prop:tr-test}(ii). (ii) $\Pr(A\cap C)\ge\Pr(C)-\Pr(A^{c})$; under (A1), $\Pr(T_M>\chi^2_{r_M;1-\alpha_M})\to\alpha_M$ by Theorem~\ref{thm:ts-statistic}(ii) and $\Pr(U<1)\to1$ by Proposition~\ref{prop:tr-test}(ii). (iii) $T_M\to\infty$ in probability by Theorem~\ref{thm:ts-statistic}(ii). (iv) $T_M\to\chi^2_{r_M}$ by Theorem~\ref{thm:ts-statistic}(ii), and $U\to\rho^2(\Sigma)<1$ in probability by Theorem~\ref{thm:tr-asymptotics}; the last statement is Proposition~\ref{prop:ts-structure}(iii).
+\end{proof}
+
+\begin{remark}[What is and is not claimed]\label{rem:ts-claims}
+\emph{(a)} Proposition~\ref{prop:ts-errors}(i) bounds the unconditional probability of concluding discriminant validity, which is the error rate of the procedure as a whole. Nothing is claimed about the level of step~2 conditional on having passed step~1: $T_M$ and the tetrad-ratio statistic $Z$ are asymptotically independent only if the tetrad ratio is efficient, because the gradient $\boldsymbol g$ differs from the efficient one by an element of the row space of $J_0$. With $Z_0$ in place of $Z$ the two steps are asymptotically independent (Theorem~\ref{thm:ts-statistic}(iv)).
+\emph{(b)} Not rejecting in step~1 does not establish the measurement model; it only fails to contradict it. The protection of Proposition~\ref{prop:ts-errors}(iii) is asymptotic, and in small samples it is limited by the power of the specification test (Section~\ref{sec:ts-simulation}).
+\emph{(c)} A larger $\alpha_M$ gives more protection against misspecification at the price of the power loss in (ii); we have not studied the choice of $\alpha_M$.
+\end{remark}
+
+\subsection{What the first step can and cannot detect}\label{sec:ts-detect}
+
+\begin{proposition}[Detectability of the violations of Proposition~\ref{prop:tr-misspec}]\label{prop:ts-detect}
+Let $\Sigma$ satisfy \eqref{eq:tr-model} with non-zero loadings and $\phi\neq0$, up to one of the following modifications.
+\begin{enumerate}
+\item[(i)] \emph{Within-block error covariance} $\theta\neq0$ between $a_0,b_0\in I_1$. If $p_1\ge3$, then for $b'\in I_1\setminus\{a_0,b_0\}$ and $c\in I_2$ the consistency tetrad $\sigma_{a_0b_0}\sigma_{b'c}-\sigma_{a_0b'}\sigma_{b_0c}=\theta\,\phi\,\lambda_{b'}\lambda_c\neq0$, so $H_M$ is violated. If $p_1=2$, $\sigma_{a_0b_0}$ occurs in no model tetrad and $H_M$ holds.
+\item[(ii)] \emph{Cross-block error covariance} $\theta\neq0$ between $a_0\in I_1$ and $c_0\in I_2$. For $b\neq a_0$ and $d\neq c_0$, $\sigma_{a_0c_0}\sigma_{bd}-\sigma_{a_0d}\sigma_{bc_0}=\theta\,\phi\,\lambda_b\lambda_d\neq0$, so $H_M$ is violated.
+\item[(iii)] \emph{Cross-loading} $\gamma\neq0$ of $a_0\in I_1$ on $\xi_2$. If $p_1\ge3$, then for distinct $b,b'\in I_1\setminus\{a_0\}$ and $c\in I_2$, $\sigma_{a_0b}\sigma_{b'c}-\sigma_{a_0c}\sigma_{bb'}=\gamma\,(\phi^2-1)\,\lambda_b\lambda_{b'}\lambda_c$, so $H_M$ is violated if and only if $\phi^2\neq1$. If $p_1=2$, $H_M$ holds.
+\item[(iv)] \emph{Block-specific factor proportional to the loadings.} If $x_a=\mu_a+\lambda_a(\xi+\gamma\zeta_1)+\varepsilon_a$ for $a\in I_1$ and $x_c=\mu_c+\lambda_c\xi+\varepsilon_c$ for $c\in I_2$, with $\operatorname{Var}(\xi)=\operatorname{Var}(\zeta_1)=1$ and $\zeta_1$ uncorrelated with $\xi$ and all errors, then $H_M$ holds with $c_1=1+\gamma^2$, $c_2=1$ and $\rho^2(\Sigma)=1/(1+\gamma^2)<1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i), (ii): only $\sigma_{a_0b_0}$, respectively $\sigma_{a_0c_0}$, changes by $\theta$, and the corresponding tetrad vanishes for $\theta=0$. For $p_1=2$ a quadruple that contains both indicators of block~1 has two indicators in each block, and its only model tetrad, $\sigma_{ac}\sigma_{bd}-\sigma_{ad}\sigma_{bc}$, does not contain $\sigma_{a_0b_0}$.
+(iii) $\sigma_{a_0b}=\lambda_b(\lambda_{a_0}+\gamma\phi)$ and $\sigma_{a_0c}=\lambda_c(\phi\lambda_{a_0}+\gamma)$, so the tetrad equals $\lambda_b\lambda_{b'}\lambda_c\{(\lambda_{a_0}+\gamma\phi)\phi-(\phi\lambda_{a_0}+\gamma)\}$. For $p_1=2$ the structure is \eqref{eq:ts-structure} with $\mu_{a_0}=\phi\lambda_{a_0}+\gamma$, $\mu_b=\phi\lambda_b$, $\mu_c=\lambda_c$.
+(iv) $\sigma_{ab}=(1+\gamma^2)\lambda_a\lambda_b$, $\sigma_{cd}=\lambda_c\lambda_d$ and $\sigma_{ac}=\lambda_a\lambda_c$, which is \eqref{eq:ts-structure}; apply Proposition~\ref{prop:ts-structure}(ii).
+\end{proof}
+
+\begin{remark}[Consequences]\label{rem:ts-detect}
+\emph{(a)} With at least three indicators per block, the first step detects the violations that make the tetrad ratio conclude discriminant validity wrongly (single error covariances), and it detects a cross-loading exactly when the cross-loading matters ($\phi^2<1$; at $\phi^2=1$ it is harmless by Proposition~\ref{prop:tr-misspec}(i)).
+\emph{(b)} With two indicators in a block, the within-block covariance is unrestricted by $H_M$ and a correlated error between the two indicators cannot be detected; for $p_1=p_2=2$ the first step has a single degree of freedom (homogeneity between). The minimal design for a meaningful check is three indicators per construct.
+\emph{(c)} Case (iv) cannot be detected by any method that uses these covariances, including confirmatory factor analysis: the data are exactly those of a two-factor model in which the first factor is $(\xi+\gamma\zeta_1)/(1+\gamma^2)^{1/2}$, and the two factors \emph{are} distinct. Whether $\zeta_1$ is substantive or a method effect shared by the indicators of one construct is a question about the indicators, not about their covariances. In a design with equal loadings, an error covariance common to all pairs of a block is of this type.
+\end{remark}
+
+\subsection{Numerical illustration}\label{sec:ts-simulation}
+
+Table~\ref{tab:ts-simulation} reports a simulation in the design of the main study: $p_1=p_2=3$, all loadings one, unique variances $(0.6,0.5,0.2)$ in both blocks, normal data, 4000 replications per cell, $\alpha_M=0.05$ and $\alpha=0.05$ (so that step~2 has nominal level $0.025$); $\hat\Omega$ is the distribution-free estimator \eqref{eq:tr-omega}.
+Five populations are considered: the model holds with $\phi=1$ (A) and with $\phi=0.9$ (B); $\phi=1$ with an error covariance of $0.2$ between $x_1$ and $x_2$ (C; $\rho^2(\Sigma)=0.9375$); $\phi=1$ with an error covariance of $0.2$ between all pairs of block~1 (D; $\rho^2(\Sigma)=0.833$, the undetectable type of Proposition~\ref{prop:ts-detect}(iv)); and $\phi=1$ with an error covariance of $-0.2$ between $x_1$ and $x_4$ (E; $\rho^2(\Sigma)=0.956$).
+
+\begin{table}[ht]
+\caption{Rejection rate of the specification test (step 1) and probability of concluding discriminant validity (DV), tetrad ratio alone and two-step rule. $T_M$: log-linear form (Definition~\ref{def:ts-statistic}); $T_M^{W}$: Wald form of all 27 model tetrads with rank-eight inverse (Remark~\ref{rem:ts-waldform}).}\label{tab:ts-simulation}
+\begin{tabular}{llrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Step 1 rejects} & \multicolumn{3}{c}{DV concluded}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Population & $n$ & $T_M$ & $T_M^{W}$ & ratio alone & two-step ($T_M$) & two-step ($T_M^{W}$)\\
+\midrule
+A: model, $\phi=1$ & 100 & .019 & .032 & .016 & .015 & .015\\
+ & 200 & .026 & .032 & .020 & .020 & .020\\
+ & 400 & .037 & .043 & .019 & .018 & .018\\
+ & 800 & .050 & .051 & .025 & .023 & .023\\
+ & 1600 & .046 & .047 & .022 & .020 & .020\\
+\midrule
+B: model, $\phi=0.9$ & 100 & .021 & .032 & .876 & .859 & .850\\
+ & 200 & .025 & .036 & .995 & .970 & .959\\
+ & 400 & .039 & .043 & 1.000 & .961 & .957\\
+ & 800 & .042 & .044 & 1.000 & .959 & .956\\
+ & 1600 & .052 & .056 & 1.000 & .948 & .944\\
+\midrule
+C: $\phi=1$, error & 100 & .251 & .297 & .247 & .168 & .158\\
+covariance $x_1,x_2$ & 200 & .794 & .804 & .493 & .078 & .072\\
+ & 400 & .999 & .999 & .792 & .000 & .000\\
+ & 800 & 1.000 & 1.000 & .977 & .000 & .000\\
+ & 1600 & 1.000 & 1.000 & 1.000 & .000 & .000\\
+\midrule
+D: $\phi=1$, error & 100 & .023 & .034 & .939 & .919 & .910\\
+covariance, all pairs & 200 & .036 & .042 & .999 & .963 & .957\\
+of block 1 & 400 & .043 & .047 & 1.000 & .957 & .953\\
+ & 800 & .043 & .044 & 1.000 & .958 & .956\\
+ & 1600 & .044 & .045 & 1.000 & .957 & .955\\
+\midrule
+E: $\phi=1$, error & 100 & .110 & .285 & .130 & .112 & .085\\
+covariance $x_1,x_4$ & 200 & .604 & .777 & .240 & .089 & .044\\
+ & 400 & .989 & .995 & .445 & .004 & .003\\
+ & 800 & 1.000 & 1.000 & .746 & .000 & .000\\
+ & 1600 & 1.000 & 1.000 & .968 & .000 & .000\\
+\botrule
+\end{tabular}
+\end{table}
+
+The results agree with Proposition~\ref{prop:ts-errors}.
+\emph{When the model holds} (A, B), the two-step rule concludes discriminant validity slightly less often than the tetrad ratio alone; under $\phi=1$ the rate never exceeded the nominal $0.025$, and under $\phi=0.9$ the loss of power was at most $0.06$, the rejection rate of the first step.
+\emph{Under a single error covariance} (C, E), the tetrad ratio alone concludes discriminant validity wrongly with a probability that tends to one ($0.79$ in C and $0.45$ in E at $n=400$), whereas the two-step rule does so in at most $0.4\%$ of the samples from $n=400$ on.
+At $n=100$ and $n=200$ the protection is only partial ($0.17$ and $0.08$ in C), because the specification test has little power there; its normal-theory asymptotic power in C is $0.42$, $0.77$ and $0.98$ at $n=100$, $200$ and $400$.
+\emph{Population D} is not detected, as predicted: it is a two-factor structure with $\phi^2=0.833$.
+
+Two further observations concern the first step itself.
+First, $T_M$ is conservative in small samples: under the model its rejection rate was $0.019$ at $n=100$ and reached the nominal $0.05$ only at about $n=800$. With skewed and heavy-tailed data (factors and errors generated from centred $\chi^2_3$ variables) it was more conservative still: $0.004$, $0.007$, $0.015$, $0.032$ and $0.038$ at $n=100,\dots,1600$. A conservative first step keeps Proposition~\ref{prop:ts-errors}(i) intact but weakens the protection in (iii).
+Second, the Wald form $T_M^{W}$ was closer to the nominal level ($0.032$ at $n=100$) and more powerful in small samples (E, $n=100$: $0.285$ against $0.110$), but equally conservative for the skewed data ($0.007$ at $n=100$).
+For the second step, the feasible efficient statistic $Z_0$ was less powerful than the tetrad ratio at $n=100$ in population B ($0.77$ against $0.88$; $0.50$ against $0.79$ for the skewed data), although it is the asymptotically efficient one.
+
+\begin{remark}[Limitations]\label{rem:ts-limitations}
+The simulation covers one design with equal loadings, and non-normal data only under the model. The small-sample calibration of the specification test (which form, which correction, or a bootstrap) is open, as is the choice of $\alpha_M$. Residuals $\hat{\boldsymbol\ell}-X\hat u$ of the log-linear fit could indicate which indicator pairs cause a rejection in step~1; this has not been investigated.
+\end{remark}

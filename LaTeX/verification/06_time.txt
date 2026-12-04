@@ -1,0 +1,1 @@
+Rscript 06_ml_comparison.R > 06_out.txt 2>&1  16.41s user 0.07s system 99% cpu 16.494 total

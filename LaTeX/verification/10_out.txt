@@ -1,0 +1,100 @@
+=====================================================================
+(A) Counts and ranks of the constant contrast matrices
+    m0 = number of model tetrads, rM = p(p-3)/2 - 1
+=====================================================================
+  [ok] 2+2: m0=  1, rank(B0)= 1 (rM= 1), rank(X)= 5, B0 X=0, rank(B0;B)=rank(B)= 2, B X1=0, B x0=-2
+  [ok] 2+3: m0=  9, rank(B0)= 4 (rM= 4), rank(X)= 6, B0 X=0, rank(B0;B)=rank(B)= 5, B X1=0, B x0=-2
+  [ok] 3+3: m0= 27, rank(B0)= 8 (rM= 8), rank(X)= 7, B0 X=0, rank(B0;B)=rank(B)= 9, B X1=0, B x0=-2
+  [ok] 2+4: m0= 33, rank(B0)= 8 (rM= 8), rank(X)= 7, B0 X=0, rank(B0;B)=rank(B)= 9, B X1=0, B x0=-2
+  [ok] 3+4: m0= 69, rank(B0)=13 (rM=13), rank(X)= 8, B0 X=0, rank(B0;B)=rank(B)=14, B X1=0, B x0=-2
+  [ok] 4+4: m0=138, rank(B0)=19 (rM=19), rank(X)= 9, B0 X=0, rank(B0;B)=rank(B)=20, B X1=0, B x0=-2
+  [ok] 3+5: m0=150, rank(B0)=19 (rM=19), rank(X)= 9, B0 X=0, rank(B0;B)=rank(B)=20, B X1=0, B x0=-2
+  [ok] 5+5: m0=430, rank(B0)=34 (rM=34), rank(X)=11, B0 X=0, rank(B0;B)=rank(B)=35, B X1=0, B x0=-2
+  [ok] 2+6: m0=180, rank(B0)=19 (rM=19), rank(X)= 9, B0 X=0, rank(B0;B)=rank(B)=20, B X1=0, B x0=-2
+  [ok] 4+7: m0=738, rank(B0)=43 (rM=43), rank(X)=12, B0 X=0, rank(B0;B)=rank(B)=44, B X1=0, B x0=-2
+
+=====================================================================
+(B) Structure: sigma_ab = c1 mu_a mu_b, sigma_cd = c2 mu_c mu_d, sigma_ac = mu_a mu_c
+=====================================================================
+  [ok] 3+3, c1= 1.30, c2= 1.10: max|model tetrad|=4.4e-16, cross tetrads=mu^4(c1c2-1) (err 3.9e-16), rho2=1/(c1c2) (err 1.1e-16), rank J0=8
+  [ok] 3+4, c1= 0.70, c2= 0.90: max|model tetrad|=4.4e-16, cross tetrads=mu^4(c1c2-1) (err 3.3e-16), rho2=1/(c1c2) (err 4.4e-16), rank J0=13
+  [ok] 4+4, c1=-1.20, c2= 0.80: max|model tetrad|=4.4e-16, cross tetrads=mu^4(c1c2-1) (err 8.9e-16), rho2=1/(c1c2) (err 0.0e+00), rank J0=19
+  [ok] 2+3, c1= 2.00, c2=-0.50: max|model tetrad|=2.2e-16, cross tetrads=mu^4(c1c2-1) (err 4.4e-16), rho2=1/(c1c2) (err 2.2e-16), rank J0=4
+  [ok] 3+3, c1= 1.00, c2= 1.00: max|model tetrad|=4.4e-16, cross tetrads=mu^4(c1c2-1) (err 2.2e-16), rho2=1/(c1c2) (err 1.1e-16), rank J0=8
+  [ok] two-factor model, unequal loadings, phi= 0.70: rank J0 = 8, model tetrads vanish
+  [ok] two-factor model, unequal loadings, phi= 0.90: rank J0 = 8, model tetrads vanish
+  [ok] two-factor model, unequal loadings, phi= 1.00: rank J0 = 8, model tetrads vanish
+  [ok] two-factor model, unequal loadings, phi=-1.00: rank J0 = 8, model tetrads vanish
+
+=====================================================================
+(C) Exact identities of the log-linear form on random samples (3+3 and 3+4)
+=====================================================================
+  [ok] 3+3: GLS form = contrast form (3.6e-15), basis-free (3.9e-14), T1 = TM + Z0^2 (3.6e-15), rescaling (4.6e-14), relabelling (5.3e-15)
+       difference form with two different non-redundant sets: 6.2358 and 6.1173 (log-linear form: 6.0465)
+  [ok] 3+3: rank-fixed Wald statistic of all model tetrad differences = 6.3707; rescaling (5.6e-14), relabelling (1.1e-14)
+  [ok] 3+4: GLS form = contrast form (7.1e-15), basis-free (8.5e-14), T1 = TM + Z0^2 (4.4e-15), rescaling (1.5e-13), relabelling (1.1e-14)
+       difference form with two different non-redundant sets: 13.4956 and 12.3758 (log-linear form: 11.8411)
+  [ok] 3+4: rank-fixed Wald statistic of all model tetrad differences = 13.5594; rescaling (5.9e-14), relabelling (3.6e-14)
+
+=====================================================================
+(D) exp(2 u0_hat) attains the efficiency bound omega_opt^2 (population, normal theory)
+=====================================================================
+  [ok] phi=1.0, loadings (1,1,1): n*avar exp(2u0)=0.15453, omega_opt^2=0.15453, tetrad ratio omega^2=0.19901
+  [ok] phi=0.8, loadings (1,1,1): n*avar exp(2u0)=0.63003, omega_opt^2=0.63003, tetrad ratio omega^2=0.69876
+  [ok] phi=0.8, loadings (0.9,0.6,0.3): n*avar exp(2u0)=1.75236, omega_opt^2=1.75236, tetrad ratio omega^2=4.15753
+
+=====================================================================
+(E) Monte Carlo: study design (3+3, loadings 1, unique variances .6/.5/.2)
+    4000 replications per cell; step 1 at level .05 (8 df); step 2: upper 95% limit < 1
+=====================================================================
+Columns: mean_TM = mean of T_M (ADF); rej_M_* = rejection rate of step 1 with ADF Omega, normal-theory Omega,
+         the Wald statistic of 8 selected tetrad differences (ADF), and the Wald statistic of all 27 tetrad differences
+         with a rank-8 truncated inverse (ADF); dv_ratio = P(upper limit < 1), tetrad ratio alone;
+         dv_twostep = P(step 1 not rejected and upper limit < 1), step 1 with ADF (_nt: normal-theory; _trunc: truncated Wald) ;
+         dv_eff = P(Z0 < -1.96), efficient 1-df statistic of the log-linear form; n_na = samples with a non-positive covariance.
+
+                                 scenario    n mean_TM rej_M_adf rej_M_nt rej_M_diff rej_M_trunc dv_ratio dv_twostep dv_twostep_nt dv_twostep_trunc dv_eff mean_rho2 n_na
+            A  model holds, phi=1, normal  100   7.601     0.019    0.001      0.028       0.032    0.016      0.015         0.016            0.015  0.014     1.001    0
+            A  model holds, phi=1, normal  200   7.639     0.026    0.009      0.030       0.032    0.020      0.020         0.020            0.020  0.019     1.000    0
+            A  model holds, phi=1, normal  400   7.813     0.037    0.025      0.039       0.043    0.019      0.018         0.018            0.018  0.020     1.000    0
+            A  model holds, phi=1, normal  800   8.018     0.050    0.041      0.048       0.051    0.025      0.023         0.024            0.023  0.024     1.000    0
+            A  model holds, phi=1, normal 1600   7.971     0.046    0.043      0.046       0.047    0.022      0.020         0.020            0.020  0.025     1.000    0
+           B  model holds, phi=.9, normal  100   7.512     0.021    0.001      0.026       0.032    0.876      0.859         0.875            0.850  0.767     0.810    0
+           B  model holds, phi=.9, normal  200   7.664     0.025    0.010      0.033       0.036    0.995      0.970         0.984            0.959  0.994     0.810    0
+           B  model holds, phi=.9, normal  400   7.759     0.039    0.023      0.041       0.043    1.000      0.961         0.977            0.957  1.000     0.808    0
+           B  model holds, phi=.9, normal  800   7.849     0.042    0.035      0.042       0.044    1.000      0.959         0.965            0.956  1.000     0.810    0
+           B  model holds, phi=.9, normal 1600   8.023     0.052    0.048      0.055       0.056    1.000      0.948         0.952            0.944  1.000     0.810    0
+   C  phi=1, error cov .2 (x1,x2), normal  100  13.011     0.251    0.050      0.286       0.297    0.247      0.168         0.228            0.158  0.026     0.939    0
+   C  phi=1, error cov .2 (x1,x2), normal  200  19.974     0.794    0.742      0.800       0.804    0.493      0.078         0.103            0.072  0.048     0.937    0
+   C  phi=1, error cov .2 (x1,x2), normal  400  34.000     0.999    0.999      0.998       0.999    0.792      0.000         0.001            0.000  0.094     0.938    0
+   C  phi=1, error cov .2 (x1,x2), normal  800  61.767     1.000    1.000      1.000       1.000    0.977      0.000         0.000            0.000  0.238     0.937    0
+   C  phi=1, error cov .2 (x1,x2), normal 1600 118.004     1.000    1.000      1.000       1.000    1.000      0.000         0.000            0.000  0.486     0.938    0
+ D  phi=1, error cov .2 all pairs block 1  100   7.581     0.023    0.002      0.032       0.034    0.939      0.919         0.938            0.910  0.922     0.834    0
+ D  phi=1, error cov .2 all pairs block 1  200   7.764     0.036    0.013      0.040       0.042    0.999      0.963         0.986            0.957  1.000     0.833    0
+ D  phi=1, error cov .2 all pairs block 1  400   7.867     0.043    0.030      0.044       0.047    1.000      0.957         0.970            0.953  1.000     0.833    0
+ D  phi=1, error cov .2 all pairs block 1  800   7.904     0.043    0.038      0.044       0.044    1.000      0.958         0.962            0.956  1.000     0.834    0
+ D  phi=1, error cov .2 all pairs block 1 1600   7.970     0.044    0.041      0.044       0.045    1.000      0.957         0.959            0.955  1.000     0.834    0
+  E  phi=1, error cov -.2 (x1,x4), normal  100  11.242     0.110    0.009      0.268       0.285    0.130      0.112         0.128            0.085  0.026     0.956    0
+  E  phi=1, error cov -.2 (x1,x4), normal  200  16.870     0.604    0.480      0.776       0.777    0.240      0.089         0.118            0.044  0.039     0.955    0
+  E  phi=1, error cov -.2 (x1,x4), normal  400  27.724     0.989    0.988      0.995       0.995    0.445      0.004         0.004            0.003  0.075     0.956    0
+  E  phi=1, error cov -.2 (x1,x4), normal  800  50.050     1.000    1.000      1.000       1.000    0.746      0.000         0.000            0.000  0.155     0.956    0
+  E  phi=1, error cov -.2 (x1,x4), normal 1600  94.710     1.000    1.000      1.000       1.000    0.968      0.000         0.000            0.000  0.318     0.956    0
+          F  model holds, phi=1, chisq(3)  100   6.385     0.004    0.001      0.004       0.007    0.013      0.013         0.013            0.013  0.007     1.002    0
+          F  model holds, phi=1, chisq(3)  200   6.829     0.007    0.010      0.009       0.009    0.013      0.013         0.013            0.013  0.010     1.001    0
+          F  model holds, phi=1, chisq(3)  400   7.338     0.015    0.027      0.015       0.017    0.016      0.016         0.016            0.016  0.013     1.001    0
+          F  model holds, phi=1, chisq(3)  800   7.693     0.032    0.043      0.034       0.034    0.022      0.020         0.020            0.020  0.019     1.000    0
+          F  model holds, phi=1, chisq(3) 1600   7.836     0.038    0.044      0.040       0.040    0.025      0.022         0.022            0.023  0.020     1.000    0
+         G  model holds, phi=.9, chisq(3)  100   6.419     0.003    0.001      0.006       0.007    0.790      0.787         0.789            0.784  0.495     0.809    0
+         G  model holds, phi=.9, chisq(3)  200   6.890     0.009    0.010      0.010       0.011    0.986      0.977         0.976            0.975  0.939     0.808    0
+         G  model holds, phi=.9, chisq(3)  400   7.307     0.018    0.025      0.016       0.017    1.000      0.982         0.975            0.983  1.000     0.809    0
+         G  model holds, phi=.9, chisq(3)  800   7.582     0.029    0.032      0.028       0.029    1.000      0.971         0.968            0.971  1.000     0.810    0
+         G  model holds, phi=.9, chisq(3) 1600   7.795     0.036    0.041      0.036       0.036    1.000      0.964         0.959            0.964  1.000     0.810    0
+
+Monte Carlo time: 0.9 min
+
+=====================================================================
+(F) Population values and asymptotic power of step 1 (normal theory, level .05, 8 df)
+=====================================================================
+  S_e12   rho2(Sigma)=0.9375 | max|log contrast|=0.1823 | ncp per obs=0.07004 | power n=100..1600: 0.418 0.766 0.983 1.000 1.000
+  S_eall  rho2(Sigma)=0.8333 | max|log contrast|=0.0000 | ncp per obs=0.00000 | power n=100..1600: 0.050 0.050 0.050 0.050 0.050
+  S_x14   rho2(Sigma)=0.9556 | max|log contrast|=0.2231 | ncp per obs=0.05555 | power n=100..1600: 0.330 0.644 0.945 1.000 1.000

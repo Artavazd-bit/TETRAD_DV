@@ -1,0 +1,1 @@
+Rscript 03_montecarlo.R > 03_out.txt 2>&1  14.03s user 0.07s system 99% cpu 14.120 total

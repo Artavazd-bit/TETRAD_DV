@@ -1,0 +1,377 @@
+% ======================================================================
+% tetrad_linear_dependency.tex
+% Fragment for Tetrad.tex (no preamble); to be \input AFTER
+% tetrad_ratio_method.tex and tetrad_two_step.tex, whose notation, labels
+% (tr-..., ts-...) and results it uses.
+% Needs only the preamble of Tetrad.tex (sn-jnl, amsmath, amssymb, amsthm,
+% mathtools, booktabs; environments theorem, proposition, remark, definition).
+% Citations: only keys that exist in references.bib. Cited in plain text because
+% they are not (or not completely) in references.bib:
+%   Campbell, D. T., & Fiske, D. W. (1959). Convergent and discriminant validation
+%     by the multitrait-multimethod matrix. Psychological Bulletin, 56(2), 81-105.
+%   Kummerfeld, E., Ramsey, J., Yang, R., Spirtes, P., & Scheines, R. (2014). Causal
+%     clustering for 2-factor measurement models. In ECML PKDD 2014, Part II,
+%     LNCS 8725. Springer. doi:10.1007/978-3-662-44851-9_3
+%   Le, H., Schmidt, F. L., Harter, J. K., & Lauver, K. J. (2010). The problem of
+%     empirical redundancy of constructs in organizational research: An empirical
+%     investigation. Organizational Behavior and Human Decision Processes, 112(2), 112-125.
+%   Self, S. G., & Liang, K.-Y. (1987). Asymptotic properties of maximum likelihood
+%     estimators and likelihood ratio tests under nonstandard conditions. Journal of
+%     the American Statistical Association, 82(398), 605-610.
+%   Shaffer, J. A., DeGeest, D., & Li, A. (2016). Tackling the problem of construct
+%     proliferation: A guide to assessing the discriminant validity of conceptually
+%     related constructs. Organizational Research Methods, 19(1), 80-110.
+%   Sullivant, S., Talaska, K., & Draisma, J. (2010). Trek separation for Gaussian
+%     graphical models. The Annals of Statistics, 38(3), 1665-1685.
+% Numerical checks of every statement: LaTeX/verification/11_linear_dependency.R
+% (output 11_out.txt). All labels are prefixed ld-.
+% ======================================================================
+\section{Discriminant validity as a rank condition: linear dependence among three or more constructs}\label{sec:lin-dep}
+
+Sections~\ref{sec:tetrad-ratio} and~\ref{sec:two-step} treat discriminant validity as a property of a \emph{pair} of constructs, $\phi^2<1$.
+A cross tetrad, however, is a determinant: $\sigma_{ab}\sigma_{cd}-\sigma_{ad}\sigma_{bc}$ is the determinant of the $2\times2$ matrix of the covariances of $(x_a,x_c)$ with $(x_b,x_d)$, and under the two-factor model this matrix is the correlation matrix of $(\xi_1,\xi_2)$ multiplied by loadings.
+Read in this way, a vanishing cross tetrad says that $\xi_1$ and $\xi_2$ are \emph{linearly dependent}.
+This suggests a notion of discriminant validity that no pairwise criterion can express.
+Three constructs can be pairwise distinct, with every correlation well below one, while one of them is an exact linear combination of the other two.
+That construct is redundant: its indicators measure nothing that the other two constructs do not already contain, and they could be attached to those two instead.
+This section works the idea out. In brief:
+\begin{enumerate}
+\item[(i)] \emph{The idea is sound.} Linear independence of a set of constructs is the condition that their correlation matrix is non-singular; pairwise discriminant validity is the case of two constructs. Pairwise correlations as low as $0.5$ in absolute value are compatible with an exact dependence among three constructs, so that a criterion which judges one pair at a time cannot detect it (Proposition~\ref{prop:ld-dependence}).
+\item[(ii)] \emph{Two refinements.} First, the redundancy is symmetric: if three pairwise distinct constructs are dependent, each of them is a combination of the other two, and the covariance matrix cannot say which one is superfluous. Second, in this situation \emph{no tetrad vanishes}. Tetrads are the $2\times2$ minors and detect rank one only; what vanishes is a $3\times3$ minor of six indicators (a \emph{sextad}). A sextad multiplied by a covariance is, however, a $2\times2$ determinant whose elements are tetrads, so that the tetrads do carry the information, in a relation among their values and not in their vanishing (Propositions~\ref{prop:ld-factorisation} and~\ref{prop:ld-sylvester}).
+\item[(iii)] \emph{A statistic.} The pooled ratio of sextads to products of within-block covariances, the \emph{sextad ratio}, estimates $\det\Phi$ exactly as the tetrad ratio estimates $\phi^2$. It has an explicit distribution-free standard error and gives a one-degree-of-freedom test of linear dependence (Section~\ref{sec:ld-ratio}).
+\item[(iv)] \emph{A simulation} in the design of the main study: with three dependent constructs whose correlations are $0.30$, $0.81$ and $0.81$, the pairwise rule of Proposition~\ref{prop:tr-test} declares all three pairs distinct in practically every sample, whereas the sextad-ratio test concludes independence in at most $3\%$ of the samples (nominal: $2.5\%$) (Section~\ref{sec:ld-simulation}).
+\item[(v)] \emph{What is not settled} is collected in Section~\ref{sec:ld-discussion}, together with the question whether a linear dependence should be called a violation of discriminant validity.
+\end{enumerate}
+The notation is that of Section~\ref{sec:tetrad-ratio}; $A$ again denotes an arbitrary symmetric $p\times p$ matrix.
+
+\subsection{Linear dependence among constructs}\label{sec:ld-definition}
+
+\begin{itemize}
+\item[(A1$'$)] \emph{Congeneric model with $T$ constructs.}
+$x_i=\mu_i+\lambda_i\,\xi_{t(i)}+\varepsilon_i$ with $t(i)\in\{1,\dots,T\}$, $T\ge2$, where the block $I_t$ of construct $t$ contains $p_t\ge2$ indicators, $\operatorname{E}(\xi_t)=0$, $\operatorname{Var}(\xi_t)=1$, $\Phi=(\phi_{st})$ is the correlation matrix of $(\xi_1,\dots,\xi_T)$, and the errors are uncorrelated with the factors and with each other. With $\phi_{tt}=1$,
+\begin{equation}\label{eq:ld-model}
+\sigma_{ij}=\lambda_i\lambda_j\,\phi_{t(i)t(j)}\qquad(i\neq j).
+\end{equation}
+\end{itemize}
+For $T=2$ this is (A1) and \eqref{eq:tr-model}. $W_t(A)$ is the sum of the within-block off-diagonal elements of block $t$, as before.
+For a set $\mathcal{M}$ of constructs, $\Phi_{\mathcal{M}}$ is the corresponding principal submatrix of $\Phi$.
+When three constructs are considered, $a,b$ denote indicators in $I_1$, $c,d$ indicators in $I_2$ and $e,f$ indicators in $I_3$.
+
+\begin{definition}[Linear independence of constructs, order of discriminant validity]\label{def:ld-order}
+A set $\mathcal{M}$ of constructs is \emph{linearly independent} if $\Phi_{\mathcal{M}}$ is non-singular, i.e.\ if $\operatorname{Var}\bigl(\sum_{t\in\mathcal{M}}w_t\xi_t\bigr)>0$ for every $w\neq0$; otherwise it is \emph{linearly dependent}.
+\emph{Discriminant validity of order $r$} holds if every set of $r$ constructs is linearly independent.
+Order two is the condition $\phi_{st}^2<1$ for all pairs, the discriminant validity of Sections~\ref{sec:tetrad-ratio} and~\ref{sec:two-step}. Order $T$ is the condition that $\Phi$ is positive definite; we call it \emph{collective} discriminant validity.
+
+For a construct $j\notin\mathcal{M}$ let $R^2_{j\cdot\mathcal{M}}$ be the squared multiple correlation of $\xi_j$ with $(\xi_t)_{t\in\mathcal{M}}$. The construct $j$ is \emph{redundant given $\mathcal{M}$} if $R^2_{j\cdot\mathcal{M}}=1$. If $\Phi_{\mathcal{M}}$ is non-singular,
+\begin{equation}\label{eq:ld-r2}
+1-R^2_{j\cdot\mathcal{M}}=\frac{\det\Phi_{\mathcal{M}\cup\{j\}}}{\det\Phi_{\mathcal{M}}} .
+\end{equation}
+\end{definition}
+
+For $\mathcal{M}=\{k\}$, $R^2_{j\cdot k}=\phi_{jk}^2$. In this language the tetrad ratio estimates $R^2_{2\cdot1}$, and the test of Proposition~\ref{prop:tr-test} is a test of the hypothesis that $\xi_2$ is redundant given $\xi_1$. The question of this section is whether $\xi_3$ is redundant given $\xi_1$ \emph{and} $\xi_2$.
+
+\begin{proposition}[Linear dependence among constructs]\label{prop:ld-dependence}
+Let $\Phi$ be a correlation matrix.
+\begin{enumerate}
+\item[(i)] \emph{Hierarchy.} Discriminant validity of order $r\ge3$ implies that of order $r-1$. The converse fails for every $r\ge3$: if $\phi_{st}=-1/(r-1)$ for all pairs of $r$ constructs, every $r-1$ of them are linearly independent, but $\xi_1+\dots+\xi_r$ has variance zero.
+\item[(ii)] \emph{How small the pairwise correlations can be.} If $r$ constructs are linearly dependent, then $\max_{s\neq t}|\phi_{st}|\ge1/(r-1)$, and the example in (i) attains this bound. For three constructs, correlations of $-0.5$ throughout are thus compatible with an exact dependence. So are the correlations $(\phi_{12},\phi_{13},\phi_{23})=(0,\,0.71,\,0.71)$, which arise if $\xi_1$ and $\xi_2$ are uncorrelated and $\xi_3=(\xi_1+\xi_2)/\sqrt2$.
+\item[(iii)] \emph{Three constructs.} For $T=3$,
+\begin{equation}\label{eq:ld-det}
+\det\Phi=1-\phi_{12}^2-\phi_{13}^2-\phi_{23}^2+2\,\phi_{12}\phi_{13}\phi_{23}
+=(1-\phi_{12}^2)(1-\phi_{13}^2)-(\phi_{23}-\phi_{12}\phi_{13})^2 .
+\end{equation}
+If $\phi_{12}^2<1$ and $\phi_{13}^2<1$, and $\rho_{23\cdot1}=(\phi_{23}-\phi_{12}\phi_{13})/\{(1-\phi_{12}^2)(1-\phi_{13}^2)\}^{1/2}$ denotes the partial correlation of $\xi_2$ and $\xi_3$ given $\xi_1$,
+\begin{equation}\label{eq:ld-det-partial}
+\det\Phi=(1-\phi_{12}^2)(1-\phi_{13}^2)(1-\rho_{23\cdot1}^2)=(1-\phi_{12}^2)\,(1-R^2_{3\cdot12}) .
+\end{equation}
+$\det\Phi$ depends on the signs of the correlations only through the sign of the product $\phi_{12}\phi_{13}\phi_{23}$, which does not change when a construct is reflected. It is not a function of the three squared correlations: for $\phi_{st}^2=\tfrac14$ throughout, $\det\Phi=\tfrac12$ if the product is positive and $\det\Phi=0$ if it is negative.
+\item[(iv)] \emph{Three pairwise distinct constructs.} Let $T=3$ and $\phi_{st}^2<1$ for all three pairs. The following are equivalent: (a) $\det\Phi=0$; (b) $w_1\xi_1+w_2\xi_2+w_3\xi_3=0$ almost surely for some $w\neq0$, and then necessarily $w_1,w_2,w_3$ are all non-zero; (c) $R^2_{j\cdot kl}=1$ for one, equivalently for each, of the three constructs $j$; (d) $\rho^2_{st\cdot r}=1$ for one, equivalently for each, of the three pairs $s,t$.
+\item[(v)] \emph{The redundant block loads on the other two factors.} In the situation of (iv), $\xi_3=\alpha\xi_1+\beta\xi_2$ with $\alpha,\beta\neq0$, and under (A1$'$)
+\[
+x_e=\mu_e+(\alpha\lambda_e)\,\xi_1+(\beta\lambda_e)\,\xi_2+\varepsilon_e\qquad(e\in I_3).
+\]
+Thus $\Sigma$ is the covariance matrix of a model with the two factors $\xi_1,\xi_2$ in which the indicators of block~3 load on both factors, with loadings in the same proportion $\alpha:\beta$ for every indicator. The same holds with any of the three constructs in the role of $\xi_3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A principal submatrix of a positive definite matrix is positive definite. A $q\times q$ correlation matrix with all correlations equal to $\varrho$ has the eigenvalues $1+(q-1)\varrho$ and $1-\varrho$. For $\varrho=-1/(r-1)$ these are $0$ and $r/(r-1)$ if $q=r$, and $1/(r-1)$ and $r/(r-1)$ if $q=r-1$.
+(ii) If $(r-1)\max_{s\neq t}|\phi_{st}|<1$, the $r\times r$ correlation matrix is strictly diagonally dominant and therefore non-singular.
+(iii) The first expression is the expansion of the determinant, the second follows by multiplying out, and \eqref{eq:ld-det-partial} from the definition of $\rho_{23\cdot1}$ and \eqref{eq:ld-r2}. Reflecting a construct changes the sign of two of the three correlations.
+(iv) $\Phi$ is positive semi-definite, so $\det\Phi=0$ if and only if $w^{\top}\Phi w=\operatorname{Var}(\sum_tw_t\xi_t)=0$ for some $w\neq0$. If, say, $w_3=0$, then $(w_1,w_2)$ is a null vector of $\Phi_{\{1,2\}}$ and $\phi_{12}^2=1$; hence all $w_t\neq0$. (c) and (d) follow from \eqref{eq:ld-det-partial}, applied with each construct in the role of the third and of the first, respectively, because the factors $1-\phi_{st}^2$ are positive.
+(v) By (b), with $\alpha=-w_1/w_3$ and $\beta=-w_2/w_3$; insert this into (A1$'$).
+\end{proof}
+
+\begin{remark}[Two refinements of the idea]\label{rem:ld-refinements}
+\emph{(a) The redundancy is symmetric.} By Proposition~\ref{prop:ld-dependence}(iv), $R^2_{1\cdot23}=R^2_{2\cdot13}=R^2_{3\cdot12}=1$ hold together or not at all. The covariance matrix shows that three names are used for a two-dimensional space of constructs; it does not show which name is the superfluous one. That is a substantive decision.
+This is different if a pair has collapsed while the third construct is distinct, e.g.\ $\phi_{12}^2=1$ and $\phi_{13}^2<1$. Then $\Phi$ is singular as well, but $R^2_{3\cdot12}=\phi_{13}^2<1$, and only constructs 1 and 2 are involved in the dependence. In general the constructs involved are those with a non-zero element in a null vector of $\Phi$.
+
+\emph{(b) What ``splitting the indicators'' means.} By Proposition~\ref{prop:ld-dependence}(v), every indicator of the redundant block loads on \emph{both} remaining factors; the block is not partitioned into indicators of $\xi_1$ and indicators of $\xi_2$.
+Such a literal split, in which block~3 is a mixture of some indicators of $\xi_1$ and some of $\xi_2$ and there is no $\xi_3$, is a different population. It violates the simple structure of (A1$'$), but it shares the essential feature: three blocks of indicators, two common factors. The statistic of Section~\ref{sec:ld-ratio} has the population value zero in both cases (Proposition~\ref{prop:ld-factorisation}(iv)).
+\end{remark}
+
+\subsection{Off-diagonal minors of \texorpdfstring{$\Sigma$}{Sigma} are minors of \texorpdfstring{$\Phi$}{Phi}}\label{sec:ld-minors}
+
+For sequences $\mathcal{R}=(i_1,\dots,i_r)$ and $\mathcal{C}=(j_1,\dots,j_r)$ of indicators let $A[\mathcal{R},\mathcal{C}]=(a_{i_gj_h})_{g,h=1,\dots,r}$, and let $\Phi[t(\mathcal{R}),t(\mathcal{C})]=(\phi_{t(i_g)t(j_h)})_{g,h=1,\dots,r}$.
+If $\mathcal{R}$ and $\mathcal{C}$ have no indicator in common, $\det A[\mathcal{R},\mathcal{C}]$ is an \emph{off-diagonal minor of order $r$}: no diagonal element of $A$ enters.
+The off-diagonal minors of order two are the tetrads of Definition~\ref{def:tr-tetrads}, $\det A[(i,k),(j,l)]=a_{ij}a_{kl}-a_{il}a_{kj}$.
+Those of order three involve six indicators; we call them \emph{sextads}, as in Kummerfeld et al.\ (2014).
+
+\begin{proposition}[Factorisation]\label{prop:ld-factorisation}
+Assume \eqref{eq:ld-model}, and let $\mathcal{R}$ and $\mathcal{C}$ have no indicator in common.
+\begin{enumerate}
+\item[(i)] $\Sigma[\mathcal{R},\mathcal{C}]=\operatorname{diag}(\lambda_{i_1},\dots,\lambda_{i_r})\;\Phi[t(\mathcal{R}),t(\mathcal{C})]\;\operatorname{diag}(\lambda_{j_1},\dots,\lambda_{j_r})$. Hence
+\begin{equation}\label{eq:ld-minor}
+\det\Sigma[\mathcal{R},\mathcal{C}]=\Bigl(\prod_{i\in\mathcal{R}\cup\mathcal{C}}\lambda_i\Bigr)\det\Phi[t(\mathcal{R}),t(\mathcal{C})],
+\end{equation}
+and if the loadings involved are non-zero, $\Sigma[\mathcal{R},\mathcal{C}]$ and $\Phi[t(\mathcal{R}),t(\mathcal{C})]$ have the same rank.
+\item[(ii)] If two indicators of $\mathcal{R}$, or two indicators of $\mathcal{C}$, belong to the same construct, $\det\Sigma[\mathcal{R},\mathcal{C}]=0$ for every $\Phi$.
+\item[(iii)] If $\mathcal{R}$ and $\mathcal{C}$ each contain exactly one indicator of each construct of a set $\mathcal{M}$ of $r$ constructs, in the same order, then $\det\Sigma[\mathcal{R},\mathcal{C}]=\bigl(\prod_{i\in\mathcal{R}\cup\mathcal{C}}\lambda_i\bigr)\det\Phi_{\mathcal{M}}$. With non-zero loadings the minor vanishes if and only if the constructs in $\mathcal{M}$ are linearly dependent.
+\item[(iv)] \emph{Without simple structure.} If $x=\mu+\Lambda\xi+\varepsilon$ with an arbitrary $p\times T$ loading matrix $\Lambda$ and errors as in (A1$'$), then $\Sigma[\mathcal{R},\mathcal{C}]=\Lambda_{\mathcal{R}}\Phi\Lambda_{\mathcal{C}}^{\top}$, where $\Lambda_{\mathcal{R}}$ consists of the rows of $\Lambda$ in $\mathcal{R}$, and every off-diagonal minor of order $r>\operatorname{rank}\Phi$ vanishes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is \eqref{eq:ld-model} written element by element: since $i_g\neq j_h$, $\sigma_{i_gj_h}=\lambda_{i_g}\,\phi_{t(i_g)t(j_h)}\,\lambda_{j_h}$, also when both indicators belong to the same block. (ii) $\Phi[t(\mathcal{R}),t(\mathcal{C})]$ then has two equal rows or two equal columns. (iii) $\Phi[t(\mathcal{R}),t(\mathcal{C})]=\Phi_{\mathcal{M}}$. (iv) The elements of $\Sigma[\mathcal{R},\mathcal{C}]$ are off-diagonal elements of $\Sigma$ and hence elements of $\Lambda\Phi\Lambda^{\top}$, whose rank is at most that of $\Phi$.
+\end{proof}
+
+\begin{proposition}[Tetrads with three or more constructs]\label{prop:ld-tetrads}
+Assume \eqref{eq:ld-model}, let $i,j,k,l$ be distinct and $\pi=\lambda_i\lambda_j\lambda_k\lambda_l$. The tetrad $\det\Sigma[(i,k),(j,l)]=\sigma_{ij}\sigma_{kl}-\sigma_{il}\sigma_{kj}$ equals
+\begin{enumerate}
+\item[(a)] $0$, if $t(i)=t(k)$ or $t(j)=t(l)$ (the model tetrads of Section~\ref{sec:two-step});
+\item[(b)] $\pm\pi\,(1-\phi_{st}^2)$, if $(i,k)$ and $(j,l)$ each consist of one indicator of construct $s$ and one of construct $t\neq s$ (the cross tetrads);
+\item[(c)] $\pm\pi\,(\phi_{tu}-\phi_{st}\phi_{su})$, if $(i,k)$ belong to the constructs $s,t$ and $(j,l)$ to the constructs $s,u$, with $s,t,u$ distinct. We call these \emph{partial tetrads}: $\phi_{tu}-\phi_{st}\phi_{su}$ is the partial covariance of $\xi_t$ and $\xi_u$ given $\xi_s$;
+\item[(d)] $\pi\,(\phi_{su}\phi_{tv}-\phi_{sv}\phi_{tu})$, if $(i,k)$ belong to the constructs $s,t$ and $(j,l)$ to the constructs $u,v$, all four distinct: a tetrad of $\Phi$ itself.
+\end{enumerate}
+In particular, if three pairwise distinct constructs are linearly dependent and the loadings are non-zero, every tetrad of the types (b) and (c) among their indicators is different from zero.
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:ld-factorisation}(i) and (ii) with $r=2$; the cases (b), (c), (d) are those in which $t(\mathcal{R})$ and $t(\mathcal{C})$ have two, one or no construct in common. For the last statement, $1-\phi_{st}^2>0$, and $\det\Phi_{\{s,t,u\}}=0$ gives $(\phi_{tu}-\phi_{st}\phi_{su})^2=(1-\phi_{st}^2)(1-\phi_{su}^2)>0$ by \eqref{eq:ld-det}.
+\end{proof}
+
+\begin{proposition}[A sextad is a determinant of tetrads]\label{prop:ld-sylvester}
+Let $a\neq b$ in $I_1$, $c\neq d$ in $I_2$ and $e\neq f$ in $I_3$.
+\begin{enumerate}
+\item[(i)] Under \eqref{eq:ld-model}, $\det\Sigma[(a,c,e),(b,d,f)]=\lambda_a\lambda_b\lambda_c\lambda_d\lambda_e\lambda_f\,\det\Phi_{\{1,2,3\}}$, so that, for non-zero loadings, the \emph{elementary sextad ratio} is
+\begin{equation}\label{eq:ld-elementary}
+\frac{\det\Sigma[(a,c,e),(b,d,f)]}{\sigma_{ab}\,\sigma_{cd}\,\sigma_{ef}}=\det\Phi_{\{1,2,3\}} .
+\end{equation}
+\item[(ii)] For every matrix $A$,
+\begin{equation}\label{eq:ld-sylvester}
+a_{ab}\,\det A[(a,c,e),(b,d,f)]=\det\begin{pmatrix}\tau_{12}&\tau_{1|23}\\[2pt]\tau_{1|32}&\tau_{13}\end{pmatrix}
+=\tau_{12}\,\tau_{13}-\tau_{1|23}\,\tau_{1|32},
+\end{equation}
+where
+\begin{align*}
+\tau_{12}&=\det A[(a,c),(b,d)]=a_{ab}a_{cd}-a_{ad}a_{cb}, \\
+\tau_{13}&=\det A[(a,e),(b,f)]=a_{ab}a_{ef}-a_{af}a_{eb}, \\
+\tau_{1|23}&=\det A[(a,c),(b,f)]=a_{ab}a_{cf}-a_{af}a_{cb},\\
+\tau_{1|32}&=\det A[(a,e),(b,d)]=a_{ab}a_{ed}-a_{ad}a_{eb}.
+\end{align*}
+$\tau_{12}$ and $\tau_{13}$ are cross tetrads of the blocks $(1,2)$ and $(1,3)$; $\tau_{1|23}$ and $\tau_{1|32}$ are partial tetrads.
+\item[(iii)] Under \eqref{eq:ld-model} with non-zero loadings, $\phi_{12}^2<1$ and $\phi_{13}^2<1$,
+\begin{equation}\label{eq:ld-partial-ratio}
+\frac{\tau_{1|23}\,\tau_{1|32}}{\tau_{12}\,\tau_{13}}=\rho^2_{23\cdot1} .
+\end{equation}
+Three pairwise distinct constructs are therefore linearly dependent if and only if $\tau_{12}\tau_{13}=\tau_{1|23}\tau_{1|32}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is Proposition~\ref{prop:ld-factorisation}(iii) together with $\sigma_{ab}\sigma_{cd}\sigma_{ef}=\lambda_a\lambda_b\lambda_c\lambda_d\lambda_e\lambda_f$.
+(ii) For a $3\times3$ matrix $M=(m_{gh})$,
+\begin{align*}
+m_{11}\det M={}&(m_{11}m_{22}-m_{12}m_{21})(m_{11}m_{33}-m_{13}m_{31})\\
+&-(m_{11}m_{23}-m_{13}m_{21})(m_{11}m_{32}-m_{12}m_{31}),
+\end{align*}
+which is Sylvester's determinant identity and is verified by multiplying out; apply it to $M=A[(a,c,e),(b,d,f)]$.
+(iii) By Proposition~\ref{prop:ld-tetrads}, $\tau_{12}=\lambda_a\lambda_b\lambda_c\lambda_d(1-\phi_{12}^2)$, $\tau_{13}=\lambda_a\lambda_b\lambda_e\lambda_f(1-\phi_{13}^2)$, $\tau_{1|23}=\lambda_a\lambda_b\lambda_c\lambda_f(\phi_{23}-\phi_{12}\phi_{13})$ and $\tau_{1|32}=\lambda_a\lambda_b\lambda_e\lambda_d(\phi_{23}-\phi_{12}\phi_{13})$; the last statement is Proposition~\ref{prop:ld-dependence}(iv).
+\end{proof}
+
+\begin{remark}[What tetrads can and cannot show]\label{rem:ld-tetrads}
+\emph{(a)} A vanishing cross tetrad is the statement that a $2\times2$ matrix has rank one, i.e.\ that two constructs coincide up to sign. A dependence among three pairwise distinct constructs leaves every cross tetrad and every partial tetrad different from zero (Proposition~\ref{prop:ld-tetrads}), and the model tetrads vanish as they always do. Hence no procedure that asks whether tetrads vanish reacts to it: not the tetrad ratio of any pair, not the specification test of Section~\ref{sec:two-step}, and not the joint test of Remark~\ref{rem:tr-joint}.
+
+\emph{(b)} The tetrads nevertheless contain the information. By \eqref{eq:ld-sylvester} the sextad is a tetrad of tetrads, and \eqref{eq:ld-partial-ratio} is the exact counterpart of the elementary ratio \eqref{eq:tr-elementary}: $\phi^2$ is a ratio of products of covariances, $\rho^2_{23\cdot1}$ is the same ratio formed from tetrads.
+Discriminant validity of order two asks whether the correlation of two constructs is one in absolute value; order three asks the same of their \emph{partial} correlation given a third construct, i.e.\ whether $\xi_2$ and $\xi_3$ are still distinct once $\xi_1$ has been partialled out of both.
+
+\emph{(c) Relation to the literature.} Proposition~\ref{prop:ld-factorisation} is elementary, and rank constraints on submatrices of $\Sigma$ are well studied. Their general form is the trek-separation theorem of Sullivant, Talaska and Draisma (2010), which characterises the rank of arbitrary submatrices of $\Sigma$ in linear models with latent variables and contains the classical graphical characterisation of vanishing tetrads as the case $r=2$. Off-diagonal $3\times3$ minors are among the invariants of the two-factor model studied by \citet{drton_algebraic_2007}, and Kummerfeld et al.\ (2014) use sextads in search algorithms for measurement models. \citet{kenny_test_1974} observed that a tetrad vanishes if and only if the second canonical correlation between the two pairs of variables is zero; in the same way a sextad vanishes if and only if the third canonical correlation between $(x_a,x_c,x_e)$ and $(x_b,x_d,x_f)$ is zero.
+What is proposed here is therefore not a new constraint but a use of known ones: under (A1$'$) the off-diagonal minors are functions of $\Phi$ alone, up to loadings, and so define and estimate discriminant validity of higher order. We have not found this use in the literature on discriminant validity, but we have not searched it systematically.
+\end{remark}
+
+\subsection{The sextad ratio}\label{sec:ld-ratio}
+
+Consider three constructs, numbered 1, 2, 3, of a model with $T\ge3$ constructs. Let $\mathcal{S}$ be the set of all $(a,b,c,d,e,f)$ with $a\neq b$ in $I_1$, $c\neq d$ in $I_2$ and $e\neq f$ in $I_3$; it has $\prod_{t=1}^{3}p_t(p_t-1)$ elements.
+
+\begin{definition}[Sextad ratio]\label{def:ld-ratio}
+For a symmetric matrix $A$ with $W_1(A)W_2(A)W_3(A)\neq0$ let
+\begin{equation}\label{eq:ld-def}
+\mathcal{D}(A)=\frac{\sum_{\mathcal{S}}\det A[(a,c,e),(b,d,f)]}{\sum_{\mathcal{S}}a_{ab}\,a_{cd}\,a_{ef}}
+=\frac{\sum_{\mathcal{S}}\det A[(a,c,e),(b,d,f)]}{8\,W_1(A)W_2(A)W_3(A)} .
+\end{equation}
+The \emph{sextad ratio} is $\hat{\mathcal{D}}\coloneqq\mathcal{D}(S)$. Further let
+\[
+N_{123}(A)=\sum_{\mathcal{S}}a_{ad}\,a_{cf}\,a_{eb},\qquad \rho_{123}(A)=\frac{N_{123}(A)}{8\,W_1(A)W_2(A)W_3(A)},
+\]
+let $\rho^2_{st}(A)$ be the tetrad ratio \eqref{eq:tr-def} of the blocks $s$ and $t$, and, if $\rho^2_{12}(A)\neq1$,
+\begin{equation}\label{eq:ld-r2hat}
+R^2_{3\cdot12}(A)=1-\frac{\mathcal{D}(A)}{1-\rho^2_{12}(A)},
+\end{equation}
+analogously $R^2_{1\cdot23}(A)$ and $R^2_{2\cdot13}(A)$. As in Definition~\ref{def:tr-ratio} the superscripts are part of the symbols: none of these quantities is confined to $[0,1]$.
+\end{definition}
+
+\begin{proposition}[Properties of the sextad ratio]\label{prop:ld-properties}
+Let $A$ be symmetric with $W_1(A)W_2(A)W_3(A)\neq0$.
+\begin{enumerate}
+\item[(i)] \emph{Normalised mean sextad.} $\mathcal{D}(A)$ is the mean of the sextads over $\mathcal{S}$ divided by the mean of the products $a_{ab}a_{cd}a_{ef}$, the analogue of \eqref{eq:tr-meantetrad}. If all these products are non-zero, $\mathcal{D}(A)$ is the weighted mean of the elementary sextad ratios \eqref{eq:ld-elementary} with weights proportional to $a_{ab}a_{cd}a_{ef}$.
+\item[(ii)] \emph{Decomposition.}
+\begin{equation}\label{eq:ld-decomposition}
+\mathcal{D}(A)=1-\rho^2_{12}(A)-\rho^2_{13}(A)-\rho^2_{23}(A)+2\,\rho_{123}(A) .
+\end{equation}
+\item[(iii)] \emph{Population value.} Under (A1$'$) with $W_1W_2W_3\neq0$: $\rho^2_{st}(\Sigma)=\phi_{st}^2$, $\rho_{123}(\Sigma)=\phi_{12}\phi_{13}\phi_{23}$ and
+\[
+\mathcal{D}(\Sigma)=\det\Phi_{\{1,2,3\}} ,\qquad R^2_{3\cdot12}(\Sigma)=R^2_{3\cdot12}\quad\text{if }\phi_{12}^2<1 .
+\]
+\item[(iv)] \emph{Closed form.} Let $C_{st}=(a_{ij})_{i\in I_s,j\in I_t}$ be the cross block of the blocks $s\neq t$, $\boldsymbol r_{st}$ the vector of its row sums and $s_{st}$ the sum of its elements. Then
+\begin{align*}
+N_{123}(A)={}&s_{12}s_{23}s_{31}-s_{23}\,\boldsymbol r_{12}^{\top}\boldsymbol r_{13}-s_{31}\,\boldsymbol r_{21}^{\top}\boldsymbol r_{23}-s_{12}\,\boldsymbol r_{31}^{\top}\boldsymbol r_{32}\\
+&+\boldsymbol r_{13}^{\top}C_{12}\boldsymbol r_{23}+\boldsymbol r_{21}^{\top}C_{23}\boldsymbol r_{31}+\boldsymbol r_{32}^{\top}C_{31}\boldsymbol r_{12}-\operatorname{tr}(C_{12}C_{23}C_{31}),
+\end{align*}
+so that $\mathcal{D}(A)$ is obtained from \eqref{eq:ld-decomposition} and \eqref{eq:tr-closed-rho} without enumerating $\mathcal{S}$.
+\item[(v)] \emph{Invariance.} $\mathcal{D}(A)$ is invariant under permutations of the indicators within a block, under permutations of the three blocks, and under block-wise rescaling, including the reflection of all indicators of a block.
+\item[(vi)] \emph{Fewer than three common factors.} If $\Sigma$ is the covariance matrix of a model with at most two common factors, arbitrary loadings of all indicators on these factors and uncorrelated errors, and $W_1(\Sigma)W_2(\Sigma)W_3(\Sigma)\neq0$, then $\mathcal{D}(\Sigma)=0$. This covers a singular $\Phi_{\{1,2,3\}}$ with arbitrary cross-loadings among the three blocks, and the literal split of Remark~\ref{rem:ld-refinements}(b).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) follows from the definition.
+(ii) $\det A[(a,c,e),(b,d,f)]=a_{ab}a_{cd}a_{ef}-a_{ab}a_{cf}a_{ed}-a_{ad}a_{cb}a_{ef}-a_{af}a_{cd}a_{eb}+a_{ad}a_{cf}a_{eb}+a_{af}a_{cb}a_{ed}$. Summed over $\mathcal{S}$, the first term gives $8W_1W_2W_3$. The second gives $\sum_{a\neq b}a_{ab}\sum_{c\neq d}\sum_{e\neq f}a_{cf}a_{de}=2W_1\cdot2N_{23}(A)$ by \eqref{eq:tr-closed}, where $N_{23}$ is the numerator \eqref{eq:tr-def} for the blocks 2 and 3; this equals $8W_1W_2W_3\,\rho^2_{23}(A)$. The third and fourth terms are treated in the same way. The last two terms have the same sum (exchange $a\leftrightarrow b$, $c\leftrightarrow d$, $e\leftrightarrow f$), namely $N_{123}(A)$.
+(iii) $\rho^2_{st}(\Sigma)=\phi_{st}^2$ is Proposition~\ref{prop:tr-identity}(ii). By \eqref{eq:ld-model}, $\sigma_{ad}\sigma_{cf}\sigma_{eb}=\phi_{12}\phi_{23}\phi_{13}\,\lambda_a\lambda_b\lambda_c\lambda_d\lambda_e\lambda_f$, and these products of loadings sum to $8W_1W_2W_3$ over $\mathcal{S}$. Insert into \eqref{eq:ld-decomposition} and use \eqref{eq:ld-det} and \eqref{eq:ld-det-partial}.
+(iv) Write $N_{123}(A)=\sum a_{ad}a_{cf}a_{eb}\,(1-\mathbf 1\{a=b\})(1-\mathbf 1\{c=d\})(1-\mathbf 1\{e=f\})$ with unrestricted summation and multiply out.
+(v) Numerator and denominator of \eqref{eq:ld-def} are sums over all of $\mathcal{S}$; a permutation of the blocks permutes rows and columns of each $3\times3$ matrix simultaneously, and exchanging $\mathcal{R}$ and $\mathcal{C}$ transposes it. Rescaling block $t$ by $\delta_t$ multiplies numerator and denominator by $\delta_1^2\delta_2^2\delta_3^2$.
+(vi) Proposition~\ref{prop:ld-factorisation}(iv): every sextad vanishes.
+\end{proof}
+
+By \eqref{eq:ld-decomposition} the sextad ratio contains the three tetrad ratios and one new term, $\rho_{123}$, which estimates the product of the three correlations with its sign. By Proposition~\ref{prop:ld-dependence}(iii) this is exactly the information that the squared pairwise correlations lack.
+
+\begin{theorem}[Asymptotic distribution and test]\label{thm:ld-asymptotics}
+Assume (A3) and $W_1(\Sigma)W_2(\Sigma)W_3(\Sigma)\neq0$; (A1$'$) is not required for (i) and (ii).
+\begin{enumerate}
+\item[(i)] $\hat{\mathcal{D}}\to\mathcal{D}(\Sigma)$ in probability and $\sqrt n\,\{\hat{\mathcal{D}}-\mathcal{D}(\Sigma)\}\to N(0,\omega_{\mathcal{D}}^2)$ in distribution, with $\omega_{\mathcal{D}}^2=\boldsymbol g_{\mathcal{D}}^{\top}\Omega\,\boldsymbol g_{\mathcal{D}}$ and $\boldsymbol g_{\mathcal{D}}=(G^{\mathcal{D}}_{ij})_{i<j}$ the gradient of $\mathcal{D}$ with respect to $\boldsymbol\sigma$. Here
+\[
+G^{\mathcal{D}}=2\,G^{123}-G^{12}-G^{13}-G^{23},
+\]
+where $G^{st}$ is the matrix \eqref{eq:tr-gradient} of the tetrad ratio of the blocks $s,t$ (with zeros elsewhere) and $G^{123}$ is the symmetric matrix with zero diagonal, elements $-\rho_{123}(A)/W_t(A)$ within block $t$, and
+\[
+G^{123}_{ad}(A)=\frac{\sum_{b\neq a}\sum_{c\neq d}h_{cb}}{8\,W_1(A)W_2(A)W_3(A)},\qquad h_{cb}=\Bigl(\sum_{f\in I_3}a_{cf}\Bigr)\Bigl(\sum_{e\in I_3}a_{eb}\Bigr)-\sum_{e\in I_3}a_{ce}a_{eb},
+\]
+for $a\in I_1$, $d\in I_2$; the elements for the other two cross blocks follow by cyclic permutation of the blocks.
+\item[(ii)] $\sum_{i<j}G^{\mathcal{D}}_{ij}(A)\,a_{ij}=0$ for every $A$. Consequently, with $\hat\psi_\nu=\tfrac12z_\nu^{\top}G^{\mathcal{D}}(S)\,z_\nu$,
+\[
+\operatorname{se}(\hat{\mathcal{D}})\coloneqq\frac1n\Bigl(\sum_{\nu=1}^n\hat\psi_\nu^2\Bigr)^{1/2}
+\]
+satisfies $n\operatorname{se}(\hat{\mathcal{D}})^2\to\omega_{\mathcal{D}}^2$ in probability, and $\{\hat{\mathcal{D}}-\mathcal{D}(\Sigma)\}/\operatorname{se}(\hat{\mathcal{D}})\to N(0,1)$ if $\omega_{\mathcal{D}}^2>0$.
+\item[(iii)] Under (A1$'$) with non-zero loadings, $\boldsymbol g_{\mathcal{D}}^{\top}\partial\boldsymbol\sigma/\partial\lambda_i=0$ and $\boldsymbol g_{\mathcal{D}}^{\top}\partial\boldsymbol\sigma/\partial\phi_{st}=-2(\phi_{st}-\phi_{su}\phi_{tu})$ for $\{s,t,u\}=\{1,2,3\}$. These three derivatives vanish together only if $\Phi_{\{1,2,3\}}$ is the identity matrix or has rank one. Hence $\boldsymbol g_{\mathcal{D}}\neq0$ whenever $\Phi_{\{1,2,3\}}$ has rank two, and then $\omega_{\mathcal{D}}^2>0$ if $\Omega$ is positive definite. If $\Phi_{\{1,2,3\}}$ has rank one, $\boldsymbol g_{\mathcal{D}}=0$ and the limit in (i) is degenerate.
+\item[(iv)] \emph{Test of $H_0\colon\det\Phi_{\{1,2,3\}}=0$ against $H_1\colon\det\Phi_{\{1,2,3\}}>0$.} Conclude that the three constructs are linearly independent if and only if
+\begin{equation}\label{eq:ld-rule}
+L_{\mathcal{D}}\coloneqq\hat{\mathcal{D}}-z_{1-\alpha/2}\operatorname{se}(\hat{\mathcal{D}})>0 .
+\end{equation}
+Under (A1$'$), (A3) and positive definite $\Omega$, this test has asymptotic level $\alpha/2$ for every $\Phi_{\{1,2,3\}}$ of rank two, and it is consistent against every positive definite $\Phi_{\{1,2,3\}}$, with power approximately $\Pr\bigl\{N(0,1)\le\sqrt n\det\Phi_{\{1,2,3\}}/\omega_{\mathcal{D}}-z_{1-\alpha/2}\bigr\}$. If $\omega_{\mathcal{D}}^2>0$, $\hat{\mathcal{D}}\pm z_{1-\alpha/2}\operatorname{se}(\hat{\mathcal{D}})$ is a confidence interval for $\mathcal{D}(\Sigma)$ with asymptotic coverage $1-\alpha$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $\mathcal{D}$ is a rational function of the off-diagonal elements, continuously differentiable where $W_1W_2W_3\neq0$, so the delta method applies. The gradient follows from \eqref{eq:ld-decomposition}, Theorem~\ref{thm:tr-asymptotics}(i) and the derivative of $N_{123}(A)$: $a_{ad}$ multiplies the products $a_{cf}a_{eb}$ with $b\neq a$, $c\neq d$ and $e\neq f$, and $\sum_{e\neq f}a_{cf}a_{eb}=h_{cb}$.
+(ii) $\mathcal{D}$ is homogeneous of degree zero, which gives the identity; the remainder is the argument of Theorem~\ref{thm:tr-asymptotics}(iv).
+(iii) $\mathcal{D}(\Sigma(\lambda,\Phi))=\det\Phi_{\{1,2,3\}}$ is an identity between rational functions of the loadings and the three correlations, which does not require $\Phi$ to be positive semi-definite; differentiate it and use \eqref{eq:ld-det}. If the three derivatives vanish, then $\phi_{12}=\phi_{13}\phi_{23}$ and $\phi_{13}=\phi_{12}\phi_{23}$ give $\phi_{12}(1-\phi_{23}^2)=0$. If $\phi_{12}=0$, the other two equations give $\phi_{13}=\phi_{23}=0$. If $\phi_{23}^2=1$, then $\phi_{23}=\phi_{12}\phi_{13}$ and $\phi_{13}=\phi_{12}\phi_{23}$ give $\phi_{12}^2=1$, and $\Phi_{\{1,2,3\}}$ has rank one. If $\Phi_{\{1,2,3\}}$ has rank one, every matrix $\Sigma[(a,c,e),(b,d,f)]$ has rank one by Proposition~\ref{prop:ld-factorisation}(i), so that its determinant and all its cofactors, which are the partial derivatives of the determinant, vanish; hence the numerator of \eqref{eq:ld-def} and its gradient vanish at $\Sigma$.
+(iv) follows from (i) to (iii) and Proposition~\ref{prop:ld-properties}(iii); under $H_1$, $L_{\mathcal{D}}\to\det\Phi_{\{1,2,3\}}>0$ in probability.
+\end{proof}
+
+\begin{remark}[Reading the test]\label{rem:ld-test}
+\emph{(a) What is concluded.} Under (A1$'$), $\Phi$ is positive semi-definite, so that $\det\Phi_{\{1,2,3\}}>0$ means that $\Phi_{\{1,2,3\}}$ is positive definite. This includes $\phi_{st}^2<1$ for all three pairs: by \eqref{eq:ld-det}, $\det\Phi_{\{1,2,3\}}\le1-\phi_{st}^2$ for each pair. The conclusion of \eqref{eq:ld-rule} is therefore logically stronger than the three pairwise conclusions together, and it is made by a single test. It is also harder to reach, since the quantity tested is smaller than each $1-\phi_{st}^2$.
+
+\emph{(b) What the null hypothesis contains.} $\det\Phi_{\{1,2,3\}}=0$ holds in three kinds of populations: a dependence among three pairwise distinct constructs (rank two), a collapsed pair with a distinct third construct (rank two), and three constructs that all coincide (rank one). In the first two the test has asymptotic level $\alpha/2$; in the third $\hat{\mathcal{D}}$ and its standard error are both of order $n^{-1}$ and the normal approximation does not apply (in the simulation below the test rejected in 2 of 20\,000 samples there). The pairwise tests tell the first kind from the other two: if all three pairs are concluded to be distinct but the triple is not, the data are compatible with a three-way dependence and with neither of the other two kinds. Whether the dependence is exact, or $R^2_{3\cdot12}$ merely high and the test not powerful enough, is then a matter of the confidence interval.
+As in Remark~\ref{rem:tr-regularity}(c), $\det\Phi=0$ is a boundary point of the parameter space but not of the range of $\hat{\mathcal{D}}$, which is negative with probability tending to $1/2$ under the first two kinds of null population. A negative $\hat{\mathcal{D}}$ corresponds to what software for confirmatory factor analysis reports as a covariance matrix of the latent variables that is not positive definite.
+
+\emph{(c) Effect size.} $\hat R^2_{3\cdot12}\coloneqq R^2_{3\cdot12}(S)$ estimates the squared multiple correlation of $\xi_3$ with $\xi_1$ and $\xi_2$ if $\phi_{12}^2<1$, and is more readily interpreted than $\hat{\mathcal{D}}$. Its gradient matrix is $-\{G^{\mathcal{D}}+(1-R^2_{3\cdot12})\,G^{12}\}/(1-\rho^2_{12})$, evaluated at $S$, and its standard error has the form of Theorem~\ref{thm:ld-asymptotics}(ii). The test should nevertheless be based on $\hat{\mathcal{D}}$: if the pair $(1,2)$ has collapsed, the denominator $1-\rho^2_{12}(S)$ tends to zero and $\hat R^2_{3\cdot12}$ is not a regular estimator.
+
+\emph{(d) Misspecification.} By Proposition~\ref{prop:ld-properties}(vi), cross-loadings among the three blocks do not move the null value: $\mathcal{D}(\Sigma)=0$ whenever $\Phi_{\{1,2,3\}}$ is singular, as for the tetrad ratio (Proposition~\ref{prop:tr-misspec}(i)). Error covariances do. In the design of Section~\ref{sec:ld-simulation} with a singular $\Phi$ (population A), an error covariance of $0.2$ between two indicators of block~3 gives $\mathcal{D}(\Sigma)=0.057$, and one between $x_1$ and an indicator of block~3 gives $\mathcal{D}(\Sigma)=-0.025$. As for the tetrad ratio (Remark~\ref{rem:tr-sensitivity}), the first makes the test conclude independence with probability tending to one although the constructs are dependent, and the second makes it conservative. The first step of Section~\ref{sec:two-step} extends to $T$ blocks, because \eqref{eq:ld-model} is again linear in the logarithms, $\log|\sigma_{ij}|=u_i+u_j+v_{t(i)t(j)}$ with $v_{tt}=0$; we have not carried this out.
+\end{remark}
+
+\subsection{Numerical illustration}\label{sec:ld-simulation}
+
+Table~\ref{tab:ld-simulation} reports a simulation with three constructs in the design of the main study: $p_1=p_2=p_3=3$, all loadings one, unique variances $(0.6,0.5,0.2)$ in every block, normal data, 4000 replications per cell and $\alpha=0.05$, so that both rules have the nominal level $0.025$.
+The \emph{pairwise rule} concludes discriminant validity if $U<1$ in \eqref{eq:tr-rule} for each of the three pairs; the \emph{sextad rule} is \eqref{eq:ld-rule}.
+Nine populations are considered.
+In A, $\phi_{12}=0.3$ and $\xi_3\propto\xi_1+\xi_2$, so that $(\phi_{12},\phi_{13},\phi_{23})=(0.30,0.81,0.81)$ and $\det\Phi=0$;
+in B, $\xi_1+\xi_2+\xi_3=0$ with all correlations $-0.5$;
+C is A with standardised loadings $(0.9,0.7,0.5)$ in every block;
+D is A with skewed data (factors and errors generated from centred $\chi^2_3$ variables);
+in E a pair has collapsed, $\phi=(1,0.5,0.5)$;
+in F all three constructs coincide.
+In G and H, $\xi_3$ is as in A plus an independent component, such that $R^2_{3\cdot12}=0.9$ ($\phi=(0.30,0.76,0.76)$, $\det\Phi=0.091$) and $R^2_{3\cdot12}=0.8$ ($\phi=(0.30,0.72,0.72)$, $\det\Phi=0.182$);
+in I, $\phi=(0.3,0.5,0.5)$ and $\det\Phi=0.56$.
+
+\begin{table}[ht]
+\caption{Probability of concluding discriminant validity for three constructs: all three pairs by the tetrad-ratio rule \eqref{eq:tr-rule}, and the triple by the sextad-ratio rule \eqref{eq:ld-rule}. In A to F, $\det\Phi=0$.}\label{tab:ld-simulation}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{All three pairs (tetrad ratio)} & \multicolumn{5}{c}{Triple (sextad ratio)}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Population \hfill $n=$ & 100 & 200 & 400 & 800 & 1600 & 100 & 200 & 400 & 800 & 1600\\
+\midrule
+A: three-way dependence & .998 & 1.000 & 1.000 & 1.000 & 1.000 & .013 & .014 & .022 & .023 & .029\\
+B: $\xi_1+\xi_2+\xi_3=0$ & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & .021 & .018 & .023 & .022 & .024\\
+C: A, unequal loadings & .599 & .931 & 1.000 & 1.000 & 1.000 & .014 & .017 & .024 & .028 & .027\\
+D: A, skewed data & .980 & 1.000 & 1.000 & 1.000 & 1.000 & .007 & .011 & .017 & .022 & .018\\
+E: one pair collapsed & .018 & .018 & .019 & .025 & .026 & .013 & .017 & .018 & .025 & .025\\
+F: all three collapsed & .000 & .000 & .000 & .000 & .001 & .000 & .000 & .000 & .000 & .000\\
+\midrule
+G: $R^2_{3\cdot12}=0.9$ & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & .483 & .819 & .988 & 1.000 & 1.000\\
+H: $R^2_{3\cdot12}=0.8$ & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & .936 & .999 & 1.000 & 1.000 & 1.000\\
+I: $\phi=(0.3,0.5,0.5)$ & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000\\
+\botrule
+\end{tabular}
+\end{table}
+
+\emph{Three-way dependence} (A to D). The pairwise rule concludes that all three pairs are distinct in practically every sample of A, B and D, and in C from $n=400$ on (with unequal loadings the tetrad ratio has less power at $n\le200$). It does so correctly, since each pair \emph{is} distinct, and thereby certifies three constructs of which one is redundant. The same holds for the usual cut-off: all three values of $\mathrm{HTMT}(R)$ were below $0.85$ in $63\%$ of the samples at $n=100$ and in $92\%$ at $n=400$ in population A (population values $0.30,0.81,0.81$), and in every sample in population B.
+The sextad rule concludes independence in $0.7\%$ to $2.9\%$ of the samples, against the nominal $2.5\%$. It is conservative for $n\le200$ and close to the nominal level from $n=400$ on ($2.2\%$ to $2.9\%$ in A to C); with skewed data it remained somewhat conservative ($1.7\%$ to $2.2\%$ for $n\ge400$).
+\emph{Collapsed pairs} (E, F). In E both rules keep their level. In F the sextad rule concluded independence in 2 of the 20\,000 samples.
+\emph{Power} (G to I). A construct of which $90\%$ of the variance is explained by the other two is recognised as not redundant with probability $0.48$ at $n=100$, $0.82$ at $n=200$ and $0.99$ at $n=400$; the approximation of Theorem~\ref{thm:ld-asymptotics}(iv) with normal-theory $\Omega$ gives $0.49$, $0.78$ and $0.97$. For $R^2_{3\cdot12}=0.8$ the power is $0.94$ at $n=100$.
+
+The asymptotic approximations of Theorem~\ref{thm:ld-asymptotics} were close in the populations of rank two and three. In population A, $n\operatorname{Var}(\hat{\mathcal{D}})$ was between $0.127$ and $0.137$ against $\omega_{\mathcal{D}}^2=0.125$; the mean standard error was between $0.95$ and $1.02$ times the standard deviation of $\hat{\mathcal{D}}$ in all cells of A to E and G to I; and in G the mean of $\hat{\mathcal{D}}$ was between $0.090$ and $0.091$, the median of $\hat R^2_{3\cdot12}$ between $0.900$ and $0.903$.
+The test based on $\hat R^2_{3\cdot12}$ behaved like \eqref{eq:ld-rule} in A to D and G to I; in E it is not applicable (Remark~\ref{rem:ld-test}(c)).
+A further check concerns the literal split of Remark~\ref{rem:ld-refinements}(b): if block~3 consists of two indicators of $\xi_1$ and two of $\xi_2$ ($\phi_{12}=0.3$, all loadings one), the three tetrad ratios have the population values $0.09$, $0.72$ and $0.72$, and $\mathcal{D}(\Sigma)=0$. (If block~3 contains only one indicator of $\xi_2$, the tetrad ratio of the blocks 1 and 3 is exactly one, so that this case is already caught by the pairwise rule.)
+
+\subsection{Discussion}\label{sec:ld-discussion}
+
+\begin{remark}[Is a linear dependence a violation of discriminant validity?]\label{rem:ld-concept}
+\emph{Arguments for.}
+(1) Discriminant validity is meant to ensure that a measure does not merely reproduce what other measures already capture; a measure is invalidated by too high a correlation with measures from which it was intended to differ (Campbell and Fiske, 1959; \citealp{ronkko_updated_2022}). If $\xi_3=\alpha\xi_1+\beta\xi_2$, the indicators of block~3 correlate perfectly, after correction for measurement error, with a combination of the other two constructs. This is the empirical redundancy that is discussed for pairs of constructs (Le et al., 2010; Shaffer et al., 2016), in a form that pairwise statistics cannot display.
+(2) The consequences are those of a pair with $\phi=1$. A singular $\Phi$ means perfect collinearity among the latent variables: the three constructs cannot be used together as predictors, and the regression of one of them on the other two leaves no residual.
+(3) The condition is not ad hoc. Pairwise discriminant validity is the statement that all $2\times2$ principal minors of $\Phi$ are positive; requiring this of the larger principal minors as well is the same condition applied to more than two constructs, and it implies the pairwise one.
+
+\emph{Qualifications.}
+(1) By Remark~\ref{rem:ld-refinements}(a) the finding concerns the triple, not a particular construct.
+(2) A dependence can be intended. If a construct is \emph{defined} as a composite of others, as an index or an aggregate higher-order construct, $R^2=1$ is its definition and not a defect. The condition is relevant where the constructs are claimed to be distinct and are used side by side.
+(3) An exact dependence is a point hypothesis, as is $\phi=1$. In applications $R^2_{j\cdot\mathcal{M}}$ will be high but not one, and the informative output is the estimate with its confidence interval; we do not propose a cut-off.
+(4) As in Remark~\ref{rem:ts-claims}(b), not concluding independence is not evidence of dependence.
+\end{remark}
+
+\begin{remark}[Relation to confirmatory factor analysis]\label{rem:ld-cfa}
+\emph{(a)} Within the three-factor model, $\det\Phi=0$ is a single restriction, and \eqref{eq:ld-rule} tests it with one degree of freedom, as the tetrad ratio tests $\phi^2=1$ (Remark~\ref{rem:tr-joint}).
+\emph{(b)} The counterpart in confirmatory factor analysis is the comparison of the three-factor model with the model of Proposition~\ref{prop:ld-dependence}(v), or equivalently a test that the residual variance of $\xi_3$ in its regression on $\xi_1$ and $\xi_2$ is zero. This extends the $\chi^2$ difference test with a correlation fixed at one from $\phi^2=1$ to $R^2=1$. A zero variance is a boundary value, so that the $\chi^2_1$ reference distribution is not valid if the estimate is restricted to admissible values (Self and Liang, 1987). We have not examined this test.
+\emph{(c)} By analogy with Proposition~\ref{prop:tr-efficiency} we expect that the equal-weight statistic $\hat{\mathcal{D}}$ is less efficient than an optimally weighted one, in particular with unequal loadings; we have not derived the bound.
+\end{remark}
+
+\begin{remark}[More than three constructs]\label{rem:ld-general}
+For a set $\mathcal{M}$ of $r$ constructs, the pooled ratio of the off-diagonal minors of Proposition~\ref{prop:ld-factorisation}(iii) to the corresponding products of within-block covariances has the population value $\det\Phi_{\mathcal{M}}$, and ratios of two such statistics estimate $1-R^2_{j\cdot\mathcal{M}}$ by \eqref{eq:ld-r2}.
+One could therefore report, for each construct, its squared multiple correlation with \emph{all} other constructs: $T$ quantities instead of $T(T-1)/2$ pairwise ones, each at least as large as the largest squared pairwise correlation of that construct.
+Collective discriminant validity is the single condition $\det\Phi>0$.
+None of this has been verified for $r\ge4$. A minor of order $r$ is a polynomial of degree $r$ in the covariances with $r!$ terms, and $\det\Phi_{\mathcal{M}}$ decreases as constructs are added, so that the sampling variability relative to the quantity estimated must be expected to grow with $r$.
+\end{remark}
+
+\begin{remark}[Limitations]\label{rem:ld-limitations}
+The simulation covers one design with three indicators per construct, one configuration of unequal loadings and one non-normal distribution. Open are: the behaviour with two indicators per block and with weak loadings; the calibration for $n\le200$, where the test is conservative; the degenerate case of rank one; the efficiency relative to confirmatory factor analysis and a simulation of the comparison in Remark~\ref{rem:ld-cfa}(b); the extension of the specification test of Section~\ref{sec:two-step} to three blocks; and the control of error rates when several triples are examined.
+\end{remark}

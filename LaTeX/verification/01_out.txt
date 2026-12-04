@@ -1,0 +1,19 @@
+== 01 population identities ==
+classification: max |deviation from predicted tetrad values| over all quadruples and phi: 1.11e-16 
+counts (p1=3,p2=4): quadruples with >=3 in one block: 17 | phi-dependent cross tetrads: 36 (expected 36 ) | phi-free cross tetrads: 18 
+phi=-1.00  rho2 closed=1.000000000000  brute=1.000000000000  phi^2=1.0000  1-rho2=-0.000000000000  mean(tau)/mean(wprod)=-0.000000000000
+phi=-0.40  rho2 closed=0.160000000000  brute=0.160000000000  phi^2=0.1600  1-rho2=0.840000000000  mean(tau)/mean(wprod)=0.840000000000
+phi= 0.00  rho2 closed=0.000000000000  brute=0.000000000000  phi^2=0.0000  1-rho2=1.000000000000  mean(tau)/mean(wprod)=1.000000000000
+phi= 0.60  rho2 closed=0.360000000000  brute=0.360000000000  phi^2=0.3600  1-rho2=0.640000000000  mean(tau)/mean(wprod)=0.640000000000
+phi= 0.80  rho2 closed=0.640000000000  brute=0.640000000000  phi^2=0.6400  1-rho2=0.360000000000  mean(tau)/mean(wprod)=0.360000000000
+phi= 1.00  rho2 closed=1.000000000000  brute=1.000000000000  phi^2=1.0000  1-rho2=-0.000000000000  mean(tau)/mean(wprod)=-0.000000000000
+mixed signs: W1=-0.170 W2=0.380 rho2=0.490000000000 (phi^2=0.49); HTMT=NaN
+degenerate W1 for loadings (1,-.5,1): 0 
+phi=0.60  HTMT(Sigma)=0.6281464021  formula=0.6281464021  HTMT2(Sigma)=0.6000000000  sqrt(rho2)=0.6000000000
+phi=0.80  HTMT(Sigma)=0.8375285362  formula=0.8375285362  HTMT2(Sigma)=0.8000000000  sqrt(rho2)=0.8000000000
+phi=1.00  HTMT(Sigma)=1.0469106702  formula=1.0469106702  HTMT2(Sigma)=1.0000000000  sqrt(rho2)=1.0000000000
+example loadings (.9,.6,.3)x2: inflation factor = 1.090909 (=12/11=1.090909); phi threshold = 0.916667; HTMT at phi=1: 1.090909; at phi=.95: 1.036364
+study design (loadings 1, uniq .6,.5,.2), phi=.8: HTMT(cov)=0.8000000000  HTMT(cor)=0.8015726964  rho(cov)=0.8000000000  rho(cor)=0.8000000000
+identity rho2 = p1p2/((p1-1)(p2-1)) HTMT^2 - (sum r^2 + sum k^2 - sum C^2)/(4 W1 W2): 0.951885290460 vs 0.951885290460
+HTMT2^2=0.427514617840  geomean(q)=0.427514617840 | rho2=0.459854364043  weighted mean(q)=0.459854364043
+2+2: rho2=0.4684997839 (q+q')/2=0.4684997839 | HTMT2^2=0.4683655259 sqrt(qq')=0.4683655259 | HTMT^2=0.4817187815 (Spearman mean form)^2=0.4817187815
