@@ -17,7 +17,7 @@ source("Rcode/generate_data.R")
 MASTER_SEED   <- 20260501L
 REPS_PER_TASK <- 100L
 NBOOT         <- 1000L
-CONF_LEVELS   <- c(0.90, 0.95, 0.99)
+CONF_LEVELS   <- 0.95
 
 # task_id is the task from SLURM if run on local task_id is set to 1
 task_id <- as.integer(Sys.getenv("SLURM_ARRAY_TASK_ID", "1"))
@@ -34,12 +34,9 @@ if (nrow(cond) != 1L) {
 # the calibrated vine for the non-normal data (calibrate.R)
 vine <- if (cond$dtype == "vita") readRDS("vines.rds")[[as.character(cond$model_id)]] else NULL
 
-# all pairs of constructs, each pair is analysed with its six indicators
-pairs <- combn(cond$nconstruct, 2)
-
 message(sprintf(
-  "Task %d: condition_id=%d batch=%d | constructs=%d n=%d rho=%.2f dtype=%s | %d reps",
-  task_id, cond$condition_id, cond$rep_batch, cond$nconstruct, cond$n, cond$correlation,
+  "Task %d: condition_id=%d batch=%d | n=%d rho=%.2f dtype=%s | %d reps",
+  task_id, cond$condition_id, cond$rep_batch, cond$n, cond$correlation,
   cond$dtype, REPS_PER_TASK
 ))
 
@@ -62,7 +59,7 @@ lrt_list  <- vector("list", REPS_PER_TASK)
 err_list  <- vector("list", REPS_PER_TASK)
 data_list <- vector("list", REPS_PER_TASK)
 
-cond_cols <- cond[, c("task_id", "condition_id", "rep_batch", "nconstruct",
+cond_cols <- cond[, c("task_id", "condition_id", "rep_batch",
                       "correlation", "n", "datatype", "dtype")]
 
 # main simulation script
@@ -95,23 +92,20 @@ for (k in seq_len(REPS_PER_TASK)) {
 
   if (is.null(d)) {
     msg <- paste0("generate_data: ", gen_err)
-    res_na <- list(
+    res <- list(
       ci = data.frame(
-        conf_level = rep(CONF_LEVELS, each = 8),
-        estimator  = rep(c("cfa", "cfa", "htmt", "htmt2",
-                           "tetrad", "tetrad", "tetrad", "tetrad"),
+        conf_level = rep(CONF_LEVELS, each = 4),
+        estimator  = rep(c("cfa", "cfa", "htmt", "htmt2"),
                          times = length(CONF_LEVELS)),
         method     = rep(c("wald_cfa", "wald_cfa_robust",
-                           "perc", "htmt2_perc",
-                           "tetrad_delta", "tetrad_perc",
-                           "tetrad_bc", "tetrad_bca"),
+                           "perc", "htmt2_perc"),
                          times = length(CONF_LEVELS)),
         estimate   = NA_real_, lowerbound = NA_real_, upperbound = NA_real_,
         time       = NA_real_,
         stringsAsFactors = FALSE
       ),
       lrt = data.frame(
-        method     = c("standard", "robust", "tetrad_wald"),
+        method     = c("standard", "robust", "tetrad"),
         chisq_diff = NA_real_, df_diff = NA_real_,
         p_diff     = NA_real_, time    = NA_real_,
         stringsAsFactors = FALSE
@@ -128,19 +122,9 @@ for (k in seq_len(REPS_PER_TASK)) {
         stringsAsFactors = FALSE
       )
     )
-    res_list <- lapply(seq_len(ncol(pairs)), function(p) res_na)
   } else {
-    res_list <- lapply(seq_len(ncol(pairs)), function(p) {
-      dp <- d[, c(paste0("x", pairs[1, p], 1:3), paste0("x", pairs[2, p], 1:3))]
-      colnames(dp) <- c("x11", "x12", "x13", "x21", "x22", "x23")
-      ci_battery(dp, nboot = NBOOT, conf_levels = CONF_LEVELS)
-    })
+    res <- ci_battery(d, nboot = NBOOT, conf_levels = CONF_LEVELS)
   }
-
-  # add the pair to every table and stack the pairs
-  res <- lapply(c(ci = "ci", lrt = "lrt", errors = "errors"), function(tab)
-    do.call(rbind, lapply(seq_len(ncol(pairs)), function(p)
-      cbind(construct1 = pairs[1, p], construct2 = pairs[2, p], res_list[[p]][[tab]]))))
 
   if (length(gen_warns) > 0L) {
     gen_msg <- paste0("generate_data: ",

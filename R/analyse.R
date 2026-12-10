@@ -35,7 +35,7 @@ time_call <- function(expr) {
 }
 
 ci_battery <- function(data, nboot = 1000, nindicator = 3,
-                       conf_levels = c(0.90, 0.95, 0.99)) {
+                       conf_levels = 0.95) {
 
   htmt_err   <- NA_character_
   warns_htmt <- character()
@@ -78,41 +78,15 @@ ci_battery <- function(data, nboot = 1000, nindicator = 3,
     }
   )
 
-  # ---- Tetrad block: shared across alphas ----
-  # Same structure as the HTMT block. The point estimate is tetrad_ratio();
-  # the bootstrap and the jackknife use tetrad_ratio_signed(), which keeps
-  # resamples with a negative ratio as negative values instead of NA.
-  # If the tetrad ratio is not defined for the data set (NA with a warning),
-  # no bootstrap is run and all four tetrad intervals are NA.
+  # ---- Tetrad test: chi-square test of the tetrads that vanish when
+  # discriminant validity is violated (lrt table) ----
   tetrad_err   <- NA_character_
   warns_tetrad <- character()
   tetrad_res <- withCallingHandlers(
-    tryCatch({
-      td   <- time_call(tetrad_delta_se(data, nindicator))
-      ds   <- td$value
-      if (is.na(ds$tetrad)) stop("tetrad ratio not defined, see warning_message")
-      tb   <- time_call(myboot(data, tetrad_ratio_signed, nindicator = nindicator, nboot = nboot))
-      b    <- tb$value
-      tj   <- time_call(jackknife(data, tetrad_ratio_signed, nindicator = nindicator))
-      j    <- tj$value
-      list(tetrad_pe = ds$tetrad, se = ds$se, b = b, j = j,
-           t_delta_core = td$secs, t_boot = tb$secs, t_jack = tj$secs,
-           n_boot_valid = length(b), n_jack_valid = length(j))
-    }, error = function(e) { tetrad_err <<- conditionMessage(e); NULL }),
+    tryCatch(time_call(tetrad_test(data)),
+             error = function(e) { tetrad_err <<- conditionMessage(e); NULL }),
     warning = function(w) {
       warns_tetrad <<- c(warns_tetrad, conditionMessage(w))
-      invokeRestart("muffleWarning")
-    }
-  )
-
-  # ---- Tetrad Wald test: joint test of all cross tetrads (lrt table) ----
-  wald_err   <- NA_character_
-  warns_wald <- character()
-  wald_res <- withCallingHandlers(
-    tryCatch(time_call(tetrad_wald(data, nindicator)),
-             error = function(e) { wald_err <<- conditionMessage(e); NULL }),
-    warning = function(w) {
-      warns_wald <<- c(warns_wald, conditionMessage(w))
       invokeRestart("muffleWarning")
     }
   )
@@ -187,56 +161,14 @@ ci_battery <- function(data, nboot = 1000, nindicator = 3,
       perc2_lo <- perc2_up <- NA_real_; t_perc2 <- NA_real_
     }
 
-    # tetrad_delta / tetrad_perc / tetrad_bc / tetrad_bca all derive from
-    # tetrad_res
-    if (!is.null(tetrad_res)) {
-      tetrad_pe <- tetrad_res$tetrad_pe
-
-      tq_td <- time_call(tetradDM_ci(tetrad_pe, tetrad_res$se, alpha))
-      td_lo <- tq_td$value$lowerbound
-      td_up <- tq_td$value$upperbound
-      t_td  <- tetrad_res$t_delta_core + tq_td$secs
-
-      tq_tp <- time_call(list(
-        lo = unname(quantile(tetrad_res$b, alpha / 2)),
-        up = unname(quantile(tetrad_res$b, 1 - alpha / 2))
-      ))
-      tp_lo <- tq_tp$value$lo
-      tp_up <- tq_tp$value$up
-      t_tp  <- tetrad_res$t_boot + tq_tp$secs
-
-      tq_tbc <- time_call(bootbc(tetrad_res$b, alpha = alpha, estimate = tetrad_pe))
-      tbc_lo <- tq_tbc$value$lowerbound
-      tbc_up <- tq_tbc$value$upperbound
-      t_tbc  <- tetrad_res$t_boot + tq_tbc$secs
-
-      tq_tbca <- time_call(bootbca(tetrad_res$b, tetrad_res$j,
-                                   alpha = alpha, estimate = tetrad_pe))
-      tbca_lo <- tq_tbca$value$lowerbound
-      tbca_up <- tq_tbca$value$upperbound
-      t_tbca  <- tetrad_res$t_boot + tetrad_res$t_jack + tq_tbca$secs
-    } else {
-      tetrad_pe <- NA_real_
-      td_lo   <- td_up   <- NA_real_; t_td   <- NA_real_
-      tp_lo   <- tp_up   <- NA_real_; t_tp   <- NA_real_
-      tbc_lo  <- tbc_up  <- NA_real_; t_tbc  <- NA_real_
-      tbca_lo <- tbca_up <- NA_real_; t_tbca <- NA_real_
-    }
-
     ci_rows[[idx]] <- data.frame(
       conf_level = cl,
-      estimator  = c("cfa",      "cfa",             "htmt",  "htmt2",
-                     "tetrad",       "tetrad",      "tetrad",    "tetrad"),
-      method     = c("wald_cfa", "wald_cfa_robust", "perc",  "htmt2_perc",
-                     "tetrad_delta", "tetrad_perc", "tetrad_bc", "tetrad_bca"),
-      estimate   = c(cfa_est,    cfa_r_est,         htmt_pe, htmt2_pe,
-                     tetrad_pe,      tetrad_pe,     tetrad_pe,   tetrad_pe),
-      lowerbound = c(cfa_lo,     cfa_r_lo,          perc_lo, perc2_lo,
-                     td_lo,          tp_lo,         tbc_lo,      tbca_lo),
-      upperbound = c(cfa_up,     cfa_r_up,          perc_up, perc2_up,
-                     td_up,          tp_up,         tbc_up,      tbca_up),
-      time       = c(t_wald,     t_wald_r,          t_perc,  t_perc2,
-                     t_td,           t_tp,          t_tbc,       t_tbca),
+      estimator  = c("cfa",      "cfa",             "htmt",  "htmt2"),
+      method     = c("wald_cfa", "wald_cfa_robust", "perc",  "htmt2_perc"),
+      estimate   = c(cfa_est,    cfa_r_est,         htmt_pe, htmt2_pe),
+      lowerbound = c(cfa_lo,     cfa_r_lo,          perc_lo, perc2_lo),
+      upperbound = c(cfa_up,     cfa_r_up,          perc_up, perc2_up),
+      time       = c(t_wald,     t_wald_r,          t_perc,  t_perc2),
       stringsAsFactors = FALSE
     )
   }
@@ -246,25 +178,24 @@ ci_battery <- function(data, nboot = 1000, nindicator = 3,
 
   lrt_ml  <- cfa_res$lrt
   lrt_mlr <- cfa_robust_res$lrt
-  # The third row is the tetrad Wald test: statistic, degrees of freedom and
+  # The third row is the tetrad test: statistic, degrees of freedom and
   # p-value in the chisq_diff / df_diff / p_diff columns. It is not a
-  # difference test and its 9 degrees of freedom (3 + 3 indicators) test the
-  # whole one-factor model, not phi = 1 alone.
-  wald <- if (!is.null(wald_res)) wald_res$value else NULL
+  # difference test.
+  tetrad <- if (!is.null(tetrad_res)) tetrad_res$value else NULL
   lrt <- data.frame(
-    method     = c("standard", "robust", "tetrad_wald"),
+    method     = c("standard", "robust", "tetrad"),
     chisq_diff = c(if (!is.null(lrt_ml))  lrt_ml$chisq_diff  else NA_real_,
                    if (!is.null(lrt_mlr)) lrt_mlr$chisq_diff else NA_real_,
-                   if (!is.null(wald))    wald$T             else NA_real_),
+                   if (!is.null(tetrad))  tetrad$T           else NA_real_),
     df_diff    = c(if (!is.null(lrt_ml))  lrt_ml$df_diff     else NA_real_,
                    if (!is.null(lrt_mlr)) lrt_mlr$df_diff    else NA_real_,
-                   if (!is.null(wald))    wald$df            else NA_integer_),
+                   if (!is.null(tetrad))  tetrad$df          else NA_integer_),
     p_diff     = c(if (!is.null(lrt_ml))  lrt_ml$p_diff      else NA_real_,
                    if (!is.null(lrt_mlr)) lrt_mlr$p_diff     else NA_real_,
-                   if (!is.null(wald))    wald$p             else NA_real_),
+                   if (!is.null(tetrad))  tetrad$p           else NA_real_),
     time       = c(cfa_res$t_uncon        + cfa_res$t_con        + cfa_res$t_lrt,
                    cfa_robust_res$t_uncon + cfa_robust_res$t_con + cfa_robust_res$t_lrt,
-                   if (!is.null(wald_res)) wald_res$secs else NA_real_),
+                   if (!is.null(tetrad_res)) tetrad_res$secs else NA_real_),
     stringsAsFactors = FALSE
   )
 
@@ -291,20 +222,14 @@ ci_battery <- function(data, nboot = 1000, nindicator = 3,
       n_jack_valid    = NA_integer_,
       stringsAsFactors = FALSE
     ),
-    # one row for both tetrad statistics; messages of the Wald test carry
-    # the prefix "tetrad_wald: "
     data.frame(
       estimator       = "tetrad",
       scope           = NA_character_,
       attempted       = TRUE,
-      error_message   = collapse_warns(c(
-        if (!is.na(tetrad_err)) tetrad_err,
-        if (!is.na(wald_err))   paste0("tetrad_wald: ", wald_err))),
-      warning_message = collapse_warns(c(
-        warns_tetrad,
-        if (length(warns_wald) > 0L) paste0("tetrad_wald: ", warns_wald))),
-      n_boot_valid    = if (!is.null(tetrad_res)) tetrad_res$n_boot_valid else NA_integer_,
-      n_jack_valid    = if (!is.null(tetrad_res)) tetrad_res$n_jack_valid else NA_integer_,
+      error_message   = tetrad_err,
+      warning_message = collapse_warns(warns_tetrad),
+      n_boot_valid    = NA_integer_,
+      n_jack_valid    = NA_integer_,
       stringsAsFactors = FALSE
     )
   )
