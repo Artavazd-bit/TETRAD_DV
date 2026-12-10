@@ -4,16 +4,17 @@ source("renv/activate.R")
 library(lavaan)
 library(covsim)
 
-source("Rcode/generate_data.R")
+source("R/generate_data.R")
 
 conditions <- readRDS("conditions.rds")
 models <- unique(conditions[, c("model_id", "model")])
 
 # margins of the three indicators of a construct
-margins <- list(list(distr = "chisq", df = 3),
+margins <- list(list(distr = "chisq", df = 7),
                 list(distr = "t", df = 5),
-                list(distr = "chisq", df = 3))
+                list(distr = "chisq", df = 14))
 margin_sd <- c(sqrt(2 * 3), sqrt(5 / 3), sqrt(2 * 3))
+sdm <- rep(margin_sd, 2)
 
 set.seed(20260501)
 vines <- vector("list", nrow(models))
@@ -21,15 +22,13 @@ names(vines) <- models$model_id
 for(i in 1:nrow(models)){
   fit <- lavaan::sem(models$model[i], do.fit = FALSE)
   popcov <- lavaan::lavInspect(fit, "implied")$cov
-  sdm <- rep(margin_sd, ncol(popcov) / 3)
+  sigma <- diag(sdm) %*% cov2cor(popcov) %*% diag(sdm)
 
-  # vita needs the variances of the margins, so the vine is calibrated to the
-  # correlations of the model and generate_data() rescales the columns
-  vine <- covsim::vita(margins = rep(margins, ncol(popcov) / 3),
-                       sigma.target = diag(sdm) %*% cov2cor(popcov) %*% diag(sdm),
-                       family_set = c("clayton", "joe", "gumbel", "frank"),
+  vine <- covsim::vita(margins = rep(margins, 2),
+                       sigma.target = sigma,
+                       family_set = c("clayton", "joe", "gumbel", "frank", "gauss"),
                        verbose = FALSE,
-                       cores = 1)
+                       cores = 8)
   if(is.null(vine)) stop("calibration failed for model ", models$model_id[i])
   vines[[i]] <- list(vine = vine, scale = sqrt(diag(popcov)) / sdm, names = colnames(popcov))
 

@@ -6,12 +6,12 @@ suppressPackageStartupMessages({
 })
 
 # loads the helper functions
-source("Rcode/cfa.R")
-source("Rcode/HTMT.R")
-source("Rcode/boot.R")
-source("Rcode/tetrad.R")
-source("Rcode/analyse.R")
-source("Rcode/generate_data.R")
+source("R/cfa.R")
+source("R/HTMT.R")
+source("R/boot.R")
+source("R/tetrad.R")
+source("R/analyse.R")
+source("R/generate_data.R")
 
 # setting for SLURM and L'Ecuyer
 MASTER_SEED   <- 20260501L

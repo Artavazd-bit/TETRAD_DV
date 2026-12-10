@@ -9,11 +9,20 @@ HTMT <- function(data, use_cor = FALSE, nindicator){
   i <- 1:nindicator
   m1 <- mean(S[i,i][lower.tri(S[i,i])])
   m2 <- mean(S[-i,-i][lower.tri(S[-i,-i])])
-  if(m1 <= 0 || m2 <= 0){
-    warning("Non-positive mean inside sqrt()")
+  if(m1 * m2 <= 0){
+    warning("Non-positive product inside sqrt()")
     return(NaN)
   }
   mean(S[i,-i]) / sqrt(m1 * m2)
+}
+
+# helper function: nth root, also for a negative x if n is odd
+calculateNthRoot <- function(.x, .n){
+  if(.x < 0 && .n %% 2 == 1){
+    sign(.x) * abs(.x)^(1/.n)
+  } else {
+    .x^(1/.n)
+  }
 }
 
 # helper function: geometric mean as the nth root of the product
@@ -21,7 +30,7 @@ geomean <- function(x){
   if(prod(x) < 0){
     warning("Negative product inside the root")
   }
-  prod(x)^(1/length(x))
+  calculateNthRoot(prod(x), length(x))
 }
 
 # Very simple function to calculate the HTMT2

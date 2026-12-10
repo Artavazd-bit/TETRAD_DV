@@ -19,4 +19,4 @@ mkdir -p results/ci results/lrt results/errors results/logs/out results/logs/err
 
 export RENV_PATHS_CACHE="${SCRATCH:-$HOME}/renv-cache"
 
-Rscript Rcode/sim.R
+Rscript R/sim.R

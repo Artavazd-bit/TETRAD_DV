@@ -1,7 +1,7 @@
-source("Rcode/cfa.R")
-source("Rcode/HTMT.R")
-source("Rcode/boot.R")
-source("Rcode/tetrad.R")
+source("R/cfa.R")
+source("R/HTMT.R")
+source("R/boot.R")
+source("R/tetrad.R")
 
 collapse_warns <- function(w) {
   if (length(w) == 0L) return(NA_character_)
