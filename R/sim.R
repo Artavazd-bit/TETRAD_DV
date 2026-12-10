@@ -15,7 +15,7 @@ source("R/generate_data.R")
 
 # setting for SLURM and L'Ecuyer
 MASTER_SEED   <- 20260501L
-REPS_PER_TASK <- 10L
+REPS_PER_TASK <- 100L
 NBOOT         <- 1000L
 CONF_LEVELS   <- 0.95
 
