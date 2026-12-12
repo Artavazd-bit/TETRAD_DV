@@ -48,6 +48,10 @@ calcovcov <- function(data) {
 # the tetrads s_ab * s_cd - s_ef * s_gh, one row per tetrad: a, b, c, d, e, f, g, h
 # 18 tetrads vanish only if the correlation of the factors is 1,
 # these 9 are non-redundant
+
+# ein redunantes tetrad mitaufnehmen und dann überprüfen wie sich die test statistik verhält
+# ob die type 1 error rate alpha hält
+# 
 tetrads <- rbind(c(1, 2, 4, 5, 1, 4, 2, 5),
                  c(1, 2, 4, 5, 1, 5, 2, 4),
                  c(1, 2, 4, 6, 1, 4, 2, 6),
@@ -61,7 +65,7 @@ tetrads <- rbind(c(1, 2, 4, 5, 1, 4, 2, 5),
 # test statistic T = n * t' (J omega J')^-1 t, chi-square with 9 degrees of freedom
 tetrad_test <- function(data){
   n <- nrow(data)
-  S <- cov(data)
+  S <- cov(data) * (n-1)/n
   s <- S[lower.tri(S)]
   # position of s_ij in s, same ordering as in calcovcov
   pos <- matrix(0, ncol(S), ncol(S))
