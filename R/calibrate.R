@@ -13,7 +13,7 @@ models <- unique(conditions[, c("model_id", "model")])
 margins <- list(list(distr = "chisq", df = 7),
                 list(distr = "t", df = 5),
                 list(distr = "chisq", df = 14))
-margin_sd <- c(sqrt(2 * 3), sqrt(5 / 3), sqrt(2 * 3))
+margin_sd <- c(sqrt(2 * 7), sqrt(5 / 3), sqrt(2 * 14))
 sdm <- rep(margin_sd, 2)
 
 set.seed(20260501)

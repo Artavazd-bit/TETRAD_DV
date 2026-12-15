@@ -51,8 +51,8 @@ ci_battery <- function(data, nboot = 1000, nindicator = 3,
   # steps reuse them.
   htmt_res <- withCallingHandlers(
     tryCatch({
-      pe   <- HTMT(data, use_cor = TRUE, nindicator = nindicator)
-      tb   <- time_call(myboot(data, HTMT, use_cor = TRUE, nindicator = nindicator, nboot = nboot))
+      pe   <- HTMT(data, use_cor = FALSE, nindicator = nindicator)
+      tb   <- time_call(myboot(data, HTMT, use_cor = FALSE, nindicator = nindicator, nboot = nboot))
       b    <- tb$value
       list(htmt_pe = pe, b = b, t_boot = tb$secs, n_boot_valid = length(b))
     }, error = function(e) { htmt_err <<- conditionMessage(e); NULL }),
