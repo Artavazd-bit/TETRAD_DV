@@ -26,7 +26,7 @@ method_labels <- c(tetrad = "Tetrad", cfa_ml = "CFA-ML", cfa_mlr = "CFA-MLR",
 dtype_labeller <- c(normal = "Normal",
                     vita   = "Non-Normal")
 
-resag <- readRDS("results/results_14_12_2026/resag.rds")
+resag <- readRDS("results/results_16_12_2026/resag.rds")
 
 resag$method2 <- factor(resag$method, levels = names(method_labels), labels = method_labels)
 resag$dtype2 <- factor(resag$dtype,

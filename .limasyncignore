@@ -1,0 +1,7 @@
+.git
+.Rproj.user
+.Rhistory
+.Renviron
+.env
+renv/library
+results/results_14_12_2026
